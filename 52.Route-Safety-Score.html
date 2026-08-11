@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Safety Score | Safety Analytics Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="52.Route-Safety-Score.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-route"></i>
+                    <div>
+                        <h1>Route Safety Score</h1>
+                        <div class="tagline">Rate routes. Improve safety analytics.</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="submit-btn" style="max-width: 200px; padding: 12px 20px;">
+                        <i class="fas fa-chart-line"></i> View Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="header-bg-shapes">
+            <div class="shape-1"></div>
+            <div class="shape-2"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Intro Section -->
+            <section class="intro-section">
+                <h2>Rate Your Route, Enhance Safety Analytics</h2>
+                <p>Help improve safety for everyone by rating routes you've traveled. Your feedback contributes to better safety analytics and route recommendations.</p>
+                
+                <div class="highlight-box">
+                    <h3><i class="fas fa-lightbulb"></i> How It Works</h3>
+                    <p>Rate a route based on your experience, provide details about safety factors, and submit your rating. Your input helps build a comprehensive safety database that benefits all travelers.</p>
+                </div>
+            </section>
+
+            <!-- Cards Section -->
+            <div class="cards-container">
+                <div class="card" style="animation-delay: 0.1s;">
+                    <div class="card-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Rate Routes</h3>
+                    <p>Provide star ratings for routes you've traveled based on safety, road conditions, lighting, and overall experience.</p>
+                </div>
+                
+                <div class="card" style="animation-delay: 0.2s;">
+                    <div class="card-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Improve Analytics</h3>
+                    <p>Your ratings contribute to aggregated safety analytics that help identify high-risk areas and improve route planning.</p>
+                </div>
+                
+                <div class="card" style="animation-delay: 0.3s;">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enhance Safety</h3>
+                    <p>Collective data helps authorities and planners prioritize safety improvements where they're needed most.</p>
+                </div>
+            </div>
+
+            <!-- Rating Section -->
+            <section class="rating-section">
+                <h2>Rate a Route</h2>
+                
+                <form class="rating-form" id="ratingForm">
+                    <div class="form-group">
+                        <label for="routeName"><i class="fas fa-route"></i> Route Name / Location</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="routeName" placeholder="E.g., Main Street to Downtown, Highway 101, etc." required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="travelDate"><i class="fas fa-calendar-alt"></i> Date of Travel</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" id="travelDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Safety Rating</label>
+                        <div class="star-rating">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5">★</label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4">★</label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3">★</label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2">★</label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1">★</label>
+                        </div>
+                        <div class="rating-labels">
+                            <span>Poor</span>
+                            <span>Fair</span>
+                            <span>Good</span>
+                            <span>Very Good</span>
+                            <span>Excellent</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label><i class="fas fa-check-circle"></i> Safety Factors (Select all that apply)</label>
+                        <div class="safety-factors">
+                            <label class="factor-checkbox">
+                                <input type="checkbox" name="factors" value="good_lighting">
+                                <span>Good Lighting</span>
+                            </label>
+                            <label class="factor-checkbox">
+                                <input type="checkbox" name="factors" value="low_traffic">
+                                <span>Low Traffic</span>
+                            </label>
+                            <label class="factor-checkbox">
+                                <input type="checkbox" name="factors" value="sidewalks">
+                                <span>Sidewalks Present</span>
+                            </label>
+                            <label class="factor-checkbox">
+                                <input type="checkbox" name="factors" value="crosswalks">
+                                <span>Crosswalks Available</span>
+                            </label>
+                            <label class="factor-checkbox">
+                                <input type="checkbox" name="factors" value="police_presence">
+                                <span>Police Presence</span>
+                            </label>
+                            <label class="factor-checkbox">
+                                <input type="checkbox" name="factors" value="well_maintained">
+                                <span>Well Maintained</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comments"><i class="fas fa-comment"></i> Additional Comments</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-edit"></i>
+                            <textarea id="comments" placeholder="Any additional details about the route, safety concerns, or suggestions..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn pulse">
+                        <i class="fas fa-paper-plane"></i> Submit Safety Rating
+                    </button>
+                </form>
+            </section>
+
+            <!-- Analytics Section -->
+            <section class="analytics-section">
+                <h2>Safety Analytics Overview</h2>
+                <p style="text-align: center; margin-bottom: 2rem; color: var(--gray);">Based on aggregated user ratings and reports</p>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <i class="fas fa-route" style="font-size: 2rem; color: var(--primary);"></i>
+                        <div class="analytics-value" id="totalRoutes">1,247</div>
+                        <div class="analytics-label">Routes Rated</div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <i class="fas fa-star" style="font-size: 2rem; color: var(--warning);"></i>
+                        <div class="analytics-value" id="avgRating">4.2</div>
+                        <div class="analytics-label">Average Safety Score</div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <i class="fas fa-thumbs-up" style="font-size: 2rem; color: var(--success);"></i>
+                        <div class="analytics-value" id="safeRoutes">84%</div>
+                        <div class="analytics-label">Safe Routes</div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <i class="fas fa-user-friends" style="font-size: 2rem; color: var(--primary-dark);"></i>
+                        <div class="analytics-value" id="activeUsers">892</div>
+                        <div class="analytics-label">Active Contributors</div>
+                    </div>
+                </div>
+                
+                <h3 style="text-align: center; margin-top: 2.5rem;">Safety Ratings Distribution</h3>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <div>Interactive chart showing safety rating distribution</div>
+                    </div>
+                    <!-- Chart bars will be generated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-route"></i>
+                    <h3>Route Safety Score</h3>
+                </div>
+                
+                <p>Making travel safer through collective intelligence and data analytics.</p>
+                
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-info-circle"></i> About Us</a>
+                    <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+                    <a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                    <a href="#"><i class="fas fa-file-alt"></i> Terms of Service</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> FAQ</a>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2025 Route Safety Score. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="52.Route-Safety-Score.js"></script>
+</body>
+</html>

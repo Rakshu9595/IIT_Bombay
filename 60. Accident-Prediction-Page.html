@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accident Risk Intelligence System | Advanced Prediction Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="60.Accident-Prediction-Page.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Accident Risk Intelligence System</h1>
+                        <div class="tagline">Advanced ML-powered predictive analytics for road safety</div>
+                    </div>
+                </div>
+                <div class="user-profile">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-info">
+                        <h3>John Driver</h3>
+                        <p>Premium Member • 92 Safety Score</p>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Input Section -->
+            <div class="card input-section">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title"><i class="fas fa-sliders-h"></i> Driving Parameters Analysis</div>
+                        <div class="card-subtitle">Adjust parameters to simulate driving conditions for risk assessment</div>
+                    </div>
+                    <div class="current-time" id="current-time">14:30</div>
+                </div>
+
+                <div class="input-grid">
+                    <!-- Speed Input -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <i class="fas fa-tachometer-alt"></i> Vehicle Speed
+                            <div class="info-tooltip" data-tooltip="Higher speeds exponentially increase accident risk">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Current Speed</div>
+                                <div class="slider-value" id="speed-value">60</div>
+                            </div>
+                            <input type="range" id="speed" min="0" max="140" value="60" class="range-slider">
+                            <div class="slider-ticks">
+                                <span>0 km/h</span>
+                                <span>40</span>
+                                <span>80</span>
+                                <span>120</span>
+                                <span>140+</span>
+                            </div>
+                        </div>
+                        <div class="speed-analysis" id="speed-analysis" style="margin-top: 15px; font-size: 0.9rem; color: var(--gray-600);">
+                            <i class="fas fa-check-circle" style="color: var(--safe); margin-right: 5px;"></i>
+                            Within safe urban speed limits
+                        </div>
+                    </div>
+
+                    <!-- Traffic Density -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <i class="fas fa-traffic-light"></i> Traffic Density
+                            <div class="info-tooltip" data-tooltip="Measured as vehicles per km on your current route">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                        <div class="slider-container">
+                            <div class="slider-header">
+                                <div class="slider-label">Traffic Level</div>
+                                <div class="slider-value" id="traffic-value">5</div>
+                            </div>
+                            <input type="range" id="traffic" min="1" max="10" value="5" class="range-slider">
+                            <div class="slider-ticks">
+                                <span>Light</span>
+                                <span>Moderate</span>
+                                <span>Heavy</span>
+                                <span>Gridlock</span>
+                            </div>
+                        </div>
+                        <div class="traffic-analysis" id="traffic-analysis" style="margin-top: 15px; font-size: 0.9rem; color: var(--gray-600);">
+                            <i class="fas fa-exclamation-triangle" style="color: var(--warning); margin-right: 5px;"></i>
+                            Moderate traffic - maintain safe following distance
+                        </div>
+                    </div>
+
+                    <!-- Weather Condition -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <i class="fas fa-cloud-sun"></i> Weather Conditions
+                            <div class="info-tooltip" data-tooltip="Adverse weather reduces visibility and traction">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                        <div class="weather-options">
+                            <div class="weather-option selected" data-weather="clear">
+                                <div class="weather-icon"><i class="fas fa-sun"></i></div>
+                                <div class="weather-name">Clear</div>
+                                <div class="weather-risk">Low Risk</div>
+                            </div>
+                            <div class="weather-option" data-weather="rain">
+                                <div class="weather-icon"><i class="fas fa-cloud-rain"></i></div>
+                                <div class="weather-name">Rain</div>
+                                <div class="weather-risk">Medium Risk</div>
+                            </div>
+                            <div class="weather-option" data-weather="fog">
+                                <div class="weather-icon"><i class="fas fa-smog"></i></div>
+                                <div class="weather-name">Fog</div>
+                                <div class="weather-risk">High Risk</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Condition -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <i class="fas fa-car"></i> Vehicle Condition
+                            <div class="info-tooltip" data-tooltip="Regular maintenance significantly reduces mechanical failure risk">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                        </div>
+                        <div class="condition-grid">
+                            <div class="condition-card" data-condition="excellent">
+                                <div class="condition-icon excellent"><i class="fas fa-check-double"></i></div>
+                                <div>Excellent</div>
+                                <div class="condition-score">Safety Score: 95+</div>
+                            </div>
+                            <div class="condition-card selected" data-condition="good">
+                                <div class="condition-icon good"><i class="fas fa-check"></i></div>
+                                <div>Good</div>
+                                <div class="condition-score">Safety Score: 80-94</div>
+                            </div>
+                            <div class="condition-card" data-condition="fair">
+                                <div class="condition-icon fair"><i class="fas fa-exclamation"></i></div>
+                                <div>Fair</div>
+                                <div class="condition-score">Safety Score: 60-79</div>
+                            </div>
+                            <div class="condition-card" data-condition="poor">
+                                <div class="condition-icon poor"><i class="fas fa-times"></i></div>
+                                <div>Poor</div>
+                                <div class="condition-score">Safety Score: &lt;60</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Time of Day -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <i class="fas fa-clock"></i> Time of Day
+                        </div>
+                        <div class="time-selector">
+                            <div class="time-option selected" data-time="day">Daylight</div>
+                            <div class="time-option" data-time="dusk">Dusk/Dawn</div>
+                            <div class="time-option" data-time="night">Night</div>
+                        </div>
+                    </div>
+
+                    <!-- Road Type -->
+                    <div class="form-group">
+                        <div class="form-label">
+                            <i class="fas fa-road"></i> Road Type
+                        </div>
+                        <select id="road-type" class="form-select">
+                            <option value="highway">Highway/Expressway</option>
+                            <option value="urban" selected>Urban Street</option>
+                            <option value="rural">Rural Road</option>
+                            <option value="residential">Residential Area</option>
+                            <option value="construction">Construction Zone</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="predict-button-container">
+                    <button class="predict-btn" id="predict-btn">
+                        <i class="fas fa-brain"></i>
+                        ANALYZE ACCIDENT RISK
+                    </button>
+                    <div class="analysis-note" style="margin-top: 15px; font-size: 0.9rem; color: var(--gray-500);">
+                        <i class="fas fa-microchip"></i> Using Neural Network Model v3.2 • Updated: 24 Jan 2024
+                    </div>
+                </div>
+
+                <!-- Loading Overlay -->
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <div style="font-weight: 600; margin-bottom: 10px;">Analyzing Risk Factors</div>
+                    <div style="font-size: 0.9rem; color: var(--gray-600); text-align: center; max-width: 300px;">
+                        Processing 12+ parameters through our ML model for comprehensive risk assessment
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card result-section">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title"><i class="fas fa-chart-line"></i> Risk Analysis Results</div>
+                        <div class="card-subtitle">Real-time predictive analytics with safety recommendations</div>
+                    </div>
+                    <div class="last-updated" id="last-updated">--:--</div>
+                </div>
+
+                <div class="result-container">
+                    <!-- Risk Visualization -->
+                    <div class="risk-visualization">
+                        <div class="risk-gauge">
+                            <div class="gauge-background"></div>
+                            <div class="gauge-needle" id="gauge-needle"></div>
+                        </div>
+                        <div class="risk-score" id="risk-score">--</div>
+                        <div class="risk-category" id="risk-category">NO DATA</div>
+                        <div class="risk-description" id="risk-description" style="color: var(--gray-600); max-width: 500px; margin: 0 auto;">
+                            Adjust parameters and click "Analyze Accident Risk" to generate prediction
+                        </div>
+                    </div>
+
+                    <!-- Charts Container -->
+                    <div class="charts-container">
+                        <div class="card chart-card">
+                            <div class="chart-title">Risk Factor Breakdown</div>
+                            <canvas id="riskFactorsChart"></canvas>
+                        </div>
+                        <div class="card chart-card">
+                            <div class="chart-title">Historical Comparison</div>
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations -->
+                    <div class="safety-recommendations">
+                        <div class="card-title" style="margin-bottom: 25px;">
+                            <i class="fas fa-shield-alt"></i> Safety Recommendations
+                        </div>
+                        <div class="recommendations-grid" id="recommendations-grid">
+                            <div class="recommendation-card">
+                                <div class="rec-icon"><i class="fas fa-car-side"></i></div>
+                                <div class="rec-title">Maintain Safe Distance</div>
+                                <div class="rec-desc">Keep at least 3 seconds of following distance from the vehicle ahead. Increase to 4+ seconds in adverse conditions.</div>
+                                <div class="rec-priority priority-high">HIGH PRIORITY</div>
+                            </div>
+                            <div class="recommendation-card">
+                                <div class="rec-icon"><i class="fas fa-tachometer-alt"></i></div>
+                                <div class="rec-title">Reduce Speed</div>
+                                <div class="rec-desc">Current speed is appropriate for conditions. Maintain or reduce speed based on traffic density.</div>
+                                <div class="rec-priority priority-medium">MEDIUM PRIORITY</div>
+                            </div>
+                            <div class="recommendation-card">
+                                <div class="rec-icon"><i class="fas fa-eye"></i></div>
+                                <div class="rec-title">Increase Visibility</div>
+                                <div class="rec-desc">Ensure all lights are functional. Use headlights in low-light conditions for better visibility.</div>
+                                <div class="rec-priority priority-low">LOW PRIORITY</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- History Log -->
+                    <div class="history-log">
+                        <div class="card-title" style="margin-bottom: 20px;">
+                            <i class="fas fa-history"></i> Analysis History
+                        </div>
+                        <div class="log-items" id="log-items">
+                            <!-- Log items will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-links">
+                <a href="#" class="footer-link"><i class="fas fa-book"></i> Documentation</a>
+                <a href="#" class="footer-link"><i class="fas fa-database"></i> API</a>
+                <a href="#" class="footer-link"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="#" class="footer-link"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+            <p>Accident Risk Intelligence System v3.2 • Powered by Machine Learning Algorithms</p>
+            <p style="font-size: 0.9rem; margin-top: 10px; color: var(--gray-500);">
+                <i class="fas fa-exclamation-triangle"></i> This predictive analysis is for informational purposes only. Always exercise caution and follow traffic regulations.
+            </p>
+        </footer>
+    </div>
+
+    <script src="60.Accident-Prediction-Page.js"></script>
+</body>
+</html>

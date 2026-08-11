@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TripPulse AI | Smart Trip History & Performance Analytics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="44.Trip-History.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="hologram-logo">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1 class="cyber-font">TripPulse AI</h1>
+                        <p>Intelligent Trip Analytics & Audit Platform</p>
+                    </div>
+                </div>
+
+                <div class="ai-assistant">
+                    <div class="ai-header">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div>
+                            <h3 class="cyber-font">NOVA AI</h3>
+                            <p>Performance Assistant</p>
+                        </div>
+                    </div>
+                    <div class="ai-message" id="aiMessage">
+                        Analyzing 247 trips... Found 12 efficiency opportunities. Suggest route optimization for 8 trips.
+                    </div>
+                    <div class="ai-actions">
+                        <button class="ai-btn" id="aiOptimize">
+                            <i class="fas fa-bolt"></i> Optimize
+                        </button>
+                        <button class="ai-btn" id="aiPredict">
+                            <i class="fas fa-chart-line"></i> Predict
+                        </button>
+                        <button class="ai-btn" id="aiAudit">
+                            <i class="fas fa-search"></i> Auto-Audit
+                        </button>
+                        <button class="ai-btn" id="aiReport">
+                            <i class="fas fa-file-alt"></i> Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Stats Overview -->
+        <div class="stats-container">
+            <div class="stat-card stat-1">
+                <div class="stat-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <h3 class="stat-value">247</h3>
+                <p>Total Trips</p>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>12% from last month</span>
+                </div>
+            </div>
+
+            <div class="stat-card stat-2">
+                <div class="stat-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <h3 class="stat-value">94.7%</h3>
+                <p>Efficiency Score</p>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>3.2% improvement</span>
+                </div>
+            </div>
+
+            <div class="stat-card stat-3">
+                <div class="stat-icon">
+                    <i class="fas fa-gas-pump"></i>
+                </div>
+                <h3 class="stat-value">18.4L</h3>
+                <p>Avg Fuel/100km</p>
+                <div class="stat-trend trend-down">
+                    <i class="fas fa-arrow-down"></i>
+                    <span>5% reduction</span>
+                </div>
+            </div>
+
+            <div class="stat-card stat-4">
+                <div class="stat-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="stat-value">99.8%</h3>
+                <p>Compliance Rate</p>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Perfect audit score</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Timeline Visualization -->
+            <div class="dashboard-card timeline-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-stream"></i> Trip Timeline</h2>
+                    <div class="card-badge">Live</div>
+                </div>
+                <div class="timeline-visual">
+                    <div class="timeline-track"></div>
+                    <div class="timeline-milestone" style="left: 10%;">
+                        <div class="milestone-tooltip">
+                            <strong>Start: 08:30</strong><br>
+                            Trip TR-10234<br>
+                            Driver: Michael Chen
+                        </div>
+                    </div>
+                    <div class="timeline-milestone" style="left: 30%;">
+                        <div class="milestone-tooltip">
+                            <strong>Checkpoint A</strong><br>
+                            245 km completed<br>
+                            Fuel: 45L
+                        </div>
+                    </div>
+                    <div class="timeline-milestone" style="left: 50%;">
+                        <div class="milestone-tooltip">
+                            <strong>Mid-point</strong><br>
+                            50% distance covered<br>
+                            Efficiency: 94%
+                        </div>
+                    </div>
+                    <div class="timeline-milestone" style="left: 80%;">
+                        <div class="milestone-tooltip">
+                            <strong>Checkpoint B</strong><br>
+                            390 km completed<br>
+                            Time saved: 15min
+                        </div>
+                    </div>
+                    <div class="timeline-milestone" style="left: 95%;">
+                        <div class="milestone-tooltip">
+                            <strong>Destination</strong><br>
+                            Trip completed: 14:45<br>
+                            Early arrival: 10min
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Chart -->
+            <div class="dashboard-card analytics-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-network"></i> Performance Analytics</h2>
+                    <div class="card-badge">AI Powered</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Heatmap -->
+            <div class="dashboard-card heatmap-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-fire"></i> Activity Heatmap</h2>
+                    <div class="card-badge">This Month</div>
+                </div>
+                <div class="heatmap-grid" id="heatmapGrid">
+                    <!-- Heatmap cells will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Audit Feed -->
+            <div class="dashboard-card audit-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-clipboard-check"></i> Real-time Audit Trail</h2>
+                    <div class="card-badge">Live Updates</div>
+                </div>
+                <div class="audit-feed">
+                    <div class="audit-item">
+                        <strong>TR-10234 Audited</strong><br>
+                        <small>2 minutes ago • Automated System</small>
+                        <p>All documents verified. Efficiency score: 96%</p>
+                    </div>
+                    <div class="audit-item alert">
+                        <strong>Anomaly Detected</strong><br>
+                        <small>15 minutes ago • AI Monitor</small>
+                        <p>Unusual fuel consumption pattern in TR-10238</p>
+                    </div>
+                    <div class="audit-item">
+                        <strong>Compliance Check</strong><br>
+                        <small>1 hour ago • System Auditor</small>
+                        <p>24/24 trips passed regulatory compliance</p>
+                    </div>
+                    <div class="audit-item">
+                        <strong>Manual Audit Complete</strong><br>
+                        <small>2 hours ago • John Smith</small>
+                        <p>Random audit of 8 trips completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Predictive Insights -->
+            <div class="dashboard-card predictive-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-crystal-ball"></i> Predictive Insights</h2>
+                    <div class="card-badge">AI Forecast</div>
+                </div>
+                <div class="predictive-insights">
+                    <div class="insight-item">
+                        <h4><i class="fas fa-traffic-light"></i> Route Risk</h4>
+                        <p>High traffic predicted on Route A-12 tomorrow (75% probability)</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4><i class="fas fa-cloud-rain"></i> Weather Impact</h4>
+                        <p>Rain expected to increase trip duration by 15-20% on Friday</p>
+                    </div>
+                    <div class="insight-item">
+                        <h4><i class="fas fa-gas-pump"></i> Fuel Forecast</h4>
+                        <p>Optimal refueling window: Thursday AM (prices dropping 3%)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3D Trip Explorer -->
+        <div class="trip-explorer">
+            <div class="explorer-header">
+                <h2><i class="fas fa-globe-americas"></i> 3D Trip Network Explorer</h2>
+                <div class="card-badge">Interactive</div>
+            </div>
+            <div class="explorer-visual" id="tripExplorer">
+                <div class="trip-node">
+                    <i class="fas fa-warehouse"></i>
+                </div>
+                <div class="trip-node">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="trip-node">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="trip-node">
+                    <i class="fas fa-flag-checkered"></i>
+                </div>
+                <!-- Connections will be drawn by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="container">
+        <div class="cyber-line"></div>
+        <p class="cyber-font">TRIPPULSE AI ANALYTICS PLATFORM</p>
+        <p>Advanced trip performance monitoring and audit support system</p>
+        <p>© 2025 TripPulse AI. All rights reserved. | v3.2.1</p>
+    </footer>
+
+    <script src="44.Trip-History.js"></script>
+</body>
+</html>

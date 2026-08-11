@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Bus Status Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="48.Live-Bus-Status.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Live Bus Status Dashboard</h1>
+                    <p>Real-time tracking of buses in your area</p>
+                </div>
+            </div>
+            <div class="last-updated">
+                <div class="time" id="current-time">12:45:30 PM</div>
+                <button class="refresh-btn" id="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Auto-refresh: <span id="refresh-status">ON</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search by route, bus number, or location...">
+            </div>
+            <div class="filter-options">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-bus"></i> All Buses
+                </button>
+                <button class="filter-btn" data-filter="low">
+                    <i class="fas fa-user-friends"></i> Low Occupancy
+                </button>
+                <button class="filter-btn" data-filter="arriving">
+                    <i class="fas fa-clock"></i> Arriving Soon
+                </button>
+            </div>
+        </div>
+
+        <!-- Bus Dashboard -->
+        <div class="dashboard" id="bus-dashboard">
+            <!-- Bus cards will be dynamically generated here -->
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Live Bus Status Dashboard &copy; 2023 | Data updates every 30 seconds</p>
+            <p>Note: All times are estimates and subject to traffic conditions</p>
+        </footer>
+    </div>
+
+    <script src="48.Live-Bus-Status.js"></script>
+</body>
+</html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AmbulanceTrack - Live Emergency Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="35.dashboard-Status-tracking.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Emergency Header -->
+        <header class="emergency-header">
+            <div class="emergency-alert"></div>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AmbulanceTrack</h1>
+                    <p>Live Emergency Response System</p>
+                </div>
+            </div>
+            
+            <div class="live-status">
+                <div class="status-indicator">
+                    <div class="status-light" id="statusLight"></div>
+                    <div class="status-text" id="statusText">Standby Mode</div>
+                </div>
+                <div class="current-time" id="currentTime">--:--:--</div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Navigation Sidebar -->
+            <nav class="nav-sidebar">
+                <div class="nav-title">Emergency Services</div>
+                
+                <a href="#" class="nav-item active" data-section="status">
+                    <div class="nav-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="nav-label">Live Status</div>
+                    <div class="nav-badge" id="ambulanceBadge">3</div>
+                </a>
+                
+                <a href="#" class="nav-item" data-section="map">
+                    <div class="nav-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="nav-label">GPS Tracking</div>
+                    <div class="nav-badge">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                </a>
+                
+                <a href="#" class="nav-item" data-section="documents">
+                    <div class="nav-icon">
+                        <i class="fas fa-file-medical"></i>
+                    </div>
+                    <div class="nav-label" onclick="window.location.href='34.Document-upload.html'">Documents</div>
+                    <div class="nav-badge">12</div>
+                </a>
+                
+                <a href="" class="nav-item" data-section="profile">
+                    <div class="nav-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="nav-label"  onclick="window.location.href='36.Profile-ambulance-driver.html'">Profile</div>
+                </a>
+                
+                <div class="nav-title">Quick Actions</div>
+                
+                <button class="nav-item" id="newEmergencyBtn">
+                    <div class="nav-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <div class="nav-label">New Emergency</div>
+                </button>
+                
+                <button class="nav-item" id="dispatchBtn">
+                    <div class="nav-icon">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <div class="nav-label">Dispatch</div>
+                </button>
+                
+                <button class="emergency-trigger" id="ambulanceTrigger">
+                    <i class="fas fa-ambulance"></i>
+                    Simulate Ambulance Arrival
+                </button>
+            </nav>
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <!-- Live Status Section -->
+                <section class="content-section active" id="status-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <div class="section-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <span>Ambulance Live Status</span>
+                        </div>
+                        <div class="section-controls">
+                            <button class="btn" id="refreshStatus">
+                                <i class="fas fa-redo"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="ambulance-status">
+                        <div class="status-line-container">
+                            <div class="status-line">
+                                <div class="status-line-progress" id="statusProgress"></div>
+                            </div>
+                            
+                            <div class="status-points">
+                                <div class="status-point active">
+                                    <div class="point-icon">
+                                        <i class="fas fa-phone-alt"></i>
+                                    </div>
+                                    <div class="point-label">Alert Received</div>
+                                </div>
+                                
+                                <div class="status-point active">
+                                    <div class="point-icon">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                    <div class="point-label">Team Assigned</div>
+                                </div>
+                                
+                                <div class="status-point active">
+                                    <div class="point-icon">
+                                        <i class="fas fa-ambulance"></i>
+                                    </div>
+                                    <div class="point-label">En Route</div>
+                                </div>
+                                
+                                <div class="status-point">
+                                    <div class="point-icon">
+                                        <i class="fas fa-map-pin"></i>
+                                    </div>
+                                    <div class="point-label">Arrived</div>
+                                </div>
+                                
+                                <div class="status-point">
+                                    <div class="point-icon">
+                                        <i class="fas fa-hospital"></i>
+                                    </div>
+                                    <div class="point-label">Hospital</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="ambulance-info">
+                            <div class="info-card">
+                                <div class="info-label">Ambulance ID</div>
+                                <div class="info-value">AMB-007</div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-label">Current Speed</div>
+                                <div class="info-value" id="currentSpeed">85 km/h</div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-label">ETA</div>
+                                <div class="info-value" id="etaTime">8 min</div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-label">Team Leader</div>
+                                <div class="info-value">Dr. Sarah Smith</div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-label">Patient Status</div>
+                                <div class="info-value" style="color: var(--warning);">Critical</div>
+                            </div>
+                            
+                            <div class="info-card">
+                                <div class="info-label">Distance</div>
+                                <div class="info-value">3.2 km</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Map Section -->
+                <section class="content-section" id="map-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <div class="section-icon" style="background: linear-gradient(45deg, var(--accent), #5352ED);">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <span>Live GPS Tracking</span>
+                        </div>
+                        <div class="section-controls">
+                            <button class="btn" id="centerMap">
+                                <i class="fas fa-crosshairs"></i> Center Map
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="map-container">
+                        <div class="map-overlay">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <h3>Live Ambulance Tracking</h3>
+                            <p>Real-time GPS tracking of ambulance location</p>
+                            <p style="margin-top: 10px; font-size: 14px;">Ambulance AMB-007 en route to emergency location</p>
+                        </div>
+                        
+                        <div class="map-controls">
+                            <button class="map-btn" id="zoomIn">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button class="map-btn" id="zoomOut">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="map-btn" id="openMapModal">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="location-details" style="margin-top: 25px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 50px; height: 50px; background: var(--light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                                <i class="fas fa-ambulance"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--dark); margin-bottom: 5px;">Ambulance Location</h4>
+                                <p style="color: #666; font-size: 14px;">123 Emergency Street, Moving toward patient</p>
+                            </div>
+                        </div>
+                        
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="width: 50px; height: 50px; background: var(--light); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent);">
+                                <i class="fas fa-map-pin"></i>
+                            </div>
+                            <div>
+                                <h4 style="color: var(--dark); margin-bottom: 5px;">Destination</h4>
+                                <p style="color: #666; font-size: 14px;">456 Patient Avenue, Critical emergency</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Documents Section -->
+                <section class="content-section" id="documents-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <div class="section-icon" style="background: linear-gradient(45deg, var(--warning), #FFB142);">
+                                <i class="fas fa-file-medical"></i>
+                            </div>
+                            <span>Emergency Documents</span>
+                        </div>
+                        <div class="section-controls">
+                            <button class="btn" id="uploadDocuments">
+                                <i class="fas fa-upload"></i> Upload Files
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-area" id="mainUploadArea">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            <h3>Upload Emergency Documents</h3>
+                            <p>Drag & drop medical files, reports, or images here</p>
+                            <p style="margin-top: 10px; font-size: 13px;">Supports: PDF, DOC, JPG, PNG, DICOM (Max 25MB)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="documents-grid">
+                        <div class="document-card">
+                            <div class="doc-header">
+                                <div class="doc-icon">
+                                    <i class="fas fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <div class="doc-name">Patient_Report.pdf</div>
+                                    <div class="doc-meta">Medical Report • 2.4 MB</div>
+                                </div>
+                            </div>
+                            <div class="doc-actions">
+                                <button class="doc-action-btn" data-action="preview">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button class="doc-action-btn" data-action="download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="doc-header">
+                                <div class="doc-icon">
+                                    <i class="fas fa-file-image"></i>
+                                </div>
+                                <div>
+                                    <div class="doc-name">ECG_Reading.jpg</div>
+                                    <div class="doc-meta">Medical Image • 1.8 MB</div>
+                                </div>
+                            </div>
+                            <div class="doc-actions">
+                                <button class="doc-action-btn" data-action="preview">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button class="doc-action-btn" data-action="download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="document-card">
+                            <div class="doc-header">
+                                <div class="doc-icon">
+                                    <i class="fas fa-file-contract"></i>
+                                </div>
+                                <div>
+                                    <div class="doc-name">Consent_Form.docx</div>
+                                    <div class="doc-meta">Legal Document • 0.8 MB</div>
+                                </div>
+                            </div>
+                            <div class="doc-actions">
+                                <button class="doc-action-btn" data-action="preview">
+                                    <i class="fas fa-eye"></i> Preview
+                                </button>
+                                <button class="doc-action-btn" data-action="download">
+                                    <i class="fas fa-download"></i> Download
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Section -->
+                <section class="content-section" id="profile-section">
+                    <div class="section-header">
+                        <div class="section-title">
+                            <div class="section-icon" style="background: linear-gradient(45deg, var(--secondary), #7BED9F);">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <span>Medical Professional Profile</span>
+                        </div>
+                        <div class="section-controls">
+                            <button class="btn" id="editProfile">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-container">
+                        <div class="profile-avatar">
+                            DR
+                        </div>
+                        
+                        <h2 class="profile-name">Dr. Robert Chen</h2>
+                        <div class="profile-role">Senior Emergency Medical Officer</div>
+                        
+                        <div class="profile-info" style="max-width: 600px; margin: 0 auto; text-align: left; background: #F8F9FA; padding: 25px; border-radius: 15px; margin-top: 20px;">
+                            <h3 style="color: var(--dark); margin-bottom: 15px; font-size: 18px;">Professional Information</h3>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;">
+                                <div>
+                                    <p><strong>License No:</strong> EM-789456</p>
+                                    <p><strong>Specialization:</strong> Emergency Medicine</p>
+                                    <p><strong>Experience:</strong> 12 Years</p>
+                                </div>
+                                <div>
+                                    <p><strong>Current Hospital:</strong> City General</p>
+                                    <p><strong>Shift:</strong> 24/7 Emergency</p>
+                                    <p><strong>Contact:</strong> +1 (555) 123-4567</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <div class="stat-value">247</div>
+                                <div class="stat-label">Emergencies Handled</div>
+                            </div>
+                            
+                            <div class="profile-stat">
+                                <div class="stat-value">98.5%</div>
+                                <div class="stat-label">Success Rate</div>
+                            </div>
+                            
+                            <div class="profile-stat">
+                                <div class="stat-value">3,456</div>
+                                <div class="stat-label">Hours on Duty</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Modal -->
+    <div class="modal" id="mapModal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="section-header" style="background: var(--dark); color: white; padding: 25px 30px; border-radius: 25px 25px 0 0;">
+                <div class="section-title">
+                    <div class="section-icon" style="background: white; color: var(--dark);">
+                        <i class="fas fa-map"></i>
+                    </div>
+                    <span>Live Ambulance Tracking</span>
+                </div>
+                <button class="close-modal" id="closeMapModal" style="background: transparent; color: white; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div class="map-container" style="height: 500px; margin: 0; border-radius: 0;">
+                <div class="map-overlay">
+                    <i class="fas fa-satellite"></i>
+                    <h3>Full Screen GPS Tracking</h3>
+                    <p>Ambulance AMB-007 • ETA: 8 minutes</p>
+                    <p style="margin-top: 10px;">Real-time location tracking with traffic updates</p>
+                </div>
+            </div>
+            
+            <div style="padding: 25px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div>
+                    <h4 style="color: var(--dark); margin-bottom: 10px;">Ambulance Details</h4>
+                    <p style="color: #666;"><strong>Vehicle:</strong> AMB-007 (Ford Transit)</p>
+                    <p style="color: #666;"><strong>Team:</strong> Dr. Sarah Smith, 2 Paramedics</p>
+                    <p style="color: #666;"><strong>Equipment:</strong> Full Emergency Kit</p>
+                </div>
+                <div>
+                    <button class="btn" style="background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                        <i class="fas fa-directions"></i> Get Live Directions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <script src="35.dashboard-Status-tracking.js"></script>
+</body>
+</html>

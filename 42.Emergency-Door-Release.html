@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Secure - Emergency Egress System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="42.Emergency-Door-Release.css">
+</head>
+<body>
+    <!-- Holographic Background -->
+    <div class="hologram-grid"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <div class="logo-holo">
+                    <div class="logo-inner">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-rings"></div>
+                </div>
+                <div>
+                    <h1>QUANTUM SECURE EGRESS</h1>
+                    <p class="subtitle">Multi-Factor Emergency Door Release System with Real-Time Crisis Verification</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Alert Dashboard -->
+        <div class="alert-dashboard">
+            <div class="alert-card" id="fireAlert">
+                <div class="alert-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="alert-content">
+                    <h3>Fire Detection System</h3>
+                    <p>Status: <span class="alert-status">Normal</span></p>
+                </div>
+            </div>
+            
+            <div class="alert-card" id="seismicAlert">
+                <div class="alert-icon">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <div class="alert-content">
+                    <h3>Seismic Activity Monitor</h3>
+                    <p>Status: <span class="alert-status">Normal</span></p>
+                </div>
+            </div>
+            
+            <div class="alert-card" id="securityAlert">
+                <div class="alert-icon">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="alert-content">
+                    <h3>Security Threat Level</h3>
+                    <p>Status: <span class="alert-status">Level 1 - Normal</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Control Area -->
+        <div class="main-control-area">
+            <!-- Crisis Verification Panel -->
+            <div class="verification-panel">
+                <div class="panel-header">
+                    <h2><i class="fas fa-user-check"></i> CRISIS VERIFICATION</h2>
+                    <div class="status-indicator" id="verificationStatus">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Verification: 0/4 Complete</span>
+                    </div>
+                </div>
+                
+                <div class="verification-steps">
+                    <!-- Step 1: Alert Confirmation -->
+                    <div class="verification-step" id="step1">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <div class="step-icon">1</div>
+                                <h3>Alert System Verification</h3>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="step-content">
+                            <p>Confirm at least one emergency alert system is active.</p>
+                            <div class="alert-buttons" style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="btn-simulate" data-alert="fire">Simulate Fire Alert</button>
+                                <button class="btn-simulate" data-alert="seismic">Simulate Seismic Alert</button>
+                                <button class="btn-simulate" data-alert="security">Simulate Security Alert</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Biometric Verification -->
+                    <div class="verification-step" id="step2">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <div class="step-icon">2</div>
+                                <h3>Biometric Authorization</h3>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="step-content">
+                            <p>Biometric verification required for emergency authorization.</p>
+                            <div class="biometric-scanner">
+                                <div class="scanner-line"></div>
+                                <div class="scanner-placeholder">Place hand on scanner</div>
+                            </div>
+                            <button class="btn-simulate" id="scanFingerprint">Simulate Fingerprint Scan</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Verbal Confirmation -->
+                    <div class="verification-step" id="step3">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <div class="step-icon">3</div>
+                                <h3>Verbal Confirmation</h3>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="step-content">
+                            <p>Record verbal confirmation of emergency situation.</p>
+                            <div style="margin: 15px 0; display: flex; align-items: center; gap: 15px;">
+                                <button class="btn-simulate" id="recordAudio">
+                                    <i class="fas fa-microphone"></i> Start Recording
+                                </button>
+                                <div id="recordingStatus" style="color: var(--text-muted);">
+                                    Ready to record
+                                </div>
+                            </div>
+                            <div id="audioVisualizer" style="width: 100%; height: 40px; background: rgba(0,0,0,0.3); border-radius: 5px; overflow: hidden; margin-top: 10px; display: none;">
+                                <div style="width: 0%; height: 100%; background: var(--accent); transition: width 0.1s;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 4: Final Authorization -->
+                    <div class="verification-step" id="step4">
+                        <div class="step-header">
+                            <div class="step-title">
+                                <div class="step-icon">4</div>
+                                <h3>Final Authorization</h3>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="step-content">
+                            <p>Confirm all emergency protocols have been followed and accept responsibility for emergency release.</p>
+                            <div style="margin-top: 20px;">
+                                <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                                    <input type="checkbox" id="finalAuthorization">
+                                    <span>I verify this is a genuine emergency and accept responsibility for activating the emergency release system.</span>
+                                </label>
+                            </div>
+                            <button class="btn-simulate" id="authorizeRelease" style="margin-top: 20px; width: 100%;" disabled>
+                                AUTHORIZE EMERGENCY RELEASE
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Emergency Release Panel -->
+            <div class="release-panel">
+                <div class="release-status">
+                    <div class="status-indicator" id="releaseStatus">
+                        <i class="fas fa-lock"></i>
+                        <span>SYSTEM LOCKED</span>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Emergency release will unlock all security doors in the facility</p>
+                </div>
+                
+                <button class="emergency-release-btn" id="emergencyReleaseBtn" disabled>
+                    <i class="fas fa-door-open"></i>
+                    EMERGENCY<br>RELEASE
+                </button>
+                
+                <div class="release-countdown" id="releaseCountdown">
+                    RELEASING IN: <span id="countdownValue">5</span>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        This action will trigger facility-wide alarms and notify emergency services
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- System Logs -->
+        <div class="system-logs">
+            <div class="logs-header">
+                <h3><i class="fas fa-clipboard-list"></i> SYSTEM LOGS</h3>
+                <button class="btn-simulate" id="clearLogs">Clear Logs</button>
+            </div>
+            <div class="logs-container" id="logsContainer">
+                <div class="log-entry">
+                    <div class="log-time">12:45:23</div>
+                    <div class="log-message">System initialized. All sensors online.</div>
+                </div>
+                <div class="log-entry">
+                    <div class="log-time">12:46:10</div>
+                    <div class="log-message">Emergency protocols loaded. Verification system ready.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Alert Notification -->
+        <div class="alert-notification" id="alertNotification">
+            <h4><i class="fas fa-exclamation-triangle"></i> CRISIS ALERT</h4>
+            <p id="alertMessage">Emergency situation detected! Initiate verification protocols.</p>
+            <button class="btn-simulate" id="dismissAlert" style="margin-top: 10px;">Acknowledge</button>
+        </div>
+    </div>
+
+    <script src="42.Emergency-Door-Release.js"></script>
+</body>
+</html>

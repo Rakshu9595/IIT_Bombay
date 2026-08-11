@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Login | Fleet Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="58.Driver-Login-Page.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left side with branding and info -->
+        <div class="login-left">
+            <div class="logo-container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <span>FleetDrive</span>
+                </div>
+            </div>
+            
+            <h1>Driver Portal Login</h1>
+            <p>Access your driver dashboard to manage routes, view assignments, track deliveries, and update your status in real-time.</p>
+            
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <div class="feature-text">View and manage daily routes</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="feature-text">Real-time delivery tracking</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="feature-text">Performance analytics</div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="feature-text">Instant notifications</div>
+                </div>
+            </div>
+            
+            <div class="floating" style="position: absolute; bottom: 30px; right: 30px; font-size: 12px; opacity: 0.7;">
+                <i class="fas fa-lock"></i> Secure SSL Encryption
+            </div>
+        </div>
+        
+        <!-- Right side with login form -->
+        <div class="login-right">
+            <div class="login-header">
+                <h2>Sign In to Your Account</h2>
+                <p>Enter your credentials to access the driver dashboard</p>
+            </div>
+            
+            <!-- Error Message Box -->
+            <div class="error-message" id="errorMessage">
+                <i class="fas fa-exclamation-circle"></i> <span id="errorText">Invalid email or password. Please try again.</span>
+            </div>
+            
+            <!-- Login Form -->
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email or Username</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="email" class="form-control" placeholder="driver@example.com or driver123" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn pulse" id="loginBtn"  onclick="window.location.href='59.Driver-Dashboard.html'">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                    <div class="loading" id="loadingSpinner"></div>
+                </button>
+                
+                <div class="success-animation" id="successMessage"  onclick="window.location.href='59.Driver-Dashboard.html'">
+                    <i class="fas fa-check-circle"></i> Login successful! Redirecting...
+                </div>
+            </form>
+            
+            <div class="forgot-password">
+                <a href="#" id="forgotPassword">Forgot your password?</a>
+            </div>
+        </div>
+    </div>
+    <script src="58.Driver-Login-Page.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Profile | Self-Updatable Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="45.driver-profile.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon pulse-animation">
+                    <i class="fas fa-id-card"></i>
+                </div>
+                <h1>Driver Profile</h1>
+            </div>
+            <p class="subtitle">Self-updatable details with real-time information and advanced management tools.</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Profile and Details Section -->
+            <div class="profile-container">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-img-container">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Driver Photo" class="profile-img">
+                            <button class="edit-img-btn" id="editImageBtn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <h2 class="driver-name">Michael Rodriguez</h2>
+                        <p class="driver-id">Driver ID: D-7842-2023</p>
+                        <div class="driver-status">Active • Verified</div>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Contact Number</h3>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Email Address</h3>
+                                <p>michael.rodriguez@example.com</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Location</h3>
+                                <p>Los Angeles, CA</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <h3>Member Since</h3>
+                                <p>March 15, 2018</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Card -->
+                <div class="details-card">
+                    <div class="card-header">
+                        <h2 class="card-title">Driver Details</h2>
+                        <button class="edit-toggle-btn" id="editToggleBtn">
+                            <i class="fas fa-edit"></i>
+                            <span>Edit Details</span>
+                        </button>
+                    </div>
+                    <form class="details-form" id="driverForm">
+                        <div class="form-group">
+                            <label for="fullName">Full Name</label>
+                            <div class="input-group">
+                                <input type="text" id="fullName" class="form-control" value="Michael Rodriguez" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="licenseNumber">License Number</label>
+                            <div class="input-group">
+                                <input type="text" id="licenseNumber" class="form-control" value="CA-7894561230" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehicleType">Vehicle Type</label>
+                            <div class="input-group">
+                                <input type="text" id="vehicleType" class="form-control" value="SUV - Ford Explorer" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="vehiclePlate">Vehicle Plate</label>
+                            <div class="input-group">
+                                <input type="text" id="vehiclePlate" class="form-control" value="7ABC123" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="experience">Driving Experience</label>
+                            <div class="input-group">
+                                <input type="text" id="experience" class="form-control" value="8 years" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredArea">Preferred Area</label>
+                            <div class="input-group">
+                                <input type="text" id="preferredArea" class="form-control" value="West Coast" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="language">Languages</label>
+                            <div class="input-group">
+                                <input type="text" id="language" class="form-control" value="English, Spanish" disabled>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="availability">Availability</label>
+                            <div class="input-group">
+                                <input type="text" id="availability" class="form-control" value="Full-time" disabled>
+                            </div>
+                        </div>
+                        <button type="button" class="save-btn" id="saveBtn">
+                            <i class="fas fa-save"></i>
+                            <span>Save Changes</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-icon safety">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="stat-value">98.7%</div>
+                    <div class="stat-label">Safety Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon miles">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="stat-value">124,580</div>
+                    <div class="stat-label">Total Miles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon hours">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value">2,840</div>
+                    <div class="stat-label">Drive Hours</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon rating">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value">4.9</div>
+                    <div class="stat-label">Customer Rating</div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Driver Profile Management System &copy; 2023. All rights reserved.</p>
+            <p>Last updated: <span id="currentDate"></span></p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span>Profile updated successfully!</span>
+    </div>
+
+    <script src="45.driver-profile.js"></script>
+</body>
+</html>

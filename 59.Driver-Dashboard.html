@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Driver Dashboard | SafeDrive Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="59.Driver-Dashboard.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <div class="sidebar-logo-text">
+                        <h2>SafeDrive Pro</h2>
+                        <p>Driver Safety System</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" >
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Trips</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Alerts</span>
+                    <span class="notification-badge" style="margin-left: auto;">3</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-route"></i>
+                    <span>Routes</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help</span>
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <div class="driver-status">
+                    <div class="profile-badge">
+                        <i class="fas fa-circle" style="font-size: 8px;"></i>
+                        On Duty
+                    </div>
+                </div>
+                <button class="modal-close" id="logout-btn" style="width: auto; padding: 8px 15px; background: var(--light);">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </nav>
+        
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="page-title">
+                        <h1>Driver Dashboard</h1>
+                        <p>Welcome back, John. Drive safe today!</p>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <div class="header-notification" id="notificationBtn" aria-label="View notifications">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge">3</div>
+                    </div>
+                    
+                    <div class="header-profile" id="profileBtn">
+                        <div class="profile-avatar">JD</div>
+                        <div class="profile-info">
+                            <h4>John Driver</h4>
+                            <p>License: DL-789456</p>
+                        </div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Cards Grid -->
+            <div class="dashboard-grid">
+                <!-- Profile Summary Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title profile">
+                            <i class="fas fa-user-shield"></i>
+                            <div>
+                                <h3>Driver Profile</h3>
+                                <p>Safety rating & performance</p>
+                            </div>
+                        </div>
+                        <div class="profile-badge">
+                            <i class="fas fa-circle" style="font-size: 8px;"></i>
+                            Premium Driver
+                        </div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">4.8</div>
+                            <div class="stat-label">Safety Rating</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">92%</div>
+                            <div class="stat-label">Safety Score</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-label">Total Trips</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">2,845h</div>
+                            <div class="stat-label">Driving Hours</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Active Trip Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title trip">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <div>
+                                <h3>Active Trip</h3>
+                                <p>LA to Las Vegas • 285 miles</p>
+                            </div>
+                        </div>
+                        <div class="profile-badge">
+                            <i class="far fa-clock"></i>
+                            2h 15m remaining
+                        </div>
+                    </div>
+                    
+                    <div class="trip-progress-container">
+                        <div class="trip-progress-info">
+                            <span>65% Complete</span>
+                            <span>185/285 miles</span>
+                        </div>
+                        <div class="trip-progress-bar">
+                            <div class="trip-progress-fill" id="tripProgress"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="trip-route">
+                        <div class="route-point">
+                            <div class="route-icon route-start">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <h4>Los Angeles</h4>
+                            <p>10:30 AM</p>
+                        </div>
+                        
+                        <div class="route-point">
+                            <div class="route-icon route-current">
+                                <i class="fas fa-location-arrow"></i>
+                            </div>
+                            <h4>Barstow</h4>
+                            <p>Current Location</p>
+                        </div>
+                        
+                        <div class="route-point">
+                            <div class="route-icon route-end">
+                                <i class="fas fa-map-pin"></i>
+                            </div>
+                            <h4>Las Vegas</h4>
+                            <p>Est. 1:45 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Live Alerts Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <div class="card-title alerts">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h3>Safety Alerts</h3>
+                                <p>Real-time hazard notifications</p>
+                            </div>
+                        </div>
+                        <button class="profile-badge" id="viewAllAlerts" style="border: none; cursor: pointer;">
+                            View All
+                        </button>
+                    </div>
+                    
+                    <div class="alerts-container">
+                        <div class="alert-item">
+                            <div class="alert-icon alert-danger">
+                                <i class="fas fa-skull-crossbones"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Fatigue Detected</h4>
+                                <p>Driver drowsiness detected. Take a break.</p>
+                            </div>
+                            <div class="alert-time">5 min ago</div>
+                        </div>
+                        
+                        <div class="alert-item warning">
+                            <div class="alert-icon alert-warning">
+                                <i class="fas fa-road"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Slippery Road Ahead</h4>
+                                <p>Next 5 miles have poor conditions.</p>
+                            </div>
+                            <div class="alert-time">12 min ago</div>
+                        </div>
+                        
+                        <div class="alert-item safe">
+                            <div class="alert-icon alert-safe">
+                                <i class="fas fa-car-crash"></i>
+                            </div>
+                            <div class="alert-content">
+                                <h4>Accident Hotspot</h4>
+                                <p>High accident zone in 2 miles.</p>
+                            </div>
+                            <div class="alert-time">22 min ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions Section -->
+            <section class="quick-actions-section">
+                <div class="section-title">
+                    <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <p class="profile-badge" style="background: #F0F9FF; color: var(--primary);">
+                        Tap for instant access
+                    </p>
+                </div>
+                
+                <div class="actions-grid">
+                    <div class="action-card predict"  onclick="window.location.href='60. Accident-Prediction-Page.html'" role="button" tabindex="0">
+                        <div class="action-icon" >
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Predict Accident</h3>
+                        <p>AI-based risk assessment for your current route and driving patterns</p>
+                        <div class="action-badge">Risk Analysis</div>
+                    </div>
+                    
+                    <div class="action-card route"  onclick="window.location.href='62. Safe-Route-Page.html'" role="button" tabindex="0">
+                        <div class="action-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <h3>Safe Route</h3>
+                        <p>Get the safest route to your destination based on real-time conditions</p>
+                        <div class="action-badge">Navigation</div>
+                    </div>
+                    
+                    <div class="action-card alerts" onclick="window.location.href='61. Danger-Alert-Page.html'" role="button" tabindex="0">
+                        <div class="action-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Danger Alerts</h3>
+                        <p>View real-time hazard alerts and warnings on your current route</p>
+                        <div class="action-badge">3 New</div>
+                    </div>
+                    
+                    <div class="action-card sos"  onclick="window.location.href='63.Emergency-SOS-Page.html'" role="button" tabindex="0">
+                        <div class="action-icon">
+                            <i class="fas fa-phone-alt"></i>
+                        </div>
+                        <h3>Emergency SOS</h3>
+                        <p>Immediate emergency assistance with your exact location and details</p>
+                        <div class="action-badge">Emergency</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Bottom Navigation (Mobile) -->
+        <nav class="bottom-nav" aria-label="Mobile navigation">
+            <div class="nav-items">
+                <a href="#" class="nav-item-mobile active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item-mobile">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Trips</span>
+                </a>
+                <a href="#" class="nav-item-mobile" id="mobileSOS">
+                    <i class="fas fa-phone-alt" style="color: var(--danger);"></i>
+                    <span style="color: var(--danger);">SOS</span>
+                </a>
+                <a href="#" class="nav-item-mobile">
+                    <i class="fas fa-bell"></i>
+                    <span>Alerts</span>
+                </a>
+                <a href="#" class="nav-item-mobile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- Notifications Modal -->
+        <div class="modal-overlay" id="notificationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Notifications</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="alerts-container">
+                    <div class="alert-item">
+                        <div class="alert-icon alert-danger">
+                            <i class="fas fa-skull-crossbones"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Fatigue Alert</h4>
+                            <p>Driver drowsiness detected. Please take a break immediately.</p>
+                        </div>
+                        <div class="alert-time">5 min ago</div>
+                    </div>
+                    
+                    <div class="alert-item warning">
+                        <div class="alert-icon alert-warning">
+                            <i class="fas fa-cloud-rain"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Weather Warning</h4>
+                            <p>Heavy rain expected in your area in 15 minutes.</p>
+                        </div>
+                        <div class="alert-time">18 min ago</div>
+                    </div>
+                    
+                    <div class="alert-item">
+                        <div class="alert-icon alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Speed Alert</h4>
+                            <p>You exceeded the speed limit in the last 5 miles.</p>
+                        </div>
+                        <div class="alert-time">45 min ago</div>
+                    </div>
+                    
+                    <div class="alert-item safe">
+                        <div class="alert-icon alert-safe">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Safe Driving</h4>
+                            <p>Great driving! Your safety score increased by 2 points.</p>
+                        </div>
+                        <div class="alert-time">2 hours ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="59.Driver-Dashboard.js"></script>
+</body>
+</html>

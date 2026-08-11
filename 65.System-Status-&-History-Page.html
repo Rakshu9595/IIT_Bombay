@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveSafe | System Status & History</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="65.System-Status-&-History-Page.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>Drive<span>Safe</span></h1>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="routes.html"><i class="fas fa-route"></i> Routes</a>
+                <a href="alerts.html"><i class="fas fa-bell"></i> Alerts</a>
+                <a href="history.html" class="active"><i class="fas fa-history"></i> History</a>
+                <a href="reports.html"><i class="fas fa-chart-bar"></i> Reports</a>
+                
+                <div class="user-profile tooltip" data-tooltip="Driver Profile">
+                    <div class="user-avatar">JD</div>
+                    <span>John Driver</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>System Status & History</h1>
+            <p>Comprehensive audit trail of all safety events, predictions, routes, and alerts for analysis and compliance.</p>
+            <div class="filter-actions">
+                <button class="btn btn-secondary" id="printBtn">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export Data
+                </button>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="quick-stats">
+            <div class="stat-card accident">
+                <div class="stat-icon">
+                    <i class="fas fa-car-crash"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Accident Predictions</h3>
+                    <p>AI-identified potential incidents</p>
+                    <div class="stat-number">42</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-down"></i> 12% from last month
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card route">
+                <div class="stat-icon">
+                    <i class="fas fa-route"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Safe Routes</h3>
+                    <p>Routes recommended to drivers</p>
+                    <div class="stat-number">128</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> 18% from last month
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card sos">
+                <div class="stat-icon">
+                    <i class="fas fa-life-ring"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>SOS Alerts</h3>
+                    <p>Emergency signals activated</p>
+                    <div class="stat-number">7</div>
+                    <div class="stat-change negative">
+                        <i class="fas fa-arrow-up"></i> 2 this month
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stat-card alert">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3>Danger Alerts</h3>
+                    <p>Real-time hazard notifications</p>
+                    <div class="stat-number">89</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-down"></i> 24% from last month
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="filter-header">
+                <h2><i class="fas fa-filter"></i> Filter History Data</h2>
+                <div class="filter-actions">
+                    <button class="btn btn-icon" id="resetFilters">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn btn-primary" id="applyFilters">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                </div>
+            </div>
+            
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="dateRange"><i class="far fa-calendar"></i> Date Range</label>
+                    <select id="dateRange" class="filter-select">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week" selected>Last 7 Days</option>
+                        <option value="month">Last 30 Days</option>
+                        <option value="quarter">Last 3 Months</option>
+                        <option value="year">Last Year</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="eventType"><i class="fas fa-list"></i> Event Type</label>
+                    <select id="eventType" class="filter-select">
+                        <option value="all">All Events</option>
+                        <option value="accident">Accident Predictions</option>
+                        <option value="route">Safe Routes</option>
+                        <option value="sos">SOS Alerts</option>
+                        <option value="alert">Danger Alerts</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="severity"><i class="fas fa-exclamation-circle"></i> Severity Level</label>
+                    <select id="severity" class="filter-select">
+                        <option value="all">All Severity</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="driver"><i class="fas fa-user"></i> Driver</label>
+                    <select id="driver" class="filter-select">
+                        <option value="all">All Drivers</option>
+                        <option value="jd">John Driver</option>
+                        <option value="sj">Sarah Johnson</option>
+                        <option value="rc">Robert Chen</option>
+                        <option value="mr">Michael Rodriguez</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accident Predictions History -->
+        <section class="history-section">
+            <div class="section-header accident">
+                <h2>
+                    <div class="section-icon">
+                        <i class="fas fa-car-crash"></i>
+                    </div>
+                    Past Accident Predictions
+                </h2>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="refreshAccidents">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-table-container">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Location</th>
+                                <th>Risk Level</th>
+                                <th>Prediction Accuracy</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 15, 2023 - 08:42 AM</td>
+                                <td>Highway I-95, Mile 42</td>
+                                <td>
+                                    <div class="severity-indicator">
+                                        <div class="severity-dot severity-high"></div>
+                                        High
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="tooltip" data-tooltip="AI confidence level for this prediction">
+                                        92% <i class="fas fa-info-circle" style="color: var(--accent-info);"></i>
+                                    </div>
+                                </td>
+                                <td><span class="status-badge status-danger">Predicted</span></td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        Details <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jun 14, 2023 - 05:20 PM</td>
+                                <td>Downtown, 5th & Main St</td>
+                                <td>
+                                    <div class="severity-indicator">
+                                        <div class="severity-dot severity-medium"></div>
+                                        Medium
+                                    </div>
+                                </td>
+                                <td>87%</td>
+                                <td><span class="status-badge status-success">Avoided</span></td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        Details <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jun 12, 2023 - 10:15 AM</td>
+                                <td>North Bridge Intersection</td>
+                                <td>
+                                    <div class="severity-indicator">
+                                        <div class="severity-dot severity-high"></div>
+                                        High
+                                    </div>
+                                </td>
+                                <td>95%</td>
+                                <td><span class="status-badge status-danger">Predicted</span></td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        Details <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jun 10, 2023 - 07:30 PM</td>
+                                <td>River Road, Curve #3</td>
+                                <td>
+                                    <div class="severity-indicator">
+                                        <div class="severity-dot severity-low"></div>
+                                        Low
+                                    </div>
+                                </td>
+                                <td>78%</td>
+                                <td><span class="status-badge status-success">Avoided</span></td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        Details <i class="fas fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safe Routes History -->
+        <section class="history-section">
+            <div class="section-header route">
+                <h2>
+                    <div class="section-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    Previous Safe Routes
+                </h2>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="viewAllRoutes">
+                        View All <i class="fas fa-external-link-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-table-container">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Distance</th>
+                                <th>Safety Score</th>
+                                <th>Driver</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 16, 2023</td>
+                                <td>Central Station</td>
+                                <td>Airport Terminal</td>
+                                <td>12.4 miles</td>
+                                <td>
+                                    <div class="tooltip" data-tooltip="Safety score out of 100">
+                                        94/100 <span class="status-badge status-success" style="margin-left: 8px;">Excellent</span>
+                                    </div>
+                                </td>
+                                <td>John Driver</td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        <i class="fas fa-map-marked-alt"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jun 15, 2023</td>
+                                <td>Office Building A</td>
+                                <td>Residential Complex B</td>
+                                <td>8.7 miles</td>
+                                <td>89/100 <span class="status-badge status-success" style="margin-left: 8px;">Good</span></td>
+                                <td>Sarah Johnson</td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        <i class="fas fa-map-marked-alt"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jun 14, 2023</td>
+                                <td>Shopping Mall</td>
+                                <td>City Park</td>
+                                <td>5.2 miles</td>
+                                <td>96/100 <span class="status-badge status-success" style="margin-left: 8px;">Excellent</span></td>
+                                <td>Robert Chen</td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        <i class="fas fa-map-marked-alt"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jun 13, 2023</td>
+                                <td>Home Address</td>
+                                <td>Downtown Office</td>
+                                <td>10.1 miles</td>
+                                <td>91/100 <span class="status-badge status-success" style="margin-left: 8px;">Excellent</span></td>
+                                <td>Michael Rodriguez</td>
+                                <td>
+                                    <a href="#" class="action-link">
+                                        <i class="fas fa-map-marked-alt"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOS History -->
+        <section class="history-section">
+            <div class="section-header sos">
+                <h2>
+                    <div class="section-icon">
+                        <i class="fas fa-life-ring"></i>
+                    </div>
+                    SOS History
+                </h2>
+                <div class="section-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-file-export"></i> Export
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-table-container">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Activation Time</th>
+                                <th>Driver</th>
+                                <th>Location</th>
+                                <th>Response Time</th>
+                                <th>Emergency Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 14, 2023 - 09:22 AM</td>
+                                <td>Michael Rodriguez</td>
+                                <td>Highway I-80, Exit 102</td>
+                                <td>
+                                    <div class="tooltip" data-tooltip="Time from SOS activation to first responder arrival">
+                                        4 min 32 sec <span class="status-badge status-success" style="margin-left: 8px;">Fast</span>
+                                    </div>
+                                </td>
+                                <td>Medical Emergency</td>
+                                <td><span class="status-badge status-success">Resolved</span></td>
+                            </tr>
+                            <tr>
+                                <td>Jun 10, 2023 - 03:45 PM</td>
+                                <td>Sarah Johnson</td>
+                                <td>Mountain View Road</td>
+                                <td>6 min 15 sec <span class="status-badge status-warning" style="margin-left: 8px;">Moderate</span></td>
+                                <td>Vehicle Breakdown</td>
+                                <td><span class="status-badge status-success">Resolved</span></td>
+                            </tr>
+                            <tr>
+                                <td>Jun 05, 2023 - 11:10 PM</td>
+                                <td>Robert Chen</td>
+                                <td>Industrial Zone, Block 7</td>
+                                <td>8 min 03 sec <span class="status-badge status-warning" style="margin-left: 8px;">Slow</span></td>
+                                <td>Accident</td>
+                                <td><span class="status-badge status-info">Assisted</span></td>
+                            </tr>
+                            <tr>
+                                <td>May 28, 2023 - 02:15 PM</td>
+                                <td>John Driver</td>
+                                <td>City Center Parking</td>
+                                <td>3 min 45 sec <span class="status-badge status-success" style="margin-left: 8px;">Fast</span></td>
+                                <td>Security Threat</td>
+                                <td><span class="status-badge status-success">Resolved</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danger Alerts Log -->
+        <section class="history-section">
+            <div class="section-header alert">
+                <h2>
+                    <div class="section-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    Danger Alerts Log
+                </h2>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="configureAlerts">
+                        <i class="fas fa-cog"></i> Configure
+                    </button>
+                </div>
+            </div>
+            
+            <div class="history-table-container">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alert Time</th>
+                                <th>Alert Type</th>
+                                <th>Location</th>
+                                <th>Severity</th>
+                                <th>Driver Notified</th>
+                                <th>Action Taken</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Jun 16, 2023 - 07:15 AM</td>
+                                <td>
+                                    <div class="tooltip" data-tooltip="Road hazard detected by sensors">
+                                        <i class="fas fa-road"></i> Road Hazard
+                                    </div>
+                                </td>
+                                <td>Maple St, between 3rd & 4th</td>
+                                <td><span class="status-badge status-warning">Medium</span></td>
+                                <td>Yes (3 drivers)</td>
+                                <td>Route diverted</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 15, 2023 - 12:30 PM</td>
+                                <td><i class="fas fa-cloud-rain"></i> Adverse Weather</td>
+                                <td>Northern Expressway</td>
+                                <td><span class="status-badge status-danger">High</span></td>
+                                <td>Yes (12 drivers)</td>
+                                <td>Speed advisory issued</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 15, 2023 - 09:05 AM</td>
+                                <td><i class="fas fa-traffic-light"></i> Traffic Congestion</td>
+                                <td>City Center Loop</td>
+                                <td><span class="status-badge status-info">Low</span></td>
+                                <td>Yes (5 drivers)</td>
+                                <td>Alternative route suggested</td>
+                            </tr>
+                            <tr>
+                                <td>Jun 14, 2023 - 05:45 PM</td>
+                                <td><i class="fas fa-car-crash"></i> Accident Ahead</td>
+                                <td>Highway I-95, Southbound</td>
+                                <td><span class="status-badge status-danger">High</span></td>
+                                <td>Yes (8 drivers)</td>
+                                <td>Immediate reroute</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="pagination">
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>DriveSafe System</h3>
+                    <p>Advanced predictive safety platform for fleet management and driver security.</p>
+                    <p><i class="fas fa-certificate"></i> ISO 27001 Certified</p>
+                    <p><i class="fas fa-shield-alt"></i> GDPR Compliant</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="routes.html"><i class="fas fa-route"></i> Live Routes</a>
+                    <a href="alerts.html"><i class="fas fa-bell"></i> Alert Center</a>
+                    <a href="reports.html"><i class="fas fa-chart-pie"></i> Analytics</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Support</h3>
+                    <a href="mailto:support@drivesafe.com"><i class="fas fa-envelope"></i> support@drivesafe.com</a>
+                    <a href="tel:+18002345678"><i class="fas fa-phone"></i> +1 (800) 234-5678</a>
+                    <p><i class="fas fa-clock"></i> 24/7 Emergency Support</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>System Status</h3>
+                    <p><i class="fas fa-circle" style="color: #4caf50;"></i> All Systems Operational</p>
+                    <p><i class="fas fa-database"></i> Last Updated: Today, 08:42 AM</p>
+                    <p><i class="fas fa-sync-alt"></i> Next Refresh: 10:00 AM</p>
+                    <a href="#" class="btn btn-secondary" style="margin-top: 15px;">
+                        <i class="fas fa-history"></i> View System Logs
+                    </a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 DriveSafe Predictive Safety System. All rights reserved. | v3.2.1</p>
+                <p>Data is encrypted and secured. Last audit: June 15, 2025</p>
+            </div>
+        </div>
+    </footer>
+
+  <script src="65.System-Status-&-History-Page.js"></script>
+</body>
+</html>

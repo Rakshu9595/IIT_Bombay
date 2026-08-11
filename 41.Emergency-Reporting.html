@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Response Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="41.Emergency-Reporting.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+    
+    <!-- Scanning Line -->
+    <div class="scan-line"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-glow"></div>
+            <div class="logo-container">
+                <i class="fas fa-satellite-dish logo-icon"></i>
+                <h1>EMERGENCY RESPONSE HUB</h1>
+            </div>
+            <p class="subtitle">Advanced emergency reporting and monitoring system. All incidents are immediately logged and dispatched to response teams in real-time.</p>
+            
+            <div class="alert-banner">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>⚠️ HIGH ALERT: System is monitoring multiple active incidents. Report new emergencies immediately.</p>
+            </div>
+        </header>
+
+        <div class="main-dashboard">
+            <!-- Emergency Report Card -->
+            <div class="emergency-card">
+                <div class="card-header">
+                    <i class="fas fa-broadcast-tower card-icon"></i>
+                    <div>
+                        <div class="card-title">EMERGENCY BROADCAST</div>
+                        <div class="card-subtitle">Report critical incidents to system administrators</div>
+                    </div>
+                </div>
+
+                <form id="emergencyForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="emergencyType"><i class="fas fa-caret-right"></i> INCIDENT TYPE</label>
+                            <div class="input-container">
+                                <i class="fas fa-biohazard"></i>
+                                <select id="emergencyType" required>
+                                    <option value="" disabled selected>Select incident classification</option>
+                                    <option value="medical">🚑 Medical Emergency</option>
+                                    <option value="fire">🔥 Fire & Smoke</option>
+                                    <option value="security">🛡️ Security Breach</option>
+                                    <option value="hazard">⚠️ Hazardous Materials</option>
+                                    <option value="structural">🏢 Structural Failure</option>
+                                    <option value="cyber">💻 Cyber Attack</option>
+                                    <option value="environmental">🌪️ Environmental Threat</option>
+                                    <option value="other">❓ Other Critical Incident</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location"><i class="fas fa-caret-right"></i> PRECISE LOCATION</label>
+                            <div class="input-container">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <input type="text" id="location" placeholder="Coordinates / Building / Floor" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="description"><i class="fas fa-caret-right"></i> INCIDENT DETAILS</label>
+                            <div class="input-container">
+                                <textarea id="description" placeholder="Provide detailed description of the emergency, including number of people affected, immediate dangers, and any actions already taken..." required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label><i class="fas fa-caret-right"></i> THREAT LEVEL ASSESSMENT</label>
+                            <div class="emergency-level-selector">
+                                <div class="level-option low" data-level="low">
+                                    <i class="fas fa-shield-alt level-icon"></i>
+                                    <div class="level-name">LEVEL 1</div>
+                                    <div class="level-desc">Controlled Situation</div>
+                                </div>
+                                
+                                <div class="level-option medium" data-level="medium">
+                                    <i class="fas fa-exclamation-triangle level-icon"></i>
+                                    <div class="level-name">LEVEL 2</div>
+                                    <div class="level-desc">Escalating Threat</div>
+                                </div>
+                                
+                                <div class="level-option high" data-level="high">
+                                    <i class="fas fa-skull-crossbones level-icon"></i>
+                                    <div class="level-name">LEVEL 3</div>
+                                    <div class="level-desc">Critical Emergency</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reporterName"><i class="fas fa-caret-right"></i> REPORTING AGENT</label>
+                            <div class="input-container">
+                                <i class="fas fa-user-secret"></i>
+                                <input type="text" id="reporterName" placeholder="Agent ID / Name">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contact"><i class="fas fa-caret-right"></i> CONTACT CHANNEL</label>
+                            <div class="input-container">
+                                <i class="fas fa-phone-alt"></i>
+                                <input type="text" id="contact" placeholder="Secure line / Radio frequency">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <div class="input-container">
+                            <input type="checkbox" id="confirmEmergency" required style="width: auto; display: inline-block; margin-right: 10px;">
+                            <label for="confirmEmergency" style="display: inline-block;">I confirm this is a REAL emergency requiring IMMEDIATE response team deployment</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-satellite"></i> BROADCAST EMERGENCY SIGNAL
+                    </button>
+                </form>
+            </div>
+
+            <!-- Live Logs Panel -->
+            <div class="logs-panel">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">LIVE INCIDENT LOG</div>
+                        <div class="card-subtitle">Real-time monitoring of all reported incidents</div>
+                    </div>
+                    <div class="logs-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="totalIncidents">14</div>
+                            <div class="stat-label">TOTAL INCIDENTS</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="activeIncidents">3</div>
+                            <div class="stat-label">ACTIVE NOW</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="logs-container" id="logList">
+                    <!-- Logs will be dynamically added here -->
+                </div>
+
+                <div class="admin-alert">
+                    <i class="fas fa-user-shield admin-alert-icon"></i>
+                    <div class="admin-alert-content">
+                        <h4>ADMINISTRATOR ALERT</h4>
+                        <p>All emergency reports are monitored by response team. Average response time: <strong>2.4 minutes</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="41.Emergency-Reporting.js"></script>
+</body>
+</html>

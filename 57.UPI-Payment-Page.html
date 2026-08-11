@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Ticket Payment | UPI Account Integration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="57.UPI-Payment-Page.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-bus"></i>
+                <h1>City Bus Ticket Payment</h1>
+            </div>
+            <p class="subtitle">Pay for your stop-to-stop bus journey using your UPI account</p>
+        </header>
+
+        <!-- Payment Card -->
+        <div class="payment-card">
+            <div class="card-header">
+                <h2>Bus Ticket Payment</h2>
+                <div class="bus-badge">
+                    <i class="fas fa-route"></i>
+                    <span>Route 24B • AC Bus</span>
+                </div>
+            </div>
+            
+            <!-- Account Information -->
+            <div class="account-info">
+                <div class="account-details">
+                    <div class="user-avatar">RS</div>
+                    <div class="user-info">
+                        <h4>Rahul Sharma</h4>
+                        <p>Account ID: UPI2023-7890 • rahul.s@upi</p>
+                    </div>
+                </div>
+                <div class="wallet-balance">
+                    <i class="fas fa-wallet"></i>
+                    <span>Wallet: ₹1,245.50</span>
+                </div>
+            </div>
+            
+            <!-- Journey Details -->
+            <div class="journey-details">
+                <div class="stop-container">
+                    <div class="stop-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="stop-name">Central Station</div>
+                    <div class="stop-time">Boarding • 10:15 AM</div>
+                </div>
+                
+                <div class="journey-line">
+                    <div class="stops-count">4 Stops • 3.2 km</div>
+                    <div class="route-line"></div>
+                    <div class="bus-icon-moving">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <div style="font-size: 0.9rem; color: var(--grey);">Estimated: 12 minutes</div>
+                </div>
+                
+                <div class="stop-container">
+                    <div class="stop-icon">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <div class="stop-name">City Mall</div>
+                    <div class="stop-time">Destination • 10:27 AM</div>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <!-- Fare Calculation -->
+                <div class="fare-calculation">
+                    <h3 class="section-title"><i class="fas fa-calculator"></i> Fare Calculation</h3>
+                    <div class="fare-breakdown">
+                        <div class="fare-row">
+                            <span class="fare-label">Base Fare (0-2 km)</span>
+                            <span class="fare-value">₹12.00</span>
+                        </div>
+                        <div class="fare-row">
+                            <span class="fare-label">Additional Distance (1.2 km × ₹2/km)</span>
+                            <span class="fare-value">₹2.40</span>
+                        </div>
+                        <div class="fare-row">
+                            <span class="fare-label">AC Bus Surcharge</span>
+                            <span class="fare-value">₹5.00</span>
+                        </div>
+                        <div class="fare-row">
+                            <span class="fare-label">Service Tax (5%)</span>
+                            <span class="fare-value">₹0.97</span>
+                        </div>
+                    </div>
+                    
+                    <div class="total-fare">
+                        <div class="total-label">Total Fare</div>
+                        <div class="total-amount">₹20.37</div>
+                    </div>
+                </div>
+                
+                <!-- UPI Apps Section -->
+                <div class="upi-apps">
+                    <h3 class="section-title"><i class="fas fa-mobile-alt"></i> Choose UPI App</h3>
+                    <div class="apps-container">
+                        <div class="app-card" data-app="gpay">
+                            <div class="app-icon gpay">
+                                <i class="fab fa-google"></i>
+                            </div>
+                            <span class="app-name">Google Pay</span>
+                        </div>
+                        
+                        <div class="app-card" data-app="paytm">
+                            <div class="app-icon paytm">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <span class="app-name">Paytm</span>
+                        </div>
+                        
+                        <div class="app-card" data-app="phonepe">
+                            <div class="app-icon phonepe">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <span class="app-name">PhonePe</span>
+                        </div>
+                    </div>
+                    
+                    <button id="payButton" class="pay-button" disabled>
+                        <i class="fas fa-external-link-alt"></i> 
+                        <span id="buttonText">Select UPI App to Pay</span>
+                    </button>
+                    
+                    <div class="secure-note" style="margin-top: 20px;">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>You will be redirected to your UPI app to complete payment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- UPI Redirect Overlay -->
+        <div id="upiRedirectOverlay" class="upi-redirect-overlay">
+            <div class="upi-redirect-modal">
+                <div class="redirect-icon">
+                    <i class="fas fa-external-link-alt"></i>
+                </div>
+                <h3 class="redirect-title">Redirecting to UPI App</h3>
+                <p class="redirect-message">You're being redirected to your UPI app to complete the payment. Please authorize the payment in your UPI app.</p>
+                
+                <div class="upi-app-redirect">
+                    <div id="redirectAppIcon" class="redirect-app-icon gpay">
+                        <i class="fab fa-google"></i>
+                    </div>
+                    <div>
+                        <div id="redirectAppName" class="redirect-app-name">Google Pay</div>
+                        <div style="color: var(--grey); font-size: 0.9rem;">Opening app...</div>
+                    </div>
+                </div>
+                
+                <div class="redirect-timer" id="redirectTimer">5</div>
+                <p>Returning to this page after payment confirmation...</p>
+                
+                <div class="redirect-note">
+                    <i class="fas fa-info-circle"></i>
+                    If the app doesn't open automatically, please open it manually and complete the payment
+                </div>
+                
+                <button id="cancelRedirect" class="pay-button" style="margin-top: 20px; background: var(--grey);">
+                    <i class="fas fa-times"></i> Cancel Payment
+                </button>
+            </div>
+        </div>
+        
+        <!-- Payment Status -->
+        <div id="paymentStatus" class="payment-status">
+            <!-- Status will be shown here after payment simulation -->
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="secure-note">
+                <i class="fas fa-lock"></i>
+                <span>Secure Payment Integration | Transit Authority Certified</span>
+            </div>
+            <p>© 2025 City Transit Authority. Need help? Contact 1800-123-4567</p>
+            <p style="font-size: 0.8rem; margin-top: 5px;">Payment processed securely through NPCI UPI infrastructure</p>
+        </footer>
+    </div>
+
+    <script src="57.UPI-Payment-Page.js"></script>
+</body>
+</html>

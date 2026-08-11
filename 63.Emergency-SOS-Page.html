@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency SOS | Safety First</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="63.Emergency-SOS-Page.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <span>Emergency SOS</span>
+                </a>
+            </div>
+            
+            <div class="header-controls">
+                <div class="system-status">
+                    <div class="status-indicators">
+                        <div class="status-dot gps-status"></div>
+                        <div class="status-dot network-status"></div>
+                        <div class="status-dot backend-status"></div>
+                    </div>
+                    <span class="status-text">System Active • GPS Connected</span>
+                </div>
+                
+                <div class="emergency-hotline">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Emergency: 911</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <div class="container">
+            <div class="page-title">
+                <h1>Emergency SOS System</h1>
+                <p>In case of emergency, use this system to send your live location and alert emergency contacts and services immediately.</p>
+            </div>
+            
+            <div class="main-grid">
+                <!-- Left Column -->
+                <div class="left-column">
+                    <!-- SOS Button Section -->
+                    <section class="sos-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-crosshairs"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title">Emergency SOS Button</h2>
+                                <p class="section-subtitle">Press and hold for 3 seconds to trigger emergency alert</p>
+                            </div>
+                        </div>
+                        
+                        <div class="sos-button-container">
+                            <div class="sos-button-outer">
+                                <button class="sos-button" id="sosButton">
+                                    <i class="fas fa-exclamation-triangle sos-button-icon"></i>
+                                    <div>SOS</div>
+                                    <div class="sos-button-text">EMERGENCY ALERT</div>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="hold-instruction">
+                            <i class="fas fa-hand-point-up"></i>
+                            <span>Press & Hold for</span>
+                            <div class="hold-timer"></div>
+                            <span>seconds</span>
+                        </div>
+                        
+                        <div class="sos-instructions">
+                            <h4><i class="fas fa-info-circle"></i> How to use the SOS system:</h4>
+                            <div class="instructions-list">
+                                <div class="instruction-item">
+                                    <i class="fas fa-check-circle instruction-icon"></i>
+                                    <div>Press and hold the SOS button for 3 seconds to activate</div>
+                                </div>
+                                <div class="instruction-item">
+                                    <i class="fas fa-check-circle instruction-icon"></i>
+                                    <div>Your live GPS location will be sent automatically</div>
+                                </div>
+                                <div class="instruction-item">
+                                    <i class="fas fa-check-circle instruction-icon"></i>
+                                    <div>All emergency contacts will be notified immediately</div>
+                                </div>
+                                <div class="instruction-item">
+                                    <i class="fas fa-check-circle instruction-icon"></i>
+                                    <div>Nearby emergency services will be alerted if enabled</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Emergency Message Section -->
+                    <section class="message-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-comment-medical"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title">Emergency Message</h2>
+                                <p class="section-subtitle">Add details about your emergency (optional)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="message-input-container">
+                            <textarea class="message-input" id="emergencyMessage" placeholder="Describe your emergency in detail (e.g., medical issue, accident location, type of assistance needed, number of people involved, etc.)..."></textarea>
+                            <div class="message-footer">
+                                <div class="char-count" id="charCount">0/500 characters</div>
+                                <div>
+                                    <i class="fas fa-microphone" id="voiceInputBtn" title="Voice Input"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="preset-messages">
+                            <span>Quick messages:</span>
+                            <button class="preset-btn" data-message="Medical emergency - need ambulance">Medical Emergency</button>
+                            <button class="preset-btn" data-message="Car accident - need police and ambulance">Car Accident</button>
+                            <button class="preset-btn" data-message="Fire emergency - need firefighters">Fire Emergency</button>
+                            <button class="presert-btn" data-message="I feel unsafe - need immediate assistance">Feel Unsafe</button>
+                        </div>
+                    </section>
+                    
+                    <!-- Alert History Section -->
+                    <section class="history-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title">Alert History</h2>
+                                <p class="section-subtitle">Recent emergency alerts and tests</p>
+                            </div>
+                        </div>
+                        
+                        <div class="history-list" id="alertHistory">
+                            <!-- History items will be dynamically added -->
+                        </div>
+                    </section>
+                </div>
+                
+                <!-- Right Column -->
+                <div class="right-column">
+                    <!-- Location Section -->
+                    <section class="location-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title">Your Live Location</h2>
+                                <p class="section-subtitle">GPS coordinates and address</p>
+                            </div>
+                        </div>
+                        
+                        <div class="location-header">
+                            <p>Your location will be sent with the emergency alert</p>
+                            <button class="refresh-btn" id="refreshLocation">
+                                <i class="fas fa-sync-alt"></i>
+                                Refresh Location
+                            </button>
+                        </div>
+                        
+                        <div class="location-details">
+                            <div class="location-item">
+                                <div class="location-icon">
+                                    <i class="fas fa-map-pin"></i>
+                                </div>
+                                <div class="location-text">
+                                    <div class="location-title">Current Address</div>
+                                    <div class="location-value" id="currentAddress">Fetching your location...</div>
+                                    <div class="location-update">
+                                        <i class="fas fa-clock"></i>
+                                        <span id="addressUpdate">Just now</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="location-item">
+                                <div class="location-icon">
+                                    <i class="fas fa-coordinates"></i>
+                                </div>
+                                <div class="location-text">
+                                    <div class="location-title">GPS Coordinates</div>
+                                    <div class="location-value" id="gpsCoordinates">Latitude: --, Longitude: --</div>
+                                    <div class="location-update">
+                                        <i class="fas fa-satellite"></i>
+                                        <span>High accuracy</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="location-item">
+                                <div class="location-icon">
+                                    <i class="fas fa-broadcast-tower"></i>
+                                </div>
+                                <div class="location-text">
+                                    <div class="location-title">Location Status</div>
+                                    <div class="location-value" id="locationStatus">Acquiring GPS signal...</div>
+                                    <div class="location-update">
+                                        <i class="fas fa-signal"></i>
+                                        <span id="locationAccuracy">-- meters accuracy</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-preview">
+                            <div class="map-overlay"></div>
+                            <i class="fas fa-map-marker-alt map-marker"></i>
+                            <div id="mapCoordinates">Loading map...</div>
+                        </div>
+                    </section>
+                    
+                    <!-- Emergency Contacts Section -->
+                    <section class="contacts-section">
+                        <div class="section-header">
+                            <div class="section-icon">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <h2 class="section-title">Emergency Contacts</h2>
+                                <p class="section-subtitle">People who will receive alerts</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contacts-controls">
+                            <div class="alert-toggle">
+                                <span class="toggle-label">Alert nearby emergency services</span>
+                                <label class="switch">
+                                    <input type="checkbox" id="alertServices" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            
+                            <button class="add-contact-btn" id="addContactBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Contact
+                            </button>
+                        </div>
+                        
+                        <div class="contacts-list" id="contactsList">
+                            <!-- Contacts will be dynamically loaded -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Alert Modal -->
+    <div class="alert-modal" id="alertModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="modal-title">EMERGENCY ALERT CONFIRMATION</h2>
+            <p class="modal-subtitle">You are about to send an emergency alert. Are you sure you want to proceed?</p>
+            
+            <div class="modal-details">
+                <h4>Alert Details:</h4>
+                <p><strong>Message:</strong> <span id="modalMessagePreview">No message provided</span></p>
+                <p><strong>Location:</strong> <span id="modalLocationPreview">Fetching...</span></p>
+                <p><strong>Contacts to alert:</strong> <span id="modalContactsCount">4 contacts</span></p>
+                <p><strong>Emergency services:</strong> <span id="modalServicesStatus">Will be alerted</span></p>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-btn cancel-btn" id="cancelAlert">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </button>
+                <button class="modal-btn confirm-btn" id="confirmAlert">
+                    <i class="fas fa-paper-plane"></i>
+                    Send Emergency Alert
+                </button>
+            </div>
+            
+            <div class="modal-progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Emergency SOS System</h3>
+                    <p>This system sends live GPS coordinates to backend during emergencies. Alerts are sent to admin, emergency contacts, and nearby emergency services.</p>
+                    <p>Designed for use during accidents, medical emergencies, or any situation requiring immediate assistance.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>How It Works</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Live GPS location tracking</a></li>
+                        <li><a href="#"><i class="fas fa-bell"></i> Instant alerts to multiple recipients</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Secure and reliable backend system</a></li>
+                        <li><a href="#"><i class="fas fa-mobile-alt"></i> Fully responsive design</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Backend Integration</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-route"></i> routes/emergencySOS.route.js</a></li>
+                        <li><a href="#"><i class="fas fa-cogs"></i> controllers/emergencySOS.controller.js</a></li>
+                        <li><a href="#"><i class="fas fa-database"></i> MongoDB database integration</a></li>
+                        <li><a href="#"><i class="fas fa-bolt"></i> Real-time notifications</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>Emergency SOS System • Version 2.0 • Designed with accessibility and responsiveness in mind</p>
+                <p>This is a frontend simulation. In production, this would connect to the backend API.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="63.Emergency-SOS-Page.js"></script>
+</body>
+</html>

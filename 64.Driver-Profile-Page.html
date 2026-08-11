@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Profile | RideShare Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="64.Driver-Profile-Page.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-car"></i>
+                    <span>RideShare Pro</span>
+                </div>
+                <div class="notification-bell">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge" id="notificationCount">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 class="page-title">Driver Profile</h1>
+        
+        <div class="profile-container">
+            <!-- Profile Information Card -->
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user" id="avatarIcon"></i>
+                    </div>
+                    <div class="driver-info">
+                        <h2 id="driverName" class="loading"></h2>
+                        <p><i class="fas fa-id-card"></i> Driver ID: <span id="driverId" class="loading"></span></p>
+                        <div class="verification-status" id="verificationStatusContainer">
+                            <i class="fas fa-clock" id="verificationIcon"></i>
+                            <span id="verificationStatusText" class="loading"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="personal-details">
+                    <h3 class="section-title"><i class="fas fa-user-circle"></i> Personal Details</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">License Number</span>
+                            <span class="info-value loading" id="licenseNumber"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Contact Number</span>
+                            <span class="info-value loading" id="contactNumber"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Email Address</span>
+                            <span class="info-value loading" id="emailAddress"></span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Years Driving</span>
+                            <span class="info-value loading" id="yearsDriving"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="vehicle-details">
+                    <h3 class="section-title"><i class="fas fa-car"></i> Vehicle Details</h3>
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">
+                            <i class="fas fa-taxi" id="vehicleIcon"></i>
+                        </div>
+                        <div class="vehicle-info">
+                            <h4 id="vehicleModel" class="loading"></h4>
+                            <p id="vehiclePlate" class="loading"></p>
+                            <p id="vehicleColor" class="loading"></p>
+                            <p id="vehicleCapacity" class="loading"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Update Profile Form -->
+            <div class="update-form-card">
+                <h3 class="section-title"><i class="fas fa-edit"></i> Update Profile</h3>
+                <p style="margin-bottom: 20px; color: var(--gray);">Update your driver profile information below.</p>
+                
+                <form id="updateProfileForm" class="update-form">
+                    <div class="form-group">
+                        <label for="updateName">Full Name *</label>
+                        <input type="text" id="updateName" class="form-control" placeholder="Enter your full name" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateLicense">License Number *</label>
+                        <input type="text" id="updateLicense" class="form-control" placeholder="Enter your license number" required>
+                        <div class="error-message" id="licenseError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateContact">Contact Number *</label>
+                        <input type="tel" id="updateContact" class="form-control" placeholder="Enter your phone number" required>
+                        <div class="error-message" id="contactError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateEmail">Email Address *</label>
+                        <input type="email" id="updateEmail" class="form-control" placeholder="Enter your email address" required>
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateVehicleModel">Vehicle Model *</label>
+                        <input type="text" id="updateVehicleModel" class="form-control" placeholder="Enter your vehicle model" required>
+                        <div class="error-message" id="vehicleModelError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateVehiclePlate">License Plate *</label>
+                        <input type="text" id="updateVehiclePlate" class="form-control" placeholder="Enter your vehicle license plate" required>
+                        <div class="error-message" id="vehiclePlateError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateVehicleColor">Vehicle Color</label>
+                        <input type="text" id="updateVehicleColor" class="form-control" placeholder="Enter your vehicle color">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="updateVehicleCapacity">Passenger Capacity</label>
+                        <input type="number" id="updateVehicleCapacity" class="form-control" placeholder="Enter passenger capacity" min="1" max="10">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block" id="updateBtn">
+                        <i class="fas fa-save"></i> Update Profile
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <div class="toast-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="toast-content">
+            <h4 id="toastTitle">Notification</h4>
+            <p id="toastMessage">This is a notification message.</p>
+        </div>
+    </div>
+    
+    <footer class="container">
+        <p>&copy; 2025 RideShare Pro. All rights reserved.</p>
+    </footer>
+
+   
+     
+        <script src="64.Driver-Profile-Page.js"></script>
+        
+    </script>
+</body>
+</html>

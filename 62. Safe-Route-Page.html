@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeRoute India | Find Safest Routes Across Indian Cities</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="62.Safe-Route-Page.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>SafeRoute India</h1>
+                        <p>Ministry of Road Transport & Highways</p>
+                    </div>
+                </a>
+                
+                <nav class="nav-links">
+                    <a href="#" class="active"><i class="fas fa-home"></i> Home</a>
+                    <a href="#"><i class="fas fa-map-marked-alt"></i> Safe Route</a>
+                    <a href="#"><i class="fas fa-chart-bar"></i> Analytics</a>
+                    <a href="#"><i class="fas fa-exclamation-triangle"></i> Accident Zones</a>
+                    <a href="#"><i class="fas fa-phone-alt"></i> Emergency</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="user-profile">
+                        <div class="user-avatar">SK</div>
+                        <div>
+                            <div style="font-weight: 600;">Suresh Kumar</div>
+                            <div style="font-size: 0.8rem; opacity: 0.9;">Driver ID: IND-789045</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Page Title -->
+        <div class="page-title">
+            <h2>Safe Route Planner for Indian Roads</h2>
+            <p>Find the safest routes across Indian cities using real-time accident data from <span class="highlight">MoRTH (Ministry of Road Transport & Highways)</span>, police records, and crowd-sourced safety reports. Our algorithm prioritizes routes with the lowest accident probability.</p>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <!-- Route Input Card -->
+            <section class="route-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-route"></i>
+                        <div>
+                            <h3>Plan Your Safe Route</h3>
+                            <div class="card-subtitle">Enter your journey details to find the safest path</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Input Form -->
+                <div class="form-group">
+                    <div class="form-label">
+                        <i class="fas fa-location-dot"></i>
+                        <span>Current Location</span>
+                    </div>
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-pin"></i>
+                        <input type="text" class="form-input" id="source" placeholder="Enter your current location" value="Connaught Place, New Delhi">
+                        <button class="swap-locations-btn" id="swap-locations" title="Swap locations">
+                            <i class="fas fa-arrows-alt-h"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">
+                        <i class="fas fa-flag-checkered"></i>
+                        <span>Destination</span>
+                    </div>
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <input type="text" class="form-input" id="destination" placeholder="Enter your destination" value="India Gate, New Delhi">
+                    </div>
+                </div>
+
+                <!-- Route Options -->
+                <div class="route-options-section">
+                    <div class="section-title">
+                        <i class="fas fa-route"></i>
+                        <span>Select Route Preference</span>
+                    </div>
+                    <div class="route-options-grid">
+                        <div class="route-option safest active" data-option="safest">
+                            <div class="route-option-header">
+                                <div class="route-option-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="route-option-badge">RECOMMENDED</div>
+                            </div>
+                            <div class="route-option-title">Safest Route</div>
+                            <div class="route-option-desc">Prioritizes safety using MoRTH accident data, well-lit roads, and low crime areas</div>
+                            <div class="route-option-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>+12 min</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-car-crash"></i>
+                                    <span>92% safer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="route-option balanced" data-option="balanced">
+                            <div class="route-option-header">
+                                <div class="route-option-icon">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                            </div>
+                            <div class="route-option-title">Balanced Route</div>
+                            <div class="route-option-desc">Balances safety and travel time, avoids high-risk zones</div>
+                            <div class="route-option-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>+5 min</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-car-crash"></i>
+                                    <span>78% safer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="route-option fastest" data-option="fastest">
+                            <div class="route-option-header">
+                                <div class="route-option-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                            </div>
+                            <div class="route-option-title">Fastest Route</div>
+                            <div class="route-option-desc">Minimum travel time, may include some high-risk roads</div>
+                            <div class="route-option-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Fastest</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-car-crash"></i>
+                                    <span>45% safer</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="route-option eco" data-option="eco">
+                            <div class="route-option-header">
+                                <div class="route-option-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                            </div>
+                            <div class="route-option-title">Eco & Safe Route</div>
+                            <div class="route-option-desc">Low pollution route with safety considerations</div>
+                            <div class="route-option-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span>+8 min</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-car-crash"></i>
+                                    <span>85% safer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Settings -->
+                <div class="additional-settings">
+                    <div class="settings-toggle">
+                        <div class="toggle-label">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Advanced Safety Settings</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="advanced-settings" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="settings-grid" id="settings-grid">
+                        <div class="setting-item">
+                            <label for="vehicle-type"><i class="fas fa-car"></i> Vehicle Type</label>
+                            <select class="select-input" id="vehicle-type">
+                                <option value="car">Car/Jeep/Van</option>
+                                <option value="motorcycle">Motorcycle/Scooter</option>
+                                <option value="truck">Truck/Bus</option>
+                                <option value="auto">Auto Rickshaw</option>
+                                <option value="bicycle">Bicycle</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="time-of-day"><i class="fas fa-clock"></i> Time of Travel</label>
+                            <select class="select-input" id="time-of-day">
+                                <option value="day">Day Time (6 AM - 6 PM)</option>
+                                <option value="night">Night Time (6 PM - 6 AM)</option>
+                                <option value="peak">Peak Hours (8-10 AM, 5-8 PM)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="road-type"><i class="fas fa-road"></i> Road Type Preference</label>
+                            <select class="select-input" id="road-type">
+                                <option value="all">All Road Types</option>
+                                <option value="highway">Highways/Expressways</option>
+                                <option value="city">City Roads</option>
+                                <option value="rural">Rural/Village Roads</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label for="weather"><i class="fas fa-cloud-sun"></i> Weather Conditions</label>
+                            <select class="select-input" id="weather">
+                                <option value="clear">Clear Weather</option>
+                                <option value="rain">Rainy Conditions</option>
+                                <option value="fog">Foggy Conditions</option>
+                                <option value="extreme">Extreme Weather</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button class="submit-btn" id="find-route">
+                    <i class="fas fa-search"></i> Calculate Safest Route
+                </button>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h3>Route Safety Analysis</h3>
+                            <div class="card-subtitle">Based on MoRTH 2022-23 Accident Data</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Score -->
+                <div class="safety-score-container">
+                    <div class="score-title">Overall Safety Score</div>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <div class="score-value">8.7</div>
+                        </div>
+                    </div>
+                    <div class="score-label">VERY SAFE ROUTE</div>
+                    <div class="score-description">This route is safer than 92% of alternative routes between these locations based on 2022-23 MoRTH data.</div>
+                </div>
+
+                <!-- Route Details -->
+                <div class="route-details">
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <div class="detail-header">
+                                <div class="detail-icon">
+                                    <i class="fas fa-road"></i>
+                                </div>
+                                <div>
+                                    <div class="detail-title">Distance</div>
+                                </div>
+                            </div>
+                            <div class="detail-value">14.2 km</div>
+                            <div class="detail-subtext">Via NH 48 & Inner Ring Road</div>
+                            <div class="detail-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>1.8 km longer but 92% safer</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-header">
+                                <div class="detail-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <div class="detail-title">Travel Time</div>
+                                </div>
+                            </div>
+                            <div class="detail-value">38 min</div>
+                            <div class="detail-subtext">Current traffic conditions</div>
+                            <div class="detail-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12 min vs fastest route</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-header">
+                                <div class="detail-icon">
+                                    <i class="fas fa-car-crash"></i>
+                                </div>
+                                <div>
+                                    <div class="detail-title">Accident Risk</div>
+                                </div>
+                            </div>
+                            <div class="detail-value">Low</div>
+                            <div class="detail-subtext">2.3% probability</div>
+                            <div class="detail-trend trend-down">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>87% lower than average</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <div class="detail-header">
+                                <div class="detail-icon">
+                                    <i class="fas fa-traffic-light"></i>
+                                </div>
+                                <div>
+                                    <div class="detail-title">Traffic Density</div>
+                                </div>
+                            </div>
+                            <div class="detail-value">Moderate</div>
+                            <div class="detail-subtext">4 traffic signals</div>
+                            <div class="detail-trend trend-up">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Police patrols active</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Insights -->
+                <div class="safety-insights">
+                    <div class="insights-header">
+                        <div class="insights-title">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Safety Insights</span>
+                        </div>
+                    </div>
+                    <ul class="insights-list">
+                        <li class="insight-item">
+                            <div class="insight-icon safe-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="insight-text">
+                                <strong>Well-lit roads:</strong> 92% of this route has street lighting (MoRTH Standard)
+                            </div>
+                        </li>
+                        <li class="insight-item">
+                            <div class="insight-icon safe-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="insight-text">
+                                <strong>Low accident zone:</strong> This corridor reported only 3 accidents in 2022-23
+                            </div>
+                        </li>
+                        <li class="insight-item">
+                            <div class="insight-icon warning-icon">
+                                <i class="fas fa-exclamation"></i>
+                            </div>
+                            <div class="insight-text">
+                                <strong>Moderate pedestrian density:</strong> Use caution near 2 pedestrian crossings
+                            </div>
+                        </li>
+                        <li class="insight-item">
+                            <div class="insight-icon safe-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="insight-text">
+                                <strong>Speed cameras:</strong> Route has 3 AI-enabled speed violation detection cameras
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+        <!-- Map Section -->
+        <section class="map-section">
+            <div class="map-header">
+                <div class="map-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Safe Route Visualization</h3>
+                </div>
+                <div class="map-controls">
+                    <button class="map-btn active" data-map-type="standard">
+                        <i class="fas fa-map"></i> Standard
+                    </button>
+                    <button class="map-btn" data-map-type="satellite">
+                        <i class="fas fa-satellite"></i> Satellite
+                    </button>
+                    <button class="map-btn" data-map-type="traffic">
+                        <i class="fas fa-traffic-light"></i> Traffic
+                    </button>
+                    <button class="map-btn" data-map-type="safety">
+                        <i class="fas fa-shield-alt"></i> Safety Heatmap
+                    </button>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h4>Safe Route Visualization</h4>
+                    <p>The safest route from <strong>Connaught Place</strong> to <strong>India Gate</strong> will be displayed here. Click "Calculate Safest Route" to generate the optimal path.</p>
+                </div>
+                <div class="map-grid"></div>
+                <div class="map-route"></div>
+                <div class="map-marker start-marker">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="map-marker end-marker">
+                    <i class="fas fa-flag"></i>
+                </div>
+            </div>
+            
+            <div class="map-legend">
+                <div class="legend-item">
+                    <div class="legend-color legend-safe"></div>
+                    <span>Safe Zone (0-2 accidents/year)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color legend-moderate"></div>
+                    <span>Moderate Risk (3-5 accidents/year)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color legend-risky"></div>
+                    <span>High Risk (6+ accidents/year)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accident Hotspots Section -->
+        <section class="hotspots-section">
+            <div class="hotspots-header">
+                <div class="hotspots-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Avoid These Accident Hotspots (Delhi NCR)</h3>
+                </div>
+                <div style="color: var(--gray); font-size: 0.95rem;">
+                    <i class="fas fa-database"></i> Data Source: Delhi Police & MoRTH 2022-23
+                </div>
+            </div>
+            
+            <div class="hotspots-grid">
+                <div class="hotspot-card">
+                    <div class="hotspot-header">
+                        <div class="hotspot-name">Kashmere Gate Intersection</div>
+                        <div class="hotspot-risk">HIGH RISK</div>
+                    </div>
+                    <div class="hotspot-details">
+                        <div class="hotspot-detail">
+                            <i class="fas fa-car-crash"></i>
+                            <span>14 accidents (2022-23)</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Peak: 8-10 AM, 6-9 PM</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Major cause: Signal jumping</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hotspot-card">
+                    <div class="hotspot-header">
+                        <div class="hotspot-name">Dhaula Kuan Flyover</div>
+                        <div class="hotspot-risk">HIGH RISK</div>
+                    </div>
+                    <div class="hotspot-details">
+                        <div class="hotspot-detail">
+                            <i class="fas fa-car-crash"></i>
+                            <span>11 accidents (2022-23)</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Peak: 7-11 PM</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Major cause: Overspeeding</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hotspot-card">
+                    <div class="hotspot-header">
+                        <div class="hotspot-name">ITO Crossing</div>
+                        <div class="hotspot-risk">MODERATE RISK</div>
+                    </div>
+                    <div class="hotspot-details">
+                        <div class="hotspot-detail">
+                            <i class="fas fa-car-crash"></i>
+                            <span>8 accidents (2022-23)</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Peak: All office hours</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Major cause: Traffic congestion</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hotspot-card">
+                    <div class="hotspot-header">
+                        <div class="hotspot-name">NH-48 Gurugram Stretch</div>
+                        <div class="hotspot-risk">HIGH RISK</div>
+                    </div>
+                    <div class="hotspot-details">
+                        <div class="hotspot-detail">
+                            <i class="fas fa-car-crash"></i>
+                            <span>17 accidents (2022-23)</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Peak: Night hours</span>
+                        </div>
+                        <div class="hotspot-detail">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>Major cause: Drunk driving</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-info">
+                        <div class="footer-logo">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>SafeRoute India</span>
+                        </div>
+                        <p style="color: var(--gray-light); line-height: 1.6;">An initiative by Ministry of Road Transport & Highways (MoRTH) to reduce road accidents in India through data-driven safe route planning.</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Safe Route Planner</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Accident Hotspots</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Safety Analytics</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Emergency Contacts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Government Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> MoRTH Official Site</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Road Accident Data 2023</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Traffic Police Directives</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Road Safety Campaigns</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Highway Patrol Info</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Emergency Contacts</h4>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-phone-alt"></i> Police: 100</a></li>
+                        <li><a href="#"><i class="fas fa-ambulance"></i> Ambulance: 102</a></li>
+                        <li><a href="#"><i class="fas fa-fire"></i> Fire Brigade: 101</a></li>
+                        <li><a href="#"><i class="fas fa-road"></i> Highway Helpline: 1033</a></li>
+                        <li><a href="#"><i class="fas fa-woman"></i> Women Helpline: 1091</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <p>© 2023 SafeRoute India | Ministry of Road Transport & Highways, Government of India | Data Sources: MoRTH 2022-23 Accident Data, Delhi Police, NCRB, State Traffic Police Departments</p>
+                <p style="margin-top: 10px;">This platform uses real-time data to calculate safest routes. Always follow traffic rules and drive responsibly.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-container">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Calculating Safest Route</div>
+            <div class="loading-subtext">Analyzing MoRTH accident data, traffic patterns, and safety parameters for your route...</div>
+        </div>
+    </div>
+
+    <script src="62.Safe-Route-Page.js"></script>
+</body>
+</html>

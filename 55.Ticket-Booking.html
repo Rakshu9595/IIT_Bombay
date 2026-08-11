@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelEase - Ticket Booking & Scanner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="55.Ticket-Booking.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-satellite-dish"></i>
+                <h1>TRAVEL EASE PRO</h1>
+            </div>
+            <p class="tagline">Advanced Ticket Booking & QR Validation System</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Booking Form Section -->
+            <div class="card">
+                <h2><i class="fas fa-ticket-alt"></i> BOOK TICKET</h2>
+                
+                <div class="wallet-info">
+                    <div>
+                        <h3>DIGITAL WALLET BALANCE</h3>
+                        <div class="wallet-balance"><i class="fas fa-wallet"></i> $<span id="balance">350.00</span></div>
+                    </div>
+                    <i class="fas fa-credit-card fa-3x"></i>
+                </div>
+
+                <div class="form-group">
+                    <label for="from"><i class="fas fa-plane-departure"></i> DEPARTURE</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <select id="from">
+                            <option value="">Select departure city</option>
+                            <option value="NEW YORK">NEW YORK</option>
+                            <option value="LONDON">LONDON</option>
+                            <option value="TOKYO">TOKYO</option>
+                            <option value="DUBAI">DUBAI</option>
+                            <option value="SYDNEY">SYDNEY</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="to"><i class="fas fa-plane-arrival"></i> DESTINATION</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <select id="to">
+                            <option value="">Select destination city</option>
+                            <option value="NEW YORK">NEW YORK</option>
+                            <option value="LONDON">LONDON</option>
+                            <option value="TOKYO">TOKYO</option>
+                            <option value="DUBAI">DUBAI</option>
+                            <option value="SYDNEY">SYDNEY</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="date"><i class="fas fa-calendar-alt"></i> TRAVEL DATE</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-calendar"></i>
+                        <input type="date" id="date" min="">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="time"><i class="fas fa-clock"></i> DEPARTURE TIME</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-clock"></i>
+                        <select id="time">
+                            <option value="">Select departure time</option>
+                            <option value="08:00 AM">08:00 AM</option>
+                            <option value="10:30 AM">10:30 AM</option>
+                            <option value="01:15 PM">01:15 PM</option>
+                            <option value="04:45 PM">04:45 PM</option>
+                            <option value="08:20 PM">08:20 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="passengers"><i class="fas fa-users"></i> PASSENGERS</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user-friends"></i>
+                        <select id="passengers">
+                            <option value="1">1 Passenger</option>
+                            <option value="2">2 Passengers</option>
+                            <option value="3">3 Passengers</option>
+                            <option value="4">4 Passengers</option>
+                            <option value="5">5 Passengers</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="route-summary">
+                    <div class="route-info">
+                        <div class="route-from-to">
+                            <span id="from-display">--</span>
+                            <i class="fas fa-arrow-right"></i>
+                            <span id="to-display">--</span>
+                        </div>
+                        <div class="route-time">
+                            <span id="date-display">--</span> | <span id="time-display">--</span>
+                        </div>
+                    </div>
+                    <div class="price">$<span id="ticket-price">0.00</span></div>
+                </div>
+
+                <button id="book-btn" class="btn btn-primary"><i class="fas fa-rocket"></i> BOOK TICKET & GENERATE QR</button>
+                <button id="reset-btn" class="btn btn-secondary"><i class="fas fa-redo"></i> RESET FORM</button>
+            </div>
+
+            <!-- Ticket Preview Section -->
+            <div class="card">
+                <h2><i class="fas fa-qrcode"></i> DIGITAL TICKET</h2>
+                
+                <div class="ticket-preview">
+                    <h3><i class="fas fa-passport"></i> TRAVEL EASE E-TICKET</h3>
+                    <p>Valid for the selected route and time only</p>
+                    
+                    <div id="qrcode"></div>
+                    
+                    <div class="ticket-details">
+                        <div class="detail-row">
+                            <span class="detail-label">ROUTE:</span>
+                            <span class="detail-value" id="ticket-route">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">DATE & TIME:</span>
+                            <span class="detail-value" id="ticket-datetime">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">PASSENGERS:</span>
+                            <span class="detail-value" id="ticket-passengers">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">TICKET ID:</span>
+                            <span class="detail-value" id="ticket-id">--</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">STATUS:</span>
+                            <span class="detail-value" id="ticket-status">NOT BOOKED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animation-area">
+                    <div class="bus-animation">
+                        <i class="fas fa-shuttle-van"></i>
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: var(--light-gray); margin-top: 20px; font-size: 0.9rem;">
+                    <i class="fas fa-info-circle"></i> Show this QR code at boarding or scan it for validation
+                </p>
+            </div>
+
+            <!-- QR Scanner Section -->
+            <div class="card">
+                <h2><i class="fas fa-satellite"></i> QR VALIDATION SCANNER</h2>
+                
+                <div class="scanner-container">
+                    <video id="scanner-video" autoplay playsinline></video>
+                    <div class="scanner-placeholder" id="scanner-placeholder">
+                        <i class="fas fa-qrcode fa-5x" style="color: var(--scanner-green); margin-bottom: 20px;"></i>
+                        <h3 style="color: var(--scanner-green); margin-bottom: 10px;">QR SCANNER READY</h3>
+                        <p style="text-align: center; color: var(--light-gray);">Click "Start Scanner" to validate tickets</p>
+                    </div>
+                    <div class="scanner-frame">
+                        <div class="scanner-laser"></div>
+                        <div class="scanner-corner corner-tl"></div>
+                        <div class="scanner-corner corner-tr"></div>
+                        <div class="scanner-corner corner-bl"></div>
+                        <div class="scanner-corner corner-br"></div>
+                    </div>
+                </div>
+
+                <button id="start-scanner" class="btn btn-scanner"><i class="fas fa-play-circle"></i> START SCANNER</button>
+                <button id="stop-scanner" class="btn btn-secondary" disabled><i class="fas fa-stop-circle"></i> STOP SCANNER</button>
+
+                <div class="scanner-result" id="scanner-result">
+                    <h4><i class="fas fa-search"></i> SCAN RESULT</h4>
+                    <div id="scanned-data">
+                        <p><strong>Ticket ID:</strong> <span id="scanned-id">--</span></p>
+                        <p><strong>Route:</strong> <span id="scanned-route">--</span></p>
+                        <p><strong>Date/Time:</strong> <span id="scanned-datetime">--</span></p>
+                        <p><strong>Passengers:</strong> <span id="scanned-passengers">--</span></p>
+                        <p><strong>Validation:</strong> <span id="scanned-validation" class="validation-status">--</span></p>
+                    </div>
+                </div>
+
+                <div class="scanner-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="scans-today">0</div>
+                        <div class="stat-label">SCANS TODAY</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="valid-scans">0</div>
+                        <div class="stat-label">VALID TICKETS</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="invalid-scans">0</div>
+                        <div class="stat-label">INVALID TICKETS</div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; color: var(--light-gray); margin-top: 20px; font-size: 0.85rem;">
+                    <i class="fas fa-shield-alt"></i> Scanner validates route, date, time and ticket status
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            <p>TRAVEL EASE PRO &copy; 2025 | Advanced Travel Management System</p>
+            <p>All tickets are cryptographically secured. Unauthorized duplication is prohibited.</p>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <button class="close-notification">&times;</button>
+        <div class="notification-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="notification-content">
+            <h4 id="notification-title">Success!</h4>
+            <p id="notification-message">Your ticket has been booked successfully.</p>
+        </div>
+    </div>
+
+    
+    <script src="55.Ticket-Booking.js">
+    </script>
+</body>
+</html>

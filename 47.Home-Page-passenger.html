@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Tracker - Live GPS Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="47.Home-Page-passenger.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar with Navigation Buttons -->
+        <aside class="sidebar">
+            <!-- Logo -->
+            <div class="logo">
+                <h1><i class="fas fa-bus"></i> BusTracker</h1>
+                <p>Live GPS Navigation System</p>
+            </div>
+
+            <!-- Navigation Container -->
+            <div class="nav-container">
+                <!-- Main Navigation -->
+                <div class="nav-section">
+                    <div class="section-title">Main Navigation</div>
+                    <div class="nav-buttons">
+                        <button class="nav-button active">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </button>
+                        
+                        <button class="nav-button"  onclick="window.location.href='48.Live-Bus-Status.html'">
+                            <i class="fas fa-satellite-dish"></i>
+                            <span>Live Bus Status</span>
+                            <span class="badge success">Live</span>
+                        </button>
+                        
+                        <button class="nav-button"  onclick="window.location.href='55.Ticket-Booking.html'">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>Ticket Booking</span>
+                            <span class="badge purple">New</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wallet & Payments -->
+                <div class="nav-section">
+                    <div class="section-title" >Wallet & Payments</div>
+                    <div class="nav-buttons">
+                        <button class="nav-button"  onclick="window.location.href='56.Wallet-Recharge.html'">
+                            <i class="fas fa-wallet"></i>
+                            <span>Wallet + Recharge</span>
+                            <span class="badge">₹2,450</span>
+                        </button>
+                        
+                        <button class="nav-button"  onclick="window.location.href='57.UPI-Payment-Page.html'">
+                            <i class="fas fa-rupee-sign"></i>
+                            <span>UPI Payment Page</span>
+                            <span class="badge success">Secure</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Support & Safety -->
+                <div class="nav-section">
+                    <div class="section-title">Support & Safety</div>
+                    <div class="nav-buttons">
+                        <button class="nav-button"  onclick="window.location.href='49.Report-Issue.html'">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Report Issue</span>
+                        </button>
+                        
+                        <button class="nav-button"  onclick="window.location.href='50.SOS-Page.html'">
+                            <i class="fas fa-life-ring"></i>
+                            <span>Emergency Help</span>
+                            <span class="badge emergency">SOS</span>
+                        </button>
+                        
+                        <button class="nav-button"  onclick="window.location.href='51.Complaint-Tracking.html'">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Complaint Tracking</span>
+                            <span class="badge warning">3</span>
+                        </button>
+                        
+                        <button class="nav-button"  onclick="window.location.href='52.Route-Safety-Score.html'">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Route Safety Score</span>
+                            <span class="badge success">8.5</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- System -->
+                <div class="nav-section">
+                    <div class="section-title">System</div>
+                    <div class="nav-buttons">
+                        <button class="nav-button"  onclick="window.location.href='53.Settings.html'">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </button>
+                        
+                        <button class="nav-button" onclick="window.location.href='54.Help-&-FAQ.html'">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help & FAQ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallet Card -->
+            <div class="wallet-card">
+                <div class="wallet-header">
+                    <h3>Wallet Balance</h3>
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="wallet-amount">
+                    <i class="fas fa-rupee-sign"></i>
+                    ₹2,450.50
+                </div>
+                <div class="wallet-buttons">
+                    <button class="wallet-btn">
+                        <i class="fas fa-plus-circle"></i> Recharge
+                    </button>
+                    <button class="wallet-btn">
+                        <i class="fas fa-bolt"></i> Quick UPI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="sidebar-footer">
+                <p><i class="fas fa-shield-alt"></i> System Status: <strong style="color: #2ecc71;">Optimal</strong></p>
+                <p><i class="fas fa-user"></i> User: <strong>John Doe</strong></p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area with Live GPS Dashboard -->
+        <main class="main-content">
+            <div class="header">
+                <h1>Live Bus Tracking Dashboard</h1>
+                <p>Real-time GPS tracking of nearby buses with live updates</p>
+            </div>
+
+            <!-- GPS Stats -->
+            <div class="gps-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <div class="stat-value" id="active-buses">14</div>
+                    <div class="stat-label">Active Buses Nearby</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50, #8BC34A);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value" id="avg-wait">3.5</div>
+                    <div class="stat-label">Avg. Wait Time (min)</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #f72585, #ff6b6b);">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <div class="stat-value" id="bus-routes">8</div>
+                    <div class="stat-label">Bus Routes in Area</div>
+                </div>
+            </div>
+
+            <!-- Live Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Live GPS Map -->
+                <div class="map-container">
+                    <div class="map-header">
+                        <h2><i class="fas fa-map-marked-alt"></i> Live GPS Tracking Map</h2>
+                        <div class="live-indicator">
+                            <div class="live-dot"></div>
+                            <span>LIVE GPS DATA</span>
+                        </div>
+                    </div>
+                    <div class="map-view" id="live-map">
+                        <div class="map-grid"></div>
+                        
+                        <!-- Bus Routes -->
+                        <div class="route-line" style="top: 30%; left: 10%; width: 40%; transform: rotate(15deg);"></div>
+                        <div class="route-line" style="top: 50%; left: 15%; width: 45%; transform: rotate(-5deg);"></div>
+                        <div class="route-line" style="top: 40%; left: 50%; width: 35%; transform: rotate(40deg);"></div>
+                        
+                        <!-- Bus Stops -->
+                        <div class="bus-stop" style="top: 28%; left: 15%;" title="Central Park Stop"></div>
+                        <div class="bus-stop active" style="top: 48%; left: 30%;" title="Main Street Station"></div>
+                        <div class="bus-stop" style="top: 38%; left: 60%;" title="City Hall"></div>
+                        
+                        <!-- Current Location -->
+                        <div class="current-location" style="top: 50%; left: 50%;" title="Your Location"></div>
+                        
+                        <!-- Live Bus Markers (Will be added by JavaScript) -->
+                    </div>
+                </div>
+
+                <!-- Nearby Buses List -->
+                <div class="buses-container">
+                    <div class="buses-header">
+                        <h2><i class="fas fa-bus"></i> Nearby Buses</h2>
+                    </div>
+                    <div class="buses-list" id="buses-list">
+                        <!-- Bus cards will be dynamically generated -->
+                    </div>
+                    <button class="refresh-btn" id="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh Live Data
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="47.Home-Page-passenger.js"></script>
+</body>
+</html>

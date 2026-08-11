@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Tracking | Real-Time Progress</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="51.Complaint-Tracking.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Complaint Tracking</h1>
+                        <p>Real-Time Progress & Resolution</p>
+                    </div>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure & Trusted Platform</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Track Your Complaint in Real-Time</h2>
+            <p>Monitor the progress of your complaint with our transparent tracking system. Get instant updates and estimated resolution times.</p>
+        </section>
+        
+        <!-- Search Complaint -->
+        <section class="search-box">
+            <h3>Check Your Complaint Status</h3>
+            <form class="search-form">
+                <div class="form-group">
+                    <input type="text" id="complaintId" placeholder="Enter your complaint ID (e.g. COMP-2023-58942)" required>
+                </div>
+                <button type="submit" class="search-btn">
+                    <i class="fas fa-search"></i>
+                    Track Complaint
+                </button>
+            </form>
+        </section>
+        
+        <!-- Tracking Section -->
+        <section class="tracking-section">
+            <h2 class="section-title">
+                <i class="fas fa-sync-alt"></i>
+                Complaint Progress Tracker
+            </h2>
+            
+            <!-- Progress Tracker -->
+            <div class="progress-tracker">
+                <div class="tracker-container">
+                    <div class="tracker-line"></div>
+                    <div class="tracker-line-fill" id="progressFill"></div>
+                    
+                    <div class="tracker-steps">
+                        <!-- Step 1 -->
+                        <div class="tracker-step">
+                            <div class="step-icon completed">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="step-text">
+                                <h4>Complaint Filed</h4>
+                                <p>Submitted</p>
+                                <div class="time">10:30 AM, Today</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div class="tracker-step">
+                            <div class="step-icon completed">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="step-text">
+                                <h4>Under Review</h4>
+                                <p>Verification</p>
+                                <div class="time">11:45 AM, Today</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div class="tracker-step">
+                            <div class="step-icon active">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="step-text">
+                                <h4>In Progress</h4>
+                                <p>Resolution</p>
+                                <div class="time">Estimated: 2:00 PM</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 4 -->
+                        <div class="tracker-step">
+                            <div class="step-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="step-text">
+                                <h4>Resolved</h4>
+                                <p>Completed</p>
+                                <div class="time">Pending</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Complaint Details -->
+            <div class="complaint-details">
+                <div class="detail-card">
+                    <h4><i class="fas fa-info-circle"></i> Complaint Details</h4>
+                    <p><strong>ID:</strong> COMP-2023-58942</p>
+                    <p><strong>Category:</strong> Service Issue</p>
+                    <p><strong>Priority:</strong> High</p>
+                    <p><strong>Filed:</strong> Today, 10:30 AM</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h4><i class="fas fa-user-tie"></i> Assigned Representative</h4>
+                    <p><strong>Name:</strong> Alex Johnson</p>
+                    <p><strong>Department:</strong> Customer Support</p>
+                    <p><strong>Contact:</strong> support@example.com</p>
+                    <p><strong>Extension:</strong> 245</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h4><i class="fas fa-clock"></i> Estimated Timeline</h4>
+                    <p><strong>Started:</strong> 10:30 AM</p>
+                    <p><strong>Under Review:</strong> 30 mins</p>
+                    <p><strong>Resolution:</strong> 3 hours</p>
+                    <p><strong>Total Estimated:</strong> 4 hours</p>
+                </div>
+            </div>
+            
+            <!-- Trust Indicators -->
+            <div class="trust-section">
+                <h3>Why You Can Trust Our Process</h3>
+                <div class="trust-indicators">
+                    <div class="trust-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Secure & Confidential</h4>
+                        <p>Your complaint details are encrypted and protected with enterprise-grade security.</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <i class="fas fa-history"></i>
+                        <h4>Real-Time Updates</h4>
+                        <p>Get instant notifications at every stage of your complaint resolution process.</p>
+                    </div>
+                    
+                    <div class="trust-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>Transparent Tracking</h4>
+                        <p>Visual progress tracking ensures you're always informed about your complaint status.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer container">
+        <p>© 2025 Complaint Tracking System. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        <p>Need help? Contact our support team at <a href="mailto:support@example.com">support@example.com</a> or call +1 (800) 123-4567</p>
+    </footer>
+ <script src="51.Complaint-Tracking.js"></script>
+   
+</body>
+</html>

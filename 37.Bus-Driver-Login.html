@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TransitPro Login | Control Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="37.Bus-Driver-Login.css">
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="bus-icon"><i class="fas fa-bus"></i></div>
+        <div class="bus-icon"><i class="fas fa-bus"></i></div>
+        <div class="bus-icon"><i class="fas fa-bus"></i></div>
+        <div class="bus-icon conductor-icon"><i class="fas fa-user-tie"></i></div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notification-text">Login successful! Redirecting to dashboard...</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel" id="leftPanel">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bus-alt"></i>
+                </div>
+                <div class="logo-text">
+                    TransitPro
+                </div>
+            </div>
+            
+            <h1 class="panel-title" id="panelTitle">Secure Driver Access Portal</h1>
+            <p class="panel-description" id="panelDescription">Authorized bus drivers can access vehicle controls, route information, and passenger management systems through this secure portal.</p>
+            
+            <ul class="features-list" id="featuresList">
+                <li><i class="fas fa-shield-alt"></i> Multi-factor authentication for enhanced security</li>
+                <li><i class="fas fa-route"></i> Real-time route tracking and adjustments</li>
+                <li><i class="fas fa-cogs"></i> Direct access to bus control systems</li>
+                <li><i class="fas fa-user-check"></i> Passenger management tools</li>
+                <li><i class="fas fa-clock"></i> Schedule and shift management</li>
+            </ul>
+            
+            <div style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8; z-index: 1;">
+                <i class="fas fa-info-circle"></i> For assistance, contact dispatch at (555) 123-4567
+            </div>
+        </div>
+        
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <!-- ROLE SELECTION SLIDER -->
+            <div class="role-selection-container">
+                <span class="role-label">Select Your Role:</span>
+                <div class="role-slider">
+                    <div class="role-slider-track" id="roleSliderTrack"></div>
+                    <div class="role-option driver active" id="driverOption">
+                        <i class="fas fa-bus"></i>
+                        <span>Bus Driver</span>
+                    </div>
+                    <div class="role-option conductor" id="conductorOption">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Bus Conductor</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="login-header">
+                <h2 class="login-title" id="loginTitle">
+                    <i class="fas fa-id-card"></i> Driver Login
+                </h2>
+                <p class="login-subtitle" id="loginSubtitle">Enter your credentials to access the bus control system</p>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="driverId" id="idLabel">Driver ID</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="driverId" class="form-input" placeholder="Enter your driver ID" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" class="form-input" placeholder="Enter your password" required>
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="remember-forgot">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-button" id="loginButton">
+                    <div class="loading" id="loadingSpinner"></div>
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span id="buttonText">Login to Control Panel</span>
+                </button>
+            </form>
+            
+            <div class="divider">Alternative Login Methods</div>
+            
+            <div class="alternative-login">
+                <div class="alt-login-btn" id="idCardBtn">
+                    <i class="fas fa-id-card"></i>
+                    <span>ID Card</span>
+                </div>
+                <div class="alt-login-btn" id="mobileBtn">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Mobile App</span>
+                </div>
+                <div class="alt-login-btn" id="dispatchBtn">
+                    <i class="fas fa-headset"></i>
+                    <span>Dispatch Call</span>
+                </div>
+            </div>
+            
+            <div class="security-note" id="securityNote">
+                <i class="fas fa-shield-alt"></i>
+                <strong>Security Notice:</strong> This portal is for authorized bus drivers only. Unauthorized access is prohibited and may be subject to legal action.
+            </div>
+            
+            <div class="register-link">
+                New user? <a href="#" id="registerLink">Request account access</a> from your transport manager
+            </div>
+        </div>
+    </div>
+
+    <script src="37.Bus-Driver-Login.js"></script>
+</body>
+</html>

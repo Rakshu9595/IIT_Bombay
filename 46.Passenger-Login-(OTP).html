@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Passenger Login | Secure OTP Authentication</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="46.Passenger-Login-(OTP).css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Left side with information -->
+        <div class="login-left">
+            <div class="logo-container">
+                <div class="logo">P</div>
+                <div class="logo-text">Passenger</div>
+            </div>
+            
+            <h1 class="welcome-text">Quick & Secure Passenger Login</h1>
+            <p class="subtitle">Experience fast and secure authentication with one-time password. No need to remember complex passwords.</p>
+            
+            <ul class="features">
+                <li><i class="fas fa-shield-alt"></i> Advanced security with OTP</li>
+                <li><i class="fas fa-bolt"></i> Instant login process</li>
+                <li><i class="fas fa-mobile-alt"></i> OTP sent to your mobile</li>
+                <li><i class="fas fa-user-check"></i> No password to remember</li>
+            </ul>
+        </div>
+        
+        <!-- Right side with login form -->
+        <div class="login-right">
+            <!-- Phone Input Form -->
+            <div class="phone-form" id="phoneForm">
+                <h2 class="login-title">Passenger Login</h2>
+                <p class="login-subtitle">Enter your phone number to receive a one-time password</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" class="form-control" id="phone" placeholder="+91 98765 43210" required>
+                        </div>
+                        <small style="color: var(--secondary); font-size: 12px; margin-top: 5px; display: block;">
+                            Enter 10-digit Indian mobile number (e.g., 98765 43210)
+                        </small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="sendOtpBtn">
+                        <span class="btn-text">Send OTP</span>
+                        <div class="loading" id="sendOtpLoading">
+                            <div class="spinner"></div>
+                        </div>
+                    </button>
+                </form>
+                
+                <div class="info-note" style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 10px; font-size: 14px; color: var(--secondary);">
+                    <i class="fas fa-info-circle" style="margin-right: 8px; color: var(--primary);"></i>
+                    We'll send a 6-digit one-time password to your phone for secure login.
+                </div>
+            </div>
+            
+            <!-- OTP Input Form -->
+            <div class="otp-container" id="otpForm">
+                <h2 class="login-title">Verify OTP</h2>
+                <p class="login-subtitle">Enter the 6-digit code sent to <span id="phoneNumberDisplay"></span></p>
+                
+                <div class="otp-inputs">
+                    <input type="text" class="otp-input" maxlength="1" data-index="0">
+                    <input type="text" class="otp-input" maxlength="1" data-index="1">
+                    <input type="text" class="otp-input" maxlength="1" data-index="2">
+                    <input type="text" class="otp-input" maxlength="1" data-index="3">
+                    <input type="text" class="otp-input" maxlength="1" data-index="4">
+                    <input type="text" class="otp-input" maxlength="1" data-index="5">
+                </div>
+                
+                <div class="timer">
+                    OTP expires in: <span id="countdown">02:00</span>
+                </div>
+                
+                <button class="btn btn-primary pulse" id="verifyOtpBtn" >
+                    <span class="btn-text">Verify & Login</span>
+                    <div class="loading" id="verifyOtpLoading">
+                        <div class="spinner"></div>
+                    </div>
+                </button>
+                
+                <div class="resend-link">
+                    Didn't receive the code? <a href="#" id="resendOtp">Resend OTP</a>
+                </div>
+                
+                <div class="back-link">
+                    <a href="#" id="backToPhone">
+                        <i class="fas fa-arrow-left"></i> Change phone number
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h3 class="success-title" onclick="window.location.href='47.Home-Page-passenger.html'">Login Successful!</h3>
+                <p>You have been securely authenticated. Redirecting to your dashboard...</p>
+            </div>
+            
+            <!-- Loading State -->
+            <div class="loading" id="generalLoading">
+                <div class="spinner" onclick="window.location.href='47.Home-Page-passenger.html'"></div>
+                <p>Processing your request...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="46.Passenger-Login-(OTP).js"></script>
+</body>
+</html>

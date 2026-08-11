@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusPay | Travel Wallet & Recharge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="56.Wallet-Recharge.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="logo-text">Bus<span>Pay</span></div>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active">
+                    <i class="fas fa-wallet"></i>
+                    Wallet
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-ticket-alt"></i>
+                    Book Ticket
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-route"></i>
+                    Routes
+                </a>
+                <a href="#" class="nav-link">
+                    <i class="fas fa-history"></i>
+                    Travel History
+                </a>
+            </div>
+            
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div>
+                    <div style="font-weight: 500;">John Doe</div>
+                    <div style="font-size: 12px; color: var(--gray);">Commuter Pass</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Left Column -->
+        <div class="left-column">
+            <!-- Bus Pass Balance -->
+            <section class="bus-pass-section">
+                <div class="bus-pass-card">
+                    <div class="pass-header">
+                        <div>
+                            <div class="pass-title">Bus Travel Balance</div>
+                            <div class="pass-amount">₹ 425.50</div>
+                            <div class="pass-status">
+                                <i class="fas fa-circle" style="color: var(--success); font-size: 10px;"></i>
+                                Active • Valid for 15 days
+                            </div>
+                        </div>
+                        <button class="recharge-btn pulse-animation" id="rechargeBtn">
+                            <i class="fas fa-plus-circle"></i>
+                            Recharge Now
+                        </button>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <button class="quick-action">
+                            <i class="fas fa-qrcode"></i>
+                            Show Pass QR
+                        </button>
+                        <button class="quick-action">
+                            <i class="fas fa-ticket-alt"></i>
+                            Buy Ticket
+                        </button>
+                        <button class="quick-action">
+                            <i class="fas fa-history"></i>
+                            Pass History
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Pass -->
+            <section class="active-pass-section">
+                <h2 class="section-title">
+                    <i class="fas fa-id-card"></i>
+                    Active Travel Pass
+                </h2>
+                <p class="section-subtitle">Your current bus travel pass details</p>
+                
+                <div class="pass-card">
+                    <div class="pass-card-icon">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 10px;">City Commuter Pass</h3>
+                    <p style="color: var(--gray); margin-bottom: 20px;">Unlimited travel within city limits</p>
+                    
+                    <div class="pass-details">
+                        <div class="pass-detail">
+                            <div class="detail-value">15</div>
+                            <div class="detail-label">Days Left</div>
+                        </div>
+                        <div class="pass-detail">
+                            <div class="detail-value">42</div>
+                            <div class="detail-label">Trips This Month</div>
+                        </div>
+                        <div class="pass-detail">
+                            <div class="detail-value">₹ 850</div>
+                            <div class="detail-label">Monthly Cost</div>
+                        </div>
+                    </div>
+                    
+                    <button class="quick-action" style="background: var(--primary); color: white; margin-top: 20px;">
+                        <i class="fas fa-sync-alt"></i>
+                        Renew Pass
+                    </button>
+                </div>
+            </section>
+
+            <!-- Recharge Section -->
+            <section class="recharge-section">
+                <h2 class="section-title">
+                    <i class="fas fa-rupee-sign"></i>
+                    Recharge Bus Wallet
+                </h2>
+                <p class="section-subtitle">Add money to your bus travel wallet instantly</p>
+                
+                <div class="payment-methods">
+                    <div class="payment-method active" data-method="upi">
+                        <div class="payment-icon" style="background: linear-gradient(135deg, #5F30E5, #8B5CF6);">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="payment-name">UPI</div>
+                        <div class="payment-desc">Google Pay, PhonePe, Paytm</div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="card">
+                        <div class="payment-icon" style="background: linear-gradient(135deg, #FF4757, #FF6B81);">
+                            <i class="far fa-credit-card"></i>
+                        </div>
+                        <div class="payment-name">Card</div>
+                        <div class="payment-desc">Debit / Credit Card</div>
+                    </div>
+                    
+                    <div class="payment-method" data-method="netbanking">
+                        <div class="payment-icon" style="background: linear-gradient(135deg, #00C896, #10B981);">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="payment-name">Net Banking</div>
+                        <div class="payment-desc">All Major Banks</div>
+                    </div>
+                </div>
+                
+                <div class="amount-section">
+                    <div class="amount-title">Select Recharge Amount</div>
+                    <div class="amount-options">
+                        <div class="amount-option selected" data-amount="200">₹ 200</div>
+                        <div class="amount-option" data-amount="500">₹ 500</div>
+                        <div class="amount-option" data-amount="1000">₹ 1,000</div>
+                        <div class="amount-option" data-amount="2000">₹ 2,000</div>
+                    </div>
+                    
+                    <div class="custom-amount">
+                        <div class="currency-symbol">₹</div>
+                        <input type="number" id="customAmount" placeholder="Enter custom amount" min="50" max="10000">
+                    </div>
+                </div>
+                
+                <button class="proceed-btn" id="proceedPayment">
+                    <i class="fas fa-lock"></i>
+                    Recharge ₹ 200
+                </button>
+                
+                <div style="margin-top: 20px; text-align: center; font-size: 14px; color: var(--gray);">
+                    <i class="fas fa-shield-alt"></i> Secured by BusPay • No hidden charges
+                </div>
+            </section>
+
+            <!-- Travel History -->
+            <section class="travel-history">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-history"></i>
+                        Recent Travels
+                    </h2>
+                    <a href="#" class="view-all">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                
+                <div class="history-list">
+                    <div class="history-item">
+                        <div class="travel-icon" style="background: rgba(45, 91, 255, 0.1); color: var(--primary);">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="travel-details">
+                            <div class="travel-route">
+                                <span>Marine Drive</span>
+                                <i class="fas fa-arrow-right" style="font-size: 12px;"></i>
+                                <span>Bandstand</span>
+                            </div>
+                            <div class="travel-info">
+                                <span>Today, 8:30 AM</span>
+                                <span>•</span>
+                                <span>Bus #42</span>
+                                <span>•</span>
+                                <span>12 km</span>
+                            </div>
+                        </div>
+                        <div class="travel-amount travel-fare">- ₹ 25</div>
+                    </div>
+                    
+                    <div class="history-item">
+                        <div class="travel-icon" style="background: rgba(0, 200, 150, 0.1); color: var(--success);">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="travel-details">
+                            <div class="travel-route">Wallet Recharge</div>
+                            <div class="travel-info">
+                                <span>Yesterday, 5:15 PM</span>
+                                <span>•</span>
+                                <span>Google Pay</span>
+                            </div>
+                        </div>
+                        <div class="travel-amount travel-recharge">+ ₹ 500</div>
+                    </div>
+                    
+                    <div class="history-item">
+                        <div class="travel-icon" style="background: rgba(45, 91, 255, 0.1); color: var(--primary);">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="travel-details">
+                            <div class="travel-route">
+                                <span>Central Station</span>
+                                <i class="fas fa-arrow-right" style="font-size: 12px;"></i>
+                                <span>Airport</span>
+                            </div>
+                            <div class="travel-info">
+                                <span>Mar 12, 10:45 AM</span>
+                                <span>•</span>
+                                <span>Bus #18</span>
+                                <span>•</span>
+                                <span>22 km</span>
+                            </div>
+                        </div>
+                        <div class="travel-amount travel-fare">- ₹ 45</div>
+                    </div>
+                    
+                    <div class="history-item">
+                        <div class="travel-icon" style="background: rgba(45, 91, 255, 0.1); color: var(--primary);">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="travel-details">
+                            <div class="travel-route">
+                                <span>City Center</span>
+                                <i class="fas fa-arrow-right" style="font-size: 12px;"></i>
+                                <span>University</span>
+                            </div>
+                            <div class="travel-info">
+                                <span>Mar 10, 3:20 PM</span>
+                                <span>•</span>
+                                <span>Bus #7</span>
+                                <span>•</span>
+                                <span>8 km</span>
+                            </div>
+                        </div>
+                        <div class="travel-amount travel-fare">- ₹ 15</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column -->
+        <div class="right-column">
+            <!-- Auto-Recharge -->
+            <section class="auto-recharge-section">
+                <div class="auto-recharge-header">
+                    <div>
+                        <h2 class="section-title">
+                            <i class="fas fa-sync-alt"></i>
+                            Auto-Recharge
+                        </h2>
+                        <p class="section-subtitle">Never run out of travel balance</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="autoRechargeToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                
+                <p>Automatically recharge your bus wallet when balance goes below ₹ 100.</p>
+                
+                <div class="auto-recharge-settings" id="autoRechargeSettings">
+                    <div class="setting-row">
+                        <div class="setting-label">Recharge Amount</div>
+                        <select class="setting-input">
+                            <option>₹ 200</option>
+                            <option>₹ 500</option>
+                            <option>₹ 1,000</option>
+                            <option>₹ 2,000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="setting-row">
+                        <div class="setting-label">When Balance Below</div>
+                        <input type="text" class="setting-input" value="₹ 100">
+                    </div>
+                    
+                    <div class="setting-row">
+                        <div class="setting-label">Payment Method</div>
+                        <select class="setting-input">
+                            <option>Google Pay (UPI)</option>
+                            <option>PhonePe</option>
+                            <option>Credit Card</option>
+                            <option>Debit Card</option>
+                        </select>
+                    </div>
+                    
+                    <button class="save-btn">Save Auto-Recharge</button>
+                </div>
+            </section>
+
+            <!-- Bus Routes -->
+            <section class="bus-routes-section">
+                <h2 class="section-title">
+                    <i class="fas fa-route"></i>
+                    Popular Routes
+                </h2>
+                <p class="section-subtitle">Frequently traveled bus routes</p>
+                
+                <div class="routes-grid">
+                    <div class="route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="route-name">City Center</div>
+                        <div class="route-name" style="font-size: 12px; color: var(--gray); margin-bottom: 10px;">→ University</div>
+                        <div class="route-fare">₹ 15</div>
+                    </div>
+                    
+                    <div class="route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-train"></i>
+                        </div>
+                        <div class="route-name">Station</div>
+                        <div class="route-name" style="font-size: 12px; color: var(--gray); margin-bottom: 10px;">→ Airport</div>
+                        <div class="route-fare">₹ 45</div>
+                    </div>
+                    
+                    <div class="route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="route-name">Mall Road</div>
+                        <div class="route-name" style="font-size: 12px; color: var(--gray); margin-bottom: 10px;">→ Market</div>
+                        <div class="route-fare">₹ 20</div>
+                    </div>
+                    
+                    <div class="route-card">
+                        <div class="route-icon">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <div class="route-name">Hospital</div>
+                        <div class="route-name" style="font-size: 12px; color: var(--gray); margin-bottom: 10px;">→ Park Street</div>
+                        <div class="route-fare">₹ 25</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal" id="paymentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Confirm Recharge</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            
+            <div class="modal-message" id="modalMessage">
+                <!-- Message will be inserted here -->
+            </div>
+            
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-secondary" id="cancelPayment">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="confirmPayment">Confirm & Recharge</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>BusPay</h3>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Partnerships</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Travel</h3>
+                    <a href="#">Bus Routes</a>
+                    <a href="#">Fare Calculator</a>
+                    <a href="#">Pass Options</a>
+                    <a href="#">Live Tracking</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">FAQs</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Download</h3>
+                    <a href="#">Android App</a>
+                    <a href="#">iOS App</a>
+                    <a href="#">Get Updates</a>
+                    <a href="#">BusPay for Business</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2023 BusPay. Revolutionizing bus travel payments.</p>
+                <p style="margin-top: 10px; font-size: 12px;">Use BusPay for seamless bus travel across the city. No more cash, no more tickets!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="56.Wallet-Recharge.js"></script>
+</body>
+</html>

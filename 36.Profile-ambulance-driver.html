@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Vehicle Profile Management | Update & Verify</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="36.Profile-ambulance-driver.css">
+</head>
+<body>
+    <!-- System Header -->
+    <header class="system-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>EMERGENCY <span>PROFILE</span> MANAGER</h1>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="user-details">
+                    <div class="user-name">Dr. Robert Wilson</div>
+                    <div class="user-role">Ambulance Director</div>
+                </div>
+                <div class="vehicle-status">
+                    <i class="fas fa-broadcast-tower"></i> ACTIVE SERVICE
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-layout">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <div class="nav-section">
+                    <div class="nav-title">Main Navigation</div>
+                    <ul class="nav-links">
+                        <li><a href="#" class="active"><i class="fas fa-id-card"></i> Profile Management</a></li>
+                        <li><a href="#"><i class="fas fa-ambulance"></i> Vehicle Details</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Security Settings</a></li>
+                        <li><a href="#"><i class="fas fa-history"></i> Update History</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Documents</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">Quick Actions</div>
+                    <ul class="nav-links">
+                        <li><a href="#"><i class="fas fa-sync-alt"></i> Refresh Verification</a></li>
+                        <li><a href="#"><i class="fas fa-print"></i> Print Profile</a></li>
+                        <li><a href="#"><i class="fas fa-download"></i> Export Data</a></li>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="nav-section">
+                    <div class="nav-title">Verification Status</div>
+                    <div class="verification-badge">
+                        <i class="fas fa-check-circle"></i> VERIFIED
+                    </div>
+                    <p style="margin-top: 15px; font-size: 0.9rem; color: #666;">
+                        Last verified: 2 hours ago
+                    </p>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="content-area">
+                <!-- Profile Header -->
+                <section class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2>AMBULANCE PROFILE #EMS-7824</h2>
+                        <p>City Emergency Medical Services • Active since 2019</p>
+                        <div class="profile-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-phone-alt"></i>
+                                <span>Dispatch: (555) 911-EMERGENCY</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Station 8, Downtown Division</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Last Updated: Today, 10:45 AM</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile Tabs -->
+                <div class="profile-tabs">
+                    <button class="tab-btn active" data-tab="driver">Driver Information</button>
+                    <button class="tab-btn" data-tab="vehicle">Vehicle Details</button>
+                    <button class="tab-btn" data-tab="medical">Medical Equipment</button>
+                    <button class="tab-btn" data-tab="certifications">Certifications</button>
+                    <button class="tab-btn" data-tab="emergency">Emergency Contacts</button>
+                </div>
+
+                <!-- Driver Information Form -->
+                <section id="driver-tab" class="form-section tab-content active">
+                    <div class="section-header">
+                        <h3><i class="fas fa-user-cog"></i> Driver & Crew Information</h3>
+                        <button class="edit-toggle" id="editDriverBtn">
+                            <i class="fas fa-edit"></i> Edit Information
+                        </button>
+                    </div>
+
+                    <form id="driverForm" class="form-grid">
+                        <!-- Personal Information -->
+                        <div class="form-group">
+                            <label for="fullName" class="required">Full Legal Name</label>
+                            <input type="text" id="fullName" class="form-control" value="Dr. Robert James Wilson" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="licenseNumber" class="required">Emergency Vehicle Operator License</label>
+                            <input type="text" id="licenseNumber" class="form-control" value="EVOL-CA-789456123" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="badgeNumber" class="required">Official Badge Number</label>
+                            <input type="text" id="badgeNumber" class="form-control" value="EMS-8247" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateOfBirth" class="required">Date of Birth</label>
+                            <input type="date" id="dateOfBirth" class="form-control" value="1985-03-15" disabled>
+                        </div>
+
+                        <!-- Contact Information -->
+                        <div class="form-group">
+                            <label for="officialEmail" class="required">Official Email</label>
+                            <input type="email" id="officialEmail" class="form-control" value="r.wilson@cityems.gov" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="officialPhone" class="required">Official Mobile</label>
+                            <input type="tel" id="officialPhone" class="form-control" value="(555) 123-4567" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="emergencyPhone">Secondary Emergency Phone</label>
+                            <input type="tel" id="emergencyPhone" class="form-control" value="(555) 987-6543" disabled>
+                        </div>
+
+                        <!-- Employment Details -->
+                        <div class="form-group">
+                            <label for="employerAgency" class="required">Employer/Agency</label>
+                            <input type="text" id="employerAgency" class="form-control" value="City Emergency Medical Services" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="department" class="required">Department/Division</label>
+                            <input type="text" id="department" class="form-control" value="Advanced Life Support Unit" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="employeeId" class="required">Employee ID</label>
+                            <input type="text" id="employeeId" class="form-control" value="CEMS-2021-7824" disabled>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="hireDate" class="required">Hire Date</label>
+                            <input type="date" id="hireDate" class="form-control" value="2019-06-10" disabled>
+                        </div>
+
+                        <!-- Shift Information -->
+                        <div class="form-group">
+                            <label for="shiftSchedule" class="required">Regular Shift Schedule</label>
+                            <div class="select-wrapper">
+                                <select id="shiftSchedule" class="form-control" disabled>
+                                    <option value="24-48">24 hours on, 48 hours off</option>
+                                    <option value="12-hour">12-hour rotating shifts</option>
+                                    <option value="day-night">Day/Night rotation</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bloodType" class="required">Blood Type (Emergency)</label>
+                            <div class="select-wrapper">
+                                <select id="bloodType" class="form-control" disabled>
+                                    <option value="O+">O+</option>
+                                    <option value="A+">A+</option>
+                                    <option value="B+">B+</option>
+                                    <option value="AB+">AB+</option>
+                                </select>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload -->
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="driverPhoto">Official Identification Photo</label>
+                            <div class="upload-area" id="photoUpload">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Click to upload or drag and drop</p>
+                                <p class="file-info">PNG, JPG up to 5MB (Current: driver_photo_7824.jpg)</p>
+                            </div>
+                        </div>
+
+                        <!-- Additional Crew Members -->
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label>Additional Crew Members</label>
+                            <textarea id="crewMembers" class="form-control" rows="3" disabled>
+1. Sarah Chen - Paramedic (License: PMD-456123)
+2. Michael Rodriguez - EMT (License: EMT-789123)
+3. Jessica Williams - Driver/EMT (License: EVOL-CA-456789)
+                            </textarea>
+                        </div>
+                    </form>
+
+                    <!-- Verification Status -->
+                    <div class="verification-status" style="margin-top: 30px;">
+                        <h4><i class="fas fa-shield-alt"></i> Verification Status</h4>
+                        <div class="status-grid">
+                            <div class="status-item">
+                                <div class="status-icon status-verified">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h4>License Verified</h4>
+                                <p>Valid until 2024-12-31</p>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-icon status-verified">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h4>Background Check</h4>
+                                <p>Completed 2023-08-15</p>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-icon status-pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <h4>Medical Cert</h4>
+                                <p>Expires in 45 days</p>
+                            </div>
+                            <div class="status-item">
+                                <div class="status-icon status-verified">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <h4>Training Current</h4>
+                                <p>Updated 2023-10-01</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-outline" id="cancelBtn" style="display: none;">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="saveDraftBtn" style="display: none;">
+                            <i class="fas fa-save"></i> Save Draft
+                        </button>
+                        <button type="button" class="btn btn-primary" id="submitUpdateBtn" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Submit for Verification
+                        </button>
+                        <button type="button" class="btn btn-outline" id="requestVerificationBtn">
+                            <i class="fas fa-sync-alt"></i> Request Re-verification
+                        </button>
+                        <button type="button" class="btn btn-secondary">
+                            <i class="fas fa-print"></i> Print Profile
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Vehicle Details Tab (Hidden by default) -->
+                <section id="vehicle-tab" class="form-section tab-content">
+                    <div class="section-header">
+                        <h3><i class="fas fa-ambulance"></i> Vehicle Details</h3>
+                        <button class="edit-toggle">
+                            <i class="fas fa-edit"></i> Edit Vehicle Info
+                        </button>
+                    </div>
+                    <p style="text-align: center; padding: 40px; color: #666;">
+                        Vehicle details form would appear here with fields for:
+                        License Plate, VIN, Make/Model, Year, Insurance, Registration, etc.
+                    </p>
+                </section>
+
+                <!-- Other tabs would follow similar structure -->
+            </main>
+        </div>
+    </div>
+
+ <script src="36.Profile-ambulance-driver.js"></script>
+</body>
+</html>

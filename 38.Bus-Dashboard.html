@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete 3D Bus Dashboard System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="38.Bus-Dashboard.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="grid-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="nav-container">
+        <div class="main-nav">
+            <div class="nav-left">
+                <a href="#" class="nav-brand">
+                    <div class="nav-brand-icon">
+                        <i class="fas fa-bus-alt"></i>
+                    </div>
+                    <span class="nav-brand-text">3D BUS DASHBOARD</span>
+                </a>
+                
+                <div class="nav-menu" id="navMenu" >
+                    <!-- Ticket Scan -->
+                    <button class="nav-btn success" id="ticketScanBtn" onclick="window.location.href='39.Ticket-Scan.html'">
+                        <i class="fas fa-qrcode"></i>
+                        <span>Ticket Scan</span>
+                    </button>
+                    
+                    <!-- Gate Control -->
+                    <button class="nav-btn" id="gateControlBtn" onclick="window.location.href='40.Gate-Control.html'">
+                        <i class="fas fa-door-open"></i>
+                        <span>Gate Control</span>
+                    </button>
+                    
+                    <!-- Emergency Reporting -->
+                    <button class="nav-btn warning" id="emergencyReportBtn" onclick="window.location.href='41.Emergency-Reporting.html'">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Emergency Reporting</span>
+                    </button>
+                    
+                    <!-- Emergency Door Release -->
+                    <button class="nav-btn danger" id="emergencyDoorBtn" onclick="window.location.href='42.Emergency-Door-Release.html'">
+                        <i class="fas fa-door-closed"></i>
+                        <span>Emergency Door Release</span>
+                    </button>
+                    
+                    <!-- Occupancy Indicator -->
+                    <button class="nav-btn" id="occupancyBtn" onclick="window.location.href='43.Occupancy-Indicator.html'">
+                        <i class="fas fa-users"></i>
+                        <span>Occupancy Indicator</span>
+                    </button>
+                    
+                    <!-- Trip History -->
+                    <button class="nav-btn" id="tripHistoryBtn" onclick="window.location.href='44.Trip-History.html'">
+                        <i class="fas fa-route"></i>
+                        <span>Trip History</span>
+                    </button>
+                    
+                    <!-- Driver Profile -->
+                    <button class="nav-btn" id="driverProfileBtn" onclick="window.location.href='45.driver-profile.html'">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Driver Profile</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="nav-right">
+                <div class="nav-indicator">
+                    <div class="indicator-dot"></div>
+                    <span>SYSTEM ACTIVE</span>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-bus-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>COMPLETE 3D BUS DASHBOARD</h1>
+                    <p>REAL-TIME MONITORING SYSTEM</p>
+                </div>
+            </div>
+            <div class="status-indicators">
+                <div class="status-indicator">
+                    <div class="status-label">Occupancy</div>
+                    <div class="status-value" id="occupancyValue">68%</div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-label">Available</div>
+                    <div class="status-value" id="availableSeats">32</div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-label">Status</div>
+                    <div class="status-value" style="color: var(--success);">ACTIVE</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main 3D Visualization Area -->
+        <div class="main-3d-container">
+            <!-- 3D Scene -->
+            <div class="scene-container">
+                <div class="scene" id="scene">
+                    <!-- Scene Indicators -->
+                    <div class="scene-indicators">
+                        <div class="indicator" id="zoomIndicator">
+                            Zoom: <span id="zoomLevelValue">100%</span>
+                        </div>
+                        <div class="indicator" id="rotationIndicator">
+                            Rotation: <span id="rotationValue">0°</span>
+                        </div>
+                        <div class="indicator" id="viewIndicator">
+                            View: <span id="viewModeValue">Standard</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Controls -->
+                    <div class="floating-controls">
+                        <div class="floating-btn" id="zoomInBtn" title="Zoom In">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                        <div class="floating-btn" id="zoomOutBtn" title="Zoom Out">
+                            <i class="fas fa-search-minus"></i>
+                        </div>
+                        <div class="floating-btn" id="rotateBtn" title="Auto Rotate">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <div class="floating-btn" id="resetBtn" title="Reset View">
+                            <i class="fas fa-home"></i>
+                        </div>
+                    </div>
+
+                    <!-- 3D Bus -->
+                    <div class="bus-3d-container" id="bus3DContainer">
+                        <div class="bus-structure">
+                            <!-- Bus Faces -->
+                            <div class="bus-face bus-front">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="bus-face bus-back">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="bus-face bus-right"></div>
+                            <div class="bus-face bus-left"></div>
+                            <div class="bus-face bus-top"></div>
+                            <div class="bus-face bus-bottom"></div>
+                            
+                            <!-- Aisle -->
+                            <div class="aisle-3d"></div>
+                            
+                            <!-- Seat Grid -->
+                            <div class="seat-grid-3d" id="seatGrid3D">
+                                <!-- Generated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Panel -->
+            <div class="side-panel">
+                <!-- AI Assistant -->
+                <div class="ai-assistant">
+                    <div class="ai-header">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="ai-info">
+                            <h3>BUS AI ASSISTANT</h3>
+                            <div class="ai-status">
+                                <i class="fas fa-circle"></i>
+                                <span>ACTIVE & LISTENING</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="ai-chat" id="aiChat">
+                        <div class="message ai">
+                            <strong>BUS AI:</strong> Hello! I'm your Bus AI assistant. I monitor all systems in real-time. How can I help you today?
+                        </div>
+                        <div class="message user">
+                            <strong>YOU:</strong> What's the current occupancy?
+                        </div>
+                        <div class="message ai">
+                            <strong>BUS AI:</strong> Current occupancy is 68% with 32 seats available. The bus is running smoothly on schedule.
+                        </div>
+                    </div>
+                    <div class="ai-input">
+                        <input type="text" id="aiInput" placeholder="Ask the AI assistant...">
+                        <button id="sendMessage">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Seat Info Panel -->
+                <div class="seat-info-panel">
+                    <div class="seat-info-header">
+                        <h3 class="seat-info-title">SELECTED SEAT</h3>
+                        <div class="close-info" id="closeInfo">
+                            <i class="fas fa-times"></i>
+                        </div>
+                    </div>
+                    <div class="seat-display">
+                        <div class="seat-number" id="seatNumber">--</div>
+                        <div class="seat-status status-available" id="seatStatus">Click a Seat</div>
+                    </div>
+                    <div class="seat-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Row</div>
+                            <div class="detail-value" id="detailRow">--</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Position</div>
+                            <div class="detail-value" id="detailPosition">--</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Type</div>
+                            <div class="detail-value" id="detailType">--</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">Status</div>
+                            <div class="detail-value" id="detailStatus">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <h3 class="panel-title">
+                <i class="fas fa-sliders-h"></i>
+                3D CONTROL PANEL
+            </h3>
+            
+            <div class="controls-grid">
+                <!-- Rotation Controls -->
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>X ROTATION</span>
+                        <span class="slider-value" id="xRotationValue">0°</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="-180" max="180" value="0" class="holographic-slider" id="xRotation">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Y ROTATION</span>
+                        <span class="slider-value" id="yRotationValue">0°</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="-180" max="180" value="0" class="holographic-slider" id="yRotation">
+                    </div>
+                </div>
+                
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>Z ROTATION</span>
+                        <span class="slider-value" id="zRotationValue">0°</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="-180" max="180" value="0" class="holographic-slider" id="zRotation">
+                    </div>
+                </div>
+                
+                <!-- Zoom Controls -->
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>ZOOM LEVEL</span>
+                        <span class="slider-value" id="zoomValue">100%</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="20" max="500" value="100" class="holographic-slider" id="zoomSlider">
+                    </div>
+                </div>
+                
+                <!-- Bus Scale -->
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>BUS SCALE</span>
+                        <span class="slider-value" id="busScaleValue">80%</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="10" max="200" value="80" class="holographic-slider" id="busScale">
+                    </div>
+                </div>
+                
+                <!-- Seat Scale -->
+                <div class="control-group">
+                    <div class="control-label">
+                        <span>SEAT SCALE</span>
+                        <span class="slider-value" id="seatScaleValue">100%</span>
+                    </div>
+                    <div class="slider-container">
+                        <input type="range" min="50" max="200" value="100" class="holographic-slider" id="seatScale">
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Presets -->
+            <div class="view-presets">
+                <button class="preset-btn" data-preset="standard">
+                    <i class="fas fa-cube"></i> Standard
+                </button>
+                <button class="preset-btn" data-preset="topView">
+                    <i class="fas fa-plane"></i> Top View
+                </button>
+                <button class="preset-btn" data-preset="sideView">
+                    <i class="fas fa-vector-square"></i> Side View
+                </button>
+                <button class="preset-btn" data-preset="frontView">
+                    <i class="fas fa-car"></i> Front View
+                </button>
+                <button class="preset-btn" data-preset="seatView">
+                    <i class="fas fa-chair"></i> Seat View
+                </button>
+                <button class="preset-btn" data-preset="reset">
+                    <i class="fas fa-home"></i> Reset
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>Total Passengers</h4>
+                    <div class="stat-value" id="totalPassengers">42</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-bar" style="width: 68%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-tachometer-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>Speed</h4>
+                    <div class="stat-value" id="speedDisplay">42 km/h</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-bar" style="width: 60%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-temperature-high"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>Temperature</h4>
+                    <div class="stat-value" id="temperatureValue">22°C</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-bar" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <div class="stat-content">
+                    <h4>Connectivity</h4>
+                    <div class="stat-value" id="connectivityValue">98%</div>
+                    <div class="stat-progress">
+                        <div class="stat-progress-bar" style="width: 98%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sensors Panel -->
+        <div class="sensors-panel">
+            <h3 class="panel-title">
+                <i class="fas fa-microchip"></i>
+                ENVIRONMENTAL SENSORS
+            </h3>
+            <div class="sensors-grid">
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="sensor-value" id="tempValue">22°C</div>
+                    <div class="sensor-label">Temperature</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <div class="sensor-value" id="humidityValue">45%</div>
+                    <div class="sensor-label">Humidity</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-wind"></i>
+                    </div>
+                    <div class="sensor-value" id="airQuality">98%</div>
+                    <div class="sensor-label">Air Quality</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <div class="sensor-value" id="noiseLevel">65dB</div>
+                    <div class="sensor-label">Noise Level</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="sensor-value" id="lightLevel">85%</div>
+                    <div class="sensor-label">Lighting</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <div class="sensor-value" id="cameraStatus">12/12</div>
+                    <div class="sensor-label">Cameras Active</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <div class="sensor-value" id="gpsStatus">8</div>
+                    <div class="sensor-label">GPS Satellites</div>
+                </div>
+                <div class="sensor-item">
+                    <div class="sensor-icon">
+                        <i class="fas fa-battery-full"></i>
+                    </div>
+                    <div class="sensor-value" id="batteryStatus">89%</div>
+                    <div class="sensor-label">Battery Level</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="38.Bus-Dashboard.js"></script>
+</body>
+</html>

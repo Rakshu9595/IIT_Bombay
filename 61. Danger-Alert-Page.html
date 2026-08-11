@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danger Alert System | Real-Time Road Safety Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+   
+    <link rel="stylesheet" href="61.Danger-Alert-Page.css">
+</head>
+<body>
+    <!-- Emergency Banner -->
+    <div class="emergency-banner" id="emergencyBanner">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span><strong>URGENT:</strong> Multiple high-risk alerts detected in your area. Exercise extreme caution.</span>
+        <i class="fas fa-exclamation-triangle"></i>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <h1>Danger Alert System</h1>
+                    <p class="subtitle">Advanced Real-time Road Safety Monitoring & Alert Management</p>
+                </div>
+            </div>
+            <div class="time-display">
+                <div class="current-time" id="currentTime">00:00:00</div>
+                <div class="current-date" id="currentDate">January 1, 2023</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Alert Statistics -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-chart-bar"></i> Alert Statistics</h3>
+                    <span class="update-time">Updated just now</span>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item" style="border-left: 4px solid var(--critical);">
+                        <div class="stat-value" id="criticalCount">0</div>
+                        <div class="stat-label">Critical</div>
+                    </div>
+                    <div class="stat-item" style="border-left: 4px solid var(--high);">
+                        <div class="stat-value" id="highCount">0</div>
+                        <div class="stat-label">High Risk</div>
+                    </div>
+                    <div class="stat-item" style="border-left: 4px solid var(--medium);">
+                        <div class="stat-value" id="mediumCount">0</div>
+                        <div class="stat-label">Medium Risk</div>
+                    </div>
+                    <div class="stat-item" style="border-left: 4px solid var(--low);">
+                        <div class="stat-value" id="lowCount">0</div>
+                        <div class="stat-label">Low Risk</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alert Trend Chart -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-chart-line"></i> Alert Trends (Last 24h)</h3>
+                </div>
+                <div class="chart-container">
+                    <canvas id="alertTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Alert Type Distribution -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="fas fa-chart-pie"></i> Alert Type Distribution</h3>
+                </div>
+                <div class="type-distribution" id="typeDistribution">
+                    <!-- Dynamically generated -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Panel -->
+        <div class="controls-panel">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-layer-group"></i> All Alerts
+                </button>
+                <button class="filter-btn" data-filter="critical">
+                    <i class="fas fa-skull-crossbones"></i> Critical
+                </button>
+                <button class="filter-btn" data-filter="high">
+                    <i class="fas fa-exclamation-circle"></i> High Risk
+                </button>
+                <button class="filter-btn" data-filter="medium">
+                    <i class="fas fa-exclamation"></i> Medium Risk
+                </button>
+                <button class="filter-btn" data-filter="low">
+                    <i class="fas fa-info-circle"></i> Low Risk
+                </button>
+                <button class="filter-btn" data-filter="resolved">
+                    <i class="fas fa-check-circle"></i> Resolved
+                </button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search alerts by location or type...">
+                <i class="fas fa-search"></i>
+            </div>
+            <div class="action-buttons">
+                <button class="action-btn" id="newAlertBtn">
+                    <i class="fas fa-plus"></i> New Alert
+                </button>
+                <button class="action-btn secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Export Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Alert Cards Container -->
+        <div class="alert-cards-container" id="alertContainer">
+            <!-- Alerts will be dynamically generated here -->
+        </div>
+
+        <!-- Map Visualization -->
+        <div class="map-container" id="mapContainer">
+            <div class="map-overlay">
+                <h4><i class="fas fa-map-marked-alt"></i> Alert Locations</h4>
+                <p>Click on markers for details. Red markers indicate critical alerts.</p>
+                <div class="stats-grid" style="grid-template-columns: 1fr 1fr; margin-top: 15px;">
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem;" id="mapActiveAlerts">0</div>
+                        <div class="stat-label" style="font-size: 0.8rem;">Active Alerts</div>
+                    </div>
+                    <div>
+                        <div class="stat-value" style="font-size: 1.5rem;" id="mapCoverage">0km</div>
+                        <div class="stat-label" style="font-size: 0.8rem;">Coverage Area</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Map markers will be dynamically added here -->
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Danger Alert System v2.0 | Real-time Road Safety Monitoring Platform</p>
+            <div class="footer-links">
+                <a href="#" class="footer-link"><i class="fas fa-book"></i> Documentation</a>
+                <a href="#" class="footer-link"><i class="fas fa-question-circle"></i> Support</a>
+                <a href="#" class="footer-link"><i class="fas fa-shield-alt"></i> Privacy Policy</a>
+                <a href="#" class="footer-link"><i class="fas fa-cogs"></i> System Status</a>
+            </div>
+            <p class="copyright">© 2025 Danger Alert System. All rights reserved. | Auto-refresh: <span id="refreshCountdown">10</span>s</p>
+        </footer>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel"></div>
+
+    <!-- New Alert Modal (Hidden by default) -->
+    <div class="modal" id="newAlertModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: var(--dark-1); border-radius: var(--radius-lg); padding: 40px; max-width: 500px; width: 90%;">
+            <h2 style="margin-bottom: 20px;"><i class="fas fa-plus-circle"></i> Report New Alert</h2>
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: var(--light-2);">Alert Type</label>
+                    <select id="alertTypeSelect" style="width: 100%; padding: 12px; border-radius: var(--radius-md); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--light-1);">
+                        <option value="accident">Accident Ahead</option>
+                        <option value="weather">Bad Weather Zone</option>
+                        <option value="roadblock">Road Block Detected</option>
+                        <option value="congestion">Traffic Congestion</option>
+                        <option value="hazard">Road Hazard</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: var(--light-2);">Severity Level</label>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="severity-btn" data-severity="low" style="flex: 1; padding: 10px; background: rgba(255,211,42,0.2); border: 1px solid var(--low); color: var(--low); border-radius: var(--radius-md);">Low</button>
+                        <button class="severity-btn" data-severity="medium" style="flex: 1; padding: 10px; background: rgba(255,165,2,0.2); border: 1px solid var(--medium); color: var(--medium); border-radius: var(--radius-md);">Medium</button>
+                        <button class="severity-btn active" data-severity="high" style="flex: 1; padding: 10px; background: rgba(255,107,129,0.2); border: 1px solid var(--high); color: var(--high); border-radius: var(--radius-md);">High</button>
+                        <button class="severity-btn" data-severity="critical" style="flex: 1; padding: 10px; background: rgba(255,71,87,0.2); border: 1px solid var(--critical); color: var(--critical); border-radius: var(--radius-md);">Critical</button>
+                    </div>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: var(--light-2);">Location</label>
+                    <input type="text" id="alertLocation" placeholder="Enter location or coordinates" style="width: 100%; padding: 12px; border-radius: var(--radius-md); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--light-1);">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; color: var(--light-2);">Description</label>
+                    <textarea id="alertDescription" rows="4" placeholder="Provide detailed description of the alert..." style="width: 100%; padding: 12px; border-radius: var(--radius-md); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--light-1); resize: vertical;"></textarea>
+                </div>
+                <div style="display: flex; gap: 15px; margin-top: 20px;">
+                    <button id="cancelAlert" style="flex: 1; padding: 15px; background: rgba(255,255,255,0.1); border: none; border-radius: var(--radius-md); color: var(--light-1); font-weight: 600; cursor: pointer;">Cancel</button>
+                    <button id="submitAlert" style="flex: 1; padding: 15px; background: linear-gradient(135deg, var(--info), #3742fa); border: none; border-radius: var(--radius-md); color: white; font-weight: 600; cursor: pointer;"><i class="fas fa-paper-plane"></i> Submit Alert</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="61.Danger-Alert-Page.js"></script>
+</body>
+</html>

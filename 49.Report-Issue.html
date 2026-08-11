@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue | Complaint System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="49.Report-Issue.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Report an Issue</h1>
+            <p>Submit your complaints with text, photos, or audio. All reports are logged into our admin dashboard for prompt resolution.</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Complaint Form -->
+            <section class="complaint-form">
+                <h2 class="form-title">
+                    <i class="fas fa-exclamation-circle"></i> Submit Your Complaint
+                </h2>
+                
+                <form id="complaintForm">
+                    <div class="form-group">
+                        <label for="issueType">Issue Type</label>
+                        <select id="issueType" class="form-control">
+                            <option value="">Select issue type</option>
+                            <option value="technical">Technical Issue</option>
+                            <option value="service">Service Complaint</option>
+                            <option value="billing">Billing Problem</option>
+                            <option value="suggestion">Suggestion</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="complaintText">Complaint Details</label>
+                        <textarea id="complaintText" class="form-control" placeholder="Please describe your issue in detail..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Add Media (Optional)</label>
+                        <div class="media-type-selector">
+                            <div class="media-type active" data-type="text">
+                                <i class="fas fa-font"></i>
+                                <p>Text Only</p>
+                            </div>
+                            <div class="media-type" data-type="photo">
+                                <i class="fas fa-camera"></i>
+                                <p>Add Photo</p>
+                            </div>
+                            <div class="media-type" data-type="audio">
+                                <i class="fas fa-microphone"></i>
+                                <p>Add Audio</p>
+                            </div>
+                        </div>
+                        
+                        <div id="uploadArea" class="upload-area">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop files here or <span>browse</span></p>
+                            <p>Supports: JPG, PNG, MP3, WAV (Max 10MB)</p>
+                        </div>
+                        
+                        <div id="filePreview" class="file-preview">
+                            <!-- Files will be previewed here -->
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Complaint
+                    </button>
+                </form>
+            </section>
+            
+            <!-- Dashboard Preview -->
+            <section class="dashboard-preview">
+                <h2 class="dashboard-title">
+                    <i class="fas fa-tachometer-alt"></i> Admin Dashboard Preview
+                </h2>
+                
+                <div class="dashboard-content">
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <span class="complaint-id">#COMP-2023-001</span>
+                            <span class="complaint-status">In Progress</span>
+                        </div>
+                        <p class="complaint-text">Application crashes when trying to upload large files. This happens consistently with files over 50MB.</p>
+                        <div class="complaint-media">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" class="media-preview" alt="Screenshot">
+                            <img src="https://images.unsplash.com/photo-1581276879432-15e50529f34b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" class="media-preview" alt="Error log">
+                        </div>
+                        <div class="complaint-footer">
+                            <span><i class="far fa-clock"></i> 2 hours ago</span>
+                            <span><i class="fas fa-user"></i> John Doe</span>
+                        </div>
+                    </div>
+                    
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <span class="complaint-id">#COMP-2023-002</span>
+                            <span class="complaint-status" style="background: var(--success);">Resolved</span>
+                        </div>
+                        <p class="complaint-text">Payment gateway not working for international credit cards. Transaction fails with error code 500.</p>
+                        <div class="complaint-media">
+                            <i class="fas fa-file-audio media-preview" style="display: flex; align-items: center; justify-content: center; font-size: 1.5rem;"></i>
+                        </div>
+                        <div class="complaint-footer">
+                            <span><i class="far fa-clock"></i> 1 day ago</span>
+                            <span><i class="fas fa-user"></i> Sarah Smith</span>
+                        </div>
+                    </div>
+                    
+                    <div class="complaint-card">
+                        <div class="complaint-header">
+                            <span class="complaint-id">#COMP-2023-003</span>
+                            <span class="complaint-status" style="background: var(--danger);">Pending</span>
+                        </div>
+                        <p class="complaint-text">Customer service response time is too slow. Waiting for more than 48 hours for a reply to my query.</p>
+                        <div class="complaint-footer">
+                            <span><i class="far fa-clock"></i> 3 days ago</span>
+                            <span><i class="fas fa-user"></i> Michael Brown</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Features Section -->
+        <section class="features">
+            <div class="feature-card" style="animation-delay: 0.1s;">
+                <i class="fas fa-comment-alt"></i>
+                <h3>Text Complaints</h3>
+                <p>Describe your issue in detail with our easy-to-use text complaint system.</p>
+            </div>
+            
+            <div class="feature-card" style="animation-delay: 0.3s;">
+                <i class="fas fa-camera"></i>
+                <h3>Photo Attachments</h3>
+                <p>Upload screenshots or photos to better illustrate your problem visually.</p>
+            </div>
+            
+            <div class="feature-card" style="animation-delay: 0.5s;">
+                <i class="fas fa-microphone"></i>
+                <h3>Audio Recordings</h3>
+                <p>Record and attach audio explanations for more detailed complaints.</p>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Complaint Reporting System &copy; 2025 | All complaints are securely logged in the admin dashboard for resolution.</p>
+        </footer>
+    </div>
+
+    <script src="49.Report-Issue.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoGate | AI-Powered IoT Gate Control</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="40.Gate-Control.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-satellite"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>NEOGATE</h1>
+                        <p>AI-POWERED IOT GATE CONTROL</p>
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" data-mode="auto">AUTO</button>
+                        <button class="mode-btn" data-mode="manual">MANUAL</button>
+                        <button class="mode-btn" data-mode="ai">AI MODE</button>
+                    </div>
+                    <div class="connection-status">
+                        <span style="color: var(--success);"><i class="fas fa-circle"></i> SYSTEM ONLINE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- AR Visualization -->
+        <section class="ar-container">
+            <div class="ar-canvas">
+                <div class="gate-3d">
+                    <div class="gate-3d-inner" id="gate3d">
+                        <div class="gate-panel gate-left" id="gateLeft3d">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <div class="gate-panel gate-right" id="gateRight3d">
+                            <i class="fas fa-truck-moving"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="ar-overlay">
+                    <h3><i class="fas fa-vr-cardboard"></i> AR GATE VISUALIZATION</h3>
+                    <p>Real-time 3D representation of gate operations</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Control Panel -->
+        <section class="ai-control-panel">
+            <div class="control-section">
+                <h2><i class="fas fa-brain"></i> AI CONTROL CENTER</h2>
+                <div class="control-grid">
+                    <div class="control-item">
+                        <label>Gate Operation Mode</label>
+                        <div class="mode-selector">
+                            <button class="control-btn" data-action="open">OPEN GATE</button>
+                            <button class="control-btn" data-action="close">CLOSE GATE</button>
+                            <button class="control-btn" data-action="emergency">EMERGENCY STOP</button>
+                        </div>
+                    </div>
+                    
+                    <div class="voice-control">
+                        <h3><i class="fas fa-microphone"></i> VOICE COMMANDS</h3>
+                        <button class="voice-btn" id="voiceControl">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <div class="voice-feedback" id="voiceFeedback">
+                            > Voice control system ready<br>
+                            > Say "open gate" or "close gate"<br>
+                            > Say "emergency stop" for safety override
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-section">
+                <h2><i class="fas fa-chart-network"></i> SYSTEM STATUS</h2>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span>IoT Connectivity</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 95%; background: var(--success);"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span>Motor Health</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 88%; background: var(--success);"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span>Power Supply</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 100%; background: var(--success);"></div>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <span>Security Level</span>
+                        <div class="status-bar">
+                            <div class="status-fill" style="width: 92%; background: var(--primary);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Predictive AI Section -->
+        <section class="predictive-ai">
+            <h2><i class="fas fa-robot"></i> PREDICTIVE AI ANALYSIS</h2>
+            <p>AI algorithms predict gate usage patterns and optimize operations</p>
+            
+            <div class="ai-predictions">
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <h4>Peak Traffic Prediction</h4>
+                        <span class="prediction-probability">87%</span>
+                    </div>
+                    <p>Expected peak: 08:30 AM - 09:15 AM</p>
+                </div>
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <h4>Maintenance Alert</h4>
+                        <span class="prediction-probability">92%</span>
+                    </div>
+                    <p>Motor maintenance due in 72 hours</p>
+                </div>
+                <div class="prediction-card">
+                    <div class="prediction-header">
+                        <h4>Weather Impact</h4>
+                        <span class="prediction-probability">65%</span>
+                    </div>
+                    <p>Rain may affect sensor accuracy tomorrow</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Holographic Interface -->
+        <section class="holo-interface">
+            <div class="holo-card">
+                <div class="holo-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3>Biometric Access</h3>
+                <p>Facial recognition and biometric authentication for secure access control</p>
+                <div class="holo-status">
+                    <span style="color: var(--success);"><i class="fas fa-check-circle"></i> ACTIVE</span>
+                </div>
+            </div>
+            
+            <div class="holo-card">
+                <div class="holo-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3>Energy Optimizer</h3>
+                <p>AI-driven power management reduces energy consumption by 40%</p>
+                <div class="holo-status">
+                    <span style="color: var(--primary);"><i class="fas fa-charging-station"></i> OPTIMIZING</span>
+                </div>
+            </div>
+            
+            <div class="holo-card">
+                <div class="holo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Quantum Encryption</h3>
+                <p>Military-grade encryption for all IoT communications</p>
+                <div class="holo-status">
+                    <span style="color: var(--success);"><i class="fas fa-lock"></i> SECURED</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drone Surveillance -->
+        <section class="drone-section">
+            <div class="drone">
+                <div class="drone-body">
+                    <div class="drone-camera"></div>
+                </div>
+            </div>
+            <div class="drone-feed">
+                <div style="padding: 10px; background: rgba(0,0,0,0.7);">
+                    <h4><i class="fas fa-drone"></i> DRONE SURVEILLANCE FEED</h4>
+                </div>
+                <div style="padding: 10px; font-family: 'Orbitron', monospace; font-size: 0.9rem;">
+                    <div>> Drone Patrol Active</div>
+                    <div>> Area Scan: 100% Complete</div>
+                    <div>> No Obstructions Detected</div>
+                    <div>> Thermal: Normal</div>
+                    <div>> Returning to Base...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>NEOGATE SYSTEMS</h3>
+                    <p>Revolutionizing gate control with AI and IoT technology for smarter, safer transportation infrastructure.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>QUICK LINKS</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Dashboard</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> API Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> System Analytics</a></li>
+                        <li><a href="#"><i class="fas fa-arrow-right"></i> Remote Access</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>TECHNOLOGIES</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-microchip"></i> IoT Sensors</a></li>
+                        <li><a href="#"><i class="fas fa-brain"></i> Predictive AI</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Quantum Security</a></li>
+                        <li><a href="#"><i class="fas fa-satellite"></i> 5G Connectivity</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 NEOGATE AI IoT Systems. All rights reserved. | v2.7.1 | Quantum Encryption Active</p>
+                <p style="margin-top: 10px; font-size: 0.8rem; color: var(--primary);">
+                    <i class="fas fa-circle" style="color: var(--success);"></i> SYSTEM STATUS: OPERATIONAL | 
+                    <i class="fas fa-signal" style="color: var(--primary);"></i> CONNECTED DEVICES: 47 | 
+                    <i class="fas fa-bolt" style="color: var(--warning);"></i> UPTIME: 99.97%
+                </p>
+            </div>
+        </div>
+    </footer>
+<script src="40.Gate-Control.js"></script>
+</body>
+</html>
