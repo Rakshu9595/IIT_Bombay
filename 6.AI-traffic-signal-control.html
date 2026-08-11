@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Traffic Signal Control System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="6.AI-traffic-signal-control.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                <h1>AI Traffic Signal Control</h1>
+            </div>
+            <p class="subtitle">Intelligent traffic management system with AI-powered signal timing optimization and manual override controls</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="main-content">
+                <div class="panel mode-control-container">
+                    <div class="panel-title">
+                        <i class="fas fa-brain"></i>
+                        <h2>Control Mode Selection</h2>
+                    </div>
+                    
+                    <div class="mode-toggle" id="modeToggle">
+                        <div class="toggle-slider" id="toggleSlider"></div>
+                        
+                        <div class="mode-option active" id="aiModeOption">
+                            <i class="fas fa-robot"></i>
+                            <h3>AI Mode</h3>
+                            <p>Intelligent Adaptive Control</p>
+                        </div>
+                        
+                        <div class="mode-option" id="manualModeOption">
+                            <i class="fas fa-hand-paper"></i>
+                            <h3>Manual Mode</h3>
+                            <p>Direct Signal Control</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mode-description" id="modeDescription">
+                        <h3>AI Mode Active</h3>
+                        <p>The system is automatically adjusting traffic signal timing based on real-time traffic flow analysis, vehicle detection sensors, and historical pattern recognition to optimize traffic throughput and reduce congestion.</p>
+                        <div class="mqtt-status" id="mqttStatus">
+                            <div class="mqtt-dot"></div>
+                            <div class="mqtt-text">MQTT Connection: <span class="mqtt-command">Active</span> - AI commands being sent to signal hardware</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel signal-control-container">
+                    <div class="panel-title">
+                        <i class="fas fa-sliders-h"></i>
+                        <h2>Traffic Signal Controls</h2>
+                    </div>
+                    
+                    <div class="traffic-light" id="trafficLight">
+                        <div class="light red" id="redLight"></div>
+                        <div class="light yellow" id="yellowLight"></div>
+                        <div class="light green" id="greenLight"></div>
+                    </div>
+                    
+                    <div class="signal-controls">
+                        <div class="signal-group">
+                            <div class="signal-group-title">
+                                <i class="fas fa-square" style="color: #e74c3c;"></i>
+                                <span>Red Signal Control</span>
+                            </div>
+                            <p style="text-align: center; margin-bottom: 10px; color: #d1d8e0;">Activates red light for all directions</p>
+                            <div class="control-buttons">
+                                <button class="control-btn btn-red" id="redBtn">
+                                    <i class="fas fa-play-circle"></i>
+                                    <span>Activate Red</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="signal-group">
+                            <div class="signal-group-title">
+                                <i class="fas fa-square" style="color: #f1c40f;"></i>
+                                <span>Yellow Signal Control</span>
+                            </div>
+                            <p style="text-align: center; margin-bottom: 10px; color: #d1d8e0;">Activates yellow caution light</p>
+                            <div class="control-buttons">
+                                <button class="control-btn btn-yellow" id="yellowBtn">
+                                    <i class="fas fa-play-circle"></i>
+                                    <span>Activate Yellow</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="signal-group">
+                            <div class="signal-group-title">
+                                <i class="fas fa-square" style="color: #2ecc71;"></i>
+                                <span>Green Signal Control</span>
+                            </div>
+                            <p style="text-align: center; margin-bottom: 10px; color: #d1d8e0;">Activates green light for traffic flow</p>
+                            <div class="control-buttons">
+                                <button class="control-btn btn-green" id="greenBtn">
+                                    <i class="fas fa-play-circle"></i>
+                                    <span>Activate Green</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel traffic-visualization">
+                <div class="panel-title">
+                    <i class="fas fa-car-side"></i>
+                    <h2>Traffic Flow Visualization</h2>
+                </div>
+                
+                <div class="traffic-flow">
+                    <div class="road">
+                        <div class="road-lines"></div>
+                        <div class="vehicle car" id="car1"></div>
+                        <div class="vehicle truck" id="truck1"></div>
+                        <div class="vehicle motorcycle" id="motorcycle1"></div>
+                    </div>
+                    
+                    <div class="road">
+                        <div class="road-lines"></div>
+                        <div class="vehicle car" id="car2"></div>
+                        <div class="vehicle truck" id="truck2"></div>
+                        <div class="vehicle motorcycle" id="motorcycle2"></div>
+                    </div>
+                </div>
+                
+                <div class="signal-status">
+                    <div class="status-item">
+                        <div class="status-value" id="currentSignal">Green</div>
+                        <div class="status-label">Current Signal</div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <div class="status-value" id="signalDuration">45s</div>
+                        <div class="status-label">Signal Duration</div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <div class="status-value" id="vehiclesWaiting">12</div>
+                        <div class="status-label">Vehicles Waiting</div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <div class="status-value" id="congestionLevel">Low</div>
+                        <div class="status-label">Congestion Level</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>AI Traffic Signal Control System &copy; 2025</p>
+        </footer>
+    </div>
+
+   <script src="6.AI-traffic-signal-control.js"></script>
+</body>
+</html>

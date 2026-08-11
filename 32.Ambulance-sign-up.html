@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODULE 4 — Ambulance Driver Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="32.Ambulance-sign-up.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+
+            </div>
+            
+            <h1>Ambulance Driver Registration</h1>
+            <h2>Join Our Emergency Response Network</h2>
+            <p>Register as an ambulance driver to become part of our lifesaving emergency medical services. Your information will be securely stored and used only for emergency response coordination.</p>
+        </div>
+
+        <div class="card">
+            <form id="driverForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ambulanceReg">Ambulance Registration Number <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="text" id="ambulanceReg" name="ambulanceReg" required placeholder="e.g. MH-02-AB-1234">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="licenseNumber">Driver's License Number <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="text" id="licenseNumber" name="licenseNumber" required placeholder="Enter your license number">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phoneNumber">Phone Number <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Enter your 10-digit mobile number">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <div class="input-container">
+                            <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hospitalName">Hospital Name <span class="required">*</span></label>
+                        <div class="input-container">
+                            <select id="hospitalName" name="hospitalName" required>
+                                <option value="" disabled selected>Select your hospital</option>
+                                <option value="City General Hospital">City General Hospital</option>
+                                <option value="Mercy Medical Center">Mercy Medical Center</option>
+                                <option value="St. Mary's Hospital">St. Mary's Hospital</option>
+                                <option value="Unity Health Center">Unity Health Center</option>
+                                <option value="Regional Trauma Center">Regional Trauma Center</option>
+                                <option value="Other">Other (Please specify in notes)</option>
+                            </select>
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="notes">Additional Notes (Optional)</label>
+                        <div class="input-container">
+                            <input type="text" id="notes" name="notes" placeholder="Any additional information or special certifications">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn"  onclick="window.location.href='35.dashboard-Status-tracking.html'">
+                    <i class="fas fa-paper-plane"></i> Register as Ambulance Driver
+                </button>
+            </form>
+        </div>
+        
+        <div class="info-box">
+            <h3><i class="fas fa-info-circle"></i> Important Information</h3>
+            <p>Your registration will be verified by our administration team within 24-48 hours. Once approved, you will receive access to the emergency dispatch system and will be eligible for emergency call assignments. All information is protected under our privacy policy and will only be used for official emergency response purposes.</p>
+        </div>
+    </div>
+  <script src="32.Ambulance-sign-up.js"></script>
+</body>
+</html>

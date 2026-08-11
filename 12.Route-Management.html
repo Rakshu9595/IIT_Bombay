@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Management | Smart Transport System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <link rel="stylesheet" href="12.Route-Management.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="route-bg" id="routeBg"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-route"></i>
+            </div>
+            <div class="logo-text">
+                <h1>ROUTE MANAGEMENT</h1>
+                <p>Add, Edit & Delete Transportation Routes</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <!-- Notification Bell with Dropdown -->
+            <div class="notification-badge" id="notificationBell">
+                <i class="fas fa-bell"></i>
+                <div class="badge">3</div>
+                
+                <!-- Notification Dropdown -->
+                <div class="notification-dropdown" id="notificationDropdown">
+                    <div class="notification-header">
+                        <h3>
+                            <i class="fas fa-bell"></i>
+                            NOTIFICATIONS
+                        </h3>
+                        <div class="notification-actions">
+                            <button id="markAllRead">
+                                <i class="fas fa-check-double"></i>
+                            </button>
+                            <button id="clearNotifications">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="notification-list" id="notificationList">
+                        <!-- Notifications will be populated by JavaScript -->
+                    </div>
+                    <div class="notification-footer">
+                        <a href="#" class="view-all">
+                            View All Notifications
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Dropdown -->
+            <div class="profile-dropdown" id="profileDropdown">
+                <div class="profile-container">
+                    <div class="profile-info">
+                        <div class="profile-name">Admin Manager</div>
+                        <div class="profile-role">Route Manager</div>
+                    </div>
+                    <div class="profile-avatar">
+                        AM
+                    </div>
+                </div>
+                
+                <!-- Profile Menu -->
+                <div class="profile-menu" id="profileMenu">
+                    <div class="profile-header">
+                        <div class="profile-header-avatar">
+                            AM
+                        </div>
+                        <div class="profile-header-info">
+                            <h3>Admin Manager</h3>
+                            <p>admin@transport.com</p>
+                        </div>
+                    </div>
+                    <div class="profile-menu-list">
+                        <div class="menu-item" onclick="navigateTo('profile')">
+                            <i class="fas fa-user"></i>
+                            <span>My Profile</span>
+                        </div>
+                        <div class="menu-item" onclick="navigateTo('settings')">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </div>
+                        <div class="menu-item" onclick="navigateTo('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </div>
+                        <div class="menu-divider"></div>
+                        <div class="menu-item" onclick="navigateTo('help')">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Help & Support</span>
+                        </div>
+                        <div class="menu-item" onclick="navigateTo('feedback')">
+                            <i class="fas fa-comment-alt"></i>
+                            <span>Send Feedback</span>
+                        </div>
+                        <div class="menu-divider"></div>
+                        <div class="menu-item menu-logout" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Log Out</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- Routes List Section -->
+            <div class="routes-section">
+                <div class="section-header">
+                    <h2>
+                        <i class="fas fa-map-marked-alt"></i>
+                        ACTIVE TRANSPORT ROUTES
+                    </h2>
+                    <div class="routes-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search routes by name or code..." id="searchRoutes">
+                        </div>
+                        <button class="filter-btn" id="filterBtn">
+                            <i class="fas fa-filter"></i>
+                            FILTER
+                        </button>
+                    </div>
+                    <div class="active-filters" id="activeFilters">
+                        <div class="filters-label">
+                            <i class="fas fa-filter"></i>
+                            ACTIVE FILTERS:
+                        </div>
+                        <div class="filter-tags" id="filterTags">
+                            <!-- Filter tags will be added here -->
+                        </div>
+                    </div>
+                </div>
+                <div class="routes-grid" id="routesGrid">
+                    <!-- Routes will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Route Form Panel -->
+            <div class="form-panel">
+                <div class="form-header">
+                    <h2>
+                        <i class="fas fa-plus-circle"></i>
+                        ROUTE MANAGEMENT
+                    </h2>
+                    <div class="form-tabs">
+                        <button class="tab-btn active" data-tab="add">ADD ROUTE</button>
+                        <button class="tab-btn" data-tab="edit">EDIT ROUTE</button>
+                        <button class="tab-btn" data-tab="delete">DELETE ROUTE</button>
+                    </div>
+                </div>
+                <div class="form-content">
+                    <!-- Add Route Form -->
+                    <form id="addRouteForm" class="form-tab active">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-hashtag"></i>
+                                ROUTE CODE
+                            </label>
+                            <input type="text" class="form-control" placeholder="e.g., R001, B42, E15" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-signature"></i>
+                                ROUTE NAME
+                            </label>
+                            <input type="text" class="form-control" placeholder="Enter descriptive route name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-map-pin"></i>
+                                STARTING POINT
+                            </label>
+                            <input type="text" class="form-control" placeholder="Enter starting location" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-map-marker-alt"></i>
+                                DESTINATION
+                            </label>
+                            <input type="text" class="form-control" placeholder="Enter final destination" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-road"></i>
+                                TOTAL DISTANCE (KM)
+                            </label>
+                            <input type="number" class="form-control" placeholder="Enter distance in kilometers" min="1" step="0.1" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-clock"></i>
+                                ESTIMATED DURATION
+                            </label>
+                            <input type="text" class="form-control" placeholder="e.g., 45 min, 1.5 hours" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-bus"></i>
+                                ASSIGNED VEHICLES
+                            </label>
+                            <select class="form-control" multiple style="height: 120px;">
+                                <option value="BUS-001">BUS-001 (45 Seater)</option>
+                                <option value="BUS-002">BUS-002 (40 Seater)</option>
+                                <option value="BUS-003">BUS-003 (35 Seater)</option>
+                                <option value="BUS-004">BUS-004 (30 Seater)</option>
+                                <option value="MINI-001">MINI-001 (20 Seater)</option>
+                                <option value="MINI-002">MINI-002 (25 Seater)</option>
+                            </select>
+                            <small style="color: #6B7280; font-size: 12px; display: block; margin-top: 5px;">Hold Ctrl to select multiple vehicles</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-map-marker"></i>
+                                STOPS & SCHEDULE
+                            </label>
+                            <div class="stops-list" id="stopsList">
+                                <!-- Stops will be added dynamically -->
+                                <div class="stop-item">
+                                    <i class="fas fa-circle"></i>
+                                    <div class="stop-info">
+                                        <div class="stop-name">Central Station</div>
+                                        <div class="stop-time">Departure: 06:00 AM</div>
+                                    </div>
+                                    <div class="stop-actions">
+                                        <button type="button" class="stop-action-btn">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button type="button" class="stop-action-btn">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="stop-item">
+                                    <i class="fas fa-circle"></i>
+                                    <div class="stop-info">
+                                        <div class="stop-name">City Mall</div>
+                                        <div class="stop-time">Arrival: 06:15 AM</div>
+                                    </div>
+                                    <div class="stop-actions">
+                                        <button type="button" class="stop-action-btn">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button type="button" class="stop-action-btn">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="add-stop-btn" id="addStopBtn">
+                                <i class="fas fa-plus"></i>
+                                ADD STOP
+                            </button>
+                        </div>
+                        
+                        <div class="ai-optimization">
+                            <div class="ai-header">
+                                <i class="fas fa-brain"></i>
+                                <div style="flex: 1;">
+                                    <h3 style="margin: 0; color: var(--dark);">AI ROUTE OPTIMIZATION</h3>
+                                    <p style="margin: 5px 0 0; font-size: 12px; color: #6B7280;">Optional - Powered by Machine Learning</p>
+                                </div>
+                            </div>
+                            <p class="ai-text">
+                                Our AI can automatically optimize the stop order for maximum efficiency, 
+                                considering traffic patterns, distance, and passenger demand.
+                            </p>
+                            <button type="button" class="optimize-btn" id="optimizeBtn">
+                                <i class="fas fa-magic"></i>
+                                OPTIMIZE WITH AI
+                            </button>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; justify-content: space-between;">
+                                <span style="display: flex; align-items: center; gap: 10px;">
+                                    <i class="fas fa-toggle-on"></i>
+                                    ROUTE STATUS
+                                </span>
+                                <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                                    <input type="radio" name="status" value="active" checked>
+                                    <span>Active</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                                    <input type="radio" name="status" value="inactive">
+                                    <span>Inactive</span>
+                                </label>
+                            </label>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-save"></i>
+                                SAVE ROUTE TO DATABASE
+                            </button>
+                            <button type="reset" class="cancel-btn">
+                                CLEAR FORM
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Edit Route Form -->
+                    <form id="editRouteForm" class="form-tab" style="display: none;">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-search"></i>
+                                SELECT ROUTE TO EDIT
+                            </label>
+                            <select class="form-control" id="editRouteSelect">
+                                <option value="">Select a route to edit...</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Edit form fields will be populated dynamically -->
+                        <div id="editFormContent"></div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-sync-alt"></i>
+                                UPDATE ROUTE
+                            </button>
+                            <button type="button" class="cancel-btn" id="cancelEdit">
+                                CANCEL
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Delete Route Form -->
+                    <form id="deleteRouteForm" class="form-tab" style="display: none;">
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-exclamation-triangle"></i>
+                                SELECT ROUTE TO DELETE
+                            </label>
+                            <select class="form-control" id="deleteRouteSelect">
+                                <option value="">Select a route to delete...</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" id="deleteConfirmation" style="display: none;">
+                            <div style="background: rgba(239, 68, 68, 0.1); padding: 20px; border-radius: 12px; border: 2px solid rgba(239, 68, 68, 0.3);">
+                                <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                                    <i class="fas fa-exclamation-circle" style="color: var(--danger); font-size: 24px;"></i>
+                                    <h3 style="margin: 0; color: var(--danger);">WARNING: Route Deletion</h3>
+                                </div>
+                                <p style="color: #374151; margin-bottom: 15px;">
+                                    This action will permanently delete the route from the database. 
+                                    All associated data including schedules, assignments, and history will be removed.
+                                </p>
+                                <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                    <div style="font-weight: 700; margin-bottom: 10px;">Route Details:</div>
+                                    <div id="deleteRouteDetails"></div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="checkbox" id="confirmDelete">
+                                    <label for="confirmDelete" style="font-weight: 600; color: var(--danger);">
+                                        I understand this action cannot be undone
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="submit-btn" style="background: var(--gradient-danger);" disabled id="deleteSubmitBtn">
+                                <i class="fas fa-trash"></i>
+                                PERMANENTLY DELETE
+                            </button>
+                            <button type="button" class="cancel-btn" id="cancelDelete">
+                                CANCEL
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 id="modalTitle" style="margin-bottom: 15px; color: var(--dark);">Success!</h2>
+            <p id="modalMessage" style="color: #6B7280; margin-bottom: 30px; line-height: 1.6;">
+                Route has been successfully updated in the database.
+            </p>
+            <div id="modalDetails" style="background: #F9FAFB; padding: 20px; border-radius: 12px; margin-bottom: 30px; text-align: left;">
+                <!-- Details will be added dynamically -->
+            </div>
+            <p style="color: var(--secondary); font-weight: 600; margin-bottom: 25px;">
+                <i class="fas fa-sync-alt"></i>
+                Changes are being pushed to bus driver dashboards...
+            </p>
+            <button id="closeModal" style="padding: 15px 40px; background: var(--gradient-primary); color: white; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: var(--transition);">
+                <i class="fas fa-check-circle"></i>
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Dropdown Backdrop (for closing dropdowns when clicking outside) -->
+    <div class="dropdown-backdrop" id="dropdownBackdrop"></div>
+   <script src="12.Route-Management.js"></script>
+</body>
+</html>

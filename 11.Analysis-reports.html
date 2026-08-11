@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Analytics Dashboard | Real-time Insights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@1.2.0/dist/chartjs-plugin-zoom.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="11.Analysis-reports.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="cyber-grid"></div>
+    <div class="data-stream" id="dataStream"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-analytics"></i>
+            </div>
+            <div class="logo-text">
+                <h1>ANALYTICS DASHBOARD</h1>
+                <p>Real-time Insights & Automated Reporting</p>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="time-filter">
+                <button class="time-btn active" data-period="7d">7D</button>
+                <button class="time-btn" data-period="30d">30D</button>
+                <button class="time-btn" data-period="90d">90D</button>
+                <button class="time-btn" data-period="1y">1Y</button>
+            </div>
+            <button class="export-btn" id="exportBtn">
+                <i class="fas fa-file-export"></i>
+                EXPORT REPORTS
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="dashboard">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Real-time KPI -->
+                <div class="sidebar-card">
+                    <div class="card-title">
+                        <i class="fas fa-tachometer-alt"></i>
+                        REAL-TIME KPIs
+                    </div>
+                    <div class="kpi-grid">
+                        <div class="kpi-item">
+                            <div class="kpi-value" id="totalPassengers">245.8k</div>
+                            <div class="kpi-label">Total Passengers</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12.5%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-value" id="avgDelay">4.2m</div>
+                            <div class="kpi-label">Avg Delay</div>
+                            <div class="kpi-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>2.1%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-value" id="onTimeRate">96.8%</div>
+                            <div class="kpi-label">On-time Rate</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>1.8%</span>
+                            </div>
+                        </div>
+                        <div class="kpi-item">
+                            <div class="kpi-value" id="revenue">$2.4M</div>
+                            <div class="kpi-label">Revenue</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Sources -->
+                <div class="sidebar-card">
+                    <div class="card-title">
+                        <i class="fas fa-database"></i>
+                        DATA SOURCES
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding: 12px; background: rgba(108, 99, 255, 0.1); border-radius: 10px;">
+                            <i class="fas fa-server" style="color: var(--primary);"></i>
+                            <div>
+                                <div style="font-weight: 600;">Primary Database</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7);">Connected</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px; padding: 12px; background: rgba(255, 101, 132, 0.1); border-radius: 10px;">
+                            <i class="fas fa-satellite" style="color: var(--secondary);"></i>
+                            <div>
+                                <div style="font-weight: 600;">GPS Tracking</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7);">Live Stream</div>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px; padding: 12px; background: rgba(54, 209, 220, 0.1); border-radius: 10px;">
+                            <i class="fas fa-ai" style="color: var(--accent);"></i>
+                            <div>
+                                <div style="font-weight: 600;">AI Models</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7);">Processing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Passenger Analytics Chart -->
+                <div class="chart-section">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-line"></i>
+                            PASSENGER VOLUME ANALYTICS
+                        </div>
+                        <div class="chart-controls">
+                            <button class="control-btn" data-chart="passenger" data-action="zoom">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="control-btn" data-chart="passenger" data-action="download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button class="control-btn" data-chart="passenger" data-action="fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="passengerChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Route Performance & Heatmap -->
+                <div class="chart-section heatmap-section">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-fire"></i>
+                            TRAFFIC DENSITY HEATMAP
+                        </div>
+                        <div class="chart-controls">
+                            <button class="control-btn" data-action="refreshHeatmap">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                            <button class="control-btn" data-action="download">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="heatmap-container">
+                        <div class="heatmap-grid" id="heatmapGrid"></div>
+                    </div>
+                    <div class="heatmap-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: rgba(108, 99, 255, 0.2);"></div>
+                            <span>Low Density</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: rgba(108, 99, 255, 0.4);"></div>
+                            <span>Medium</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: rgba(108, 99, 255, 0.6);"></div>
+                            <span>High</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: rgba(108, 99, 255, 0.8);"></div>
+                            <span>Very High</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #6C63FF;"></div>
+                            <span>Critical</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Route Statistics -->
+                <div class="chart-section">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-route"></i>
+                            ROUTE PERFORMANCE STATISTICS
+                        </div>
+                        <div class="chart-controls">
+                            <button class="control-btn" data-action="refresh">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="route-stats-grid" id="routeStatsGrid"></div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar">
+                <!-- AI Insights -->
+                <div class="insights-panel">
+                    <div class="insights-header">
+                        <i class="fas fa-brain"></i>
+                        <div>
+                            <h2 style="font-size: 22px; font-weight: 800;">AI-GENERATED INSIGHTS</h2>
+                            <p style="font-size: 14px; opacity: 0.8;">Powered by Machine Learning</p>
+                        </div>
+                    </div>
+                    <div id="insightsList">
+                        <!-- Insights will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Export Summary -->
+                <div class="sidebar-card">
+                    <div class="card-title">
+                        <i class="fas fa-file-alt"></i>
+                        REPORT HISTORY
+                    </div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--glass-border);">
+                            <div>
+                                <div style="font-weight: 600;">Monthly Report</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7);">Yesterday</div>
+                            </div>
+                            <button class="control-btn" style="width: 35px; height: 35px;">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--glass-border);">
+                            <div>
+                                <div style="font-weight: 600;">Weekly Analytics</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7);">2 days ago</div>
+                            </div>
+                            <button class="control-btn" style="width: 35px; height: 35px;">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="font-weight: 600;">Performance Review</div>
+                                <div style="font-size: 12px; color: rgba(255, 255, 255, 0.7);">1 week ago</div>
+                            </div>
+                            <button class="control-btn" style="width: 35px; height: 35px;">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal-overlay" id="exportModal">
+        <div class="modal-content">
+            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 30px;">
+                <div style="width: 60px; height: 60px; background: var(--gradient-primary); border-radius: 15px; display: flex; align-items: center; justify-content: center; font-size: 28px; color: white;">
+                    <i class="fas fa-file-export"></i>
+                </div>
+                <div>
+                    <h2 style="font-size: 28px; font-weight: 800;">Export Analytics Report</h2>
+                    <p style="opacity: 0.8; margin-top: 5px;">Select format and data range</p>
+                </div>
+            </div>
+
+            <div class="export-options">
+                <div class="export-option" data-format="pdf">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>PDF Report</h3>
+                    <p style="opacity: 0.7; font-size: 14px; margin-top: 10px;">Professional document with charts</p>
+                </div>
+                <div class="export-option" data-format="excel">
+                    <i class="fas fa-file-excel"></i>
+                    <h3>Excel Data</h3>
+                    <p style="opacity: 0.7; font-size: 14px; margin-top: 10px;">Raw data for analysis</p>
+                </div>
+                <div class="export-option" data-format="csv">
+                    <i class="fas fa-file-csv"></i>
+                    <h3>CSV Export</h3>
+                    <p style="opacity: 0.7; font-size: 14px; margin-top: 10px;">Compatible with all tools</p>
+                </div>
+                <div class="export-option" data-format="json">
+                    <i class="fas fa-file-code"></i>
+                    <h3>JSON</h3>
+                    <p style="opacity: 0.7; font-size: 14px; margin-top: 10px;">Structured data format</p>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 40px;">
+                <button id="cancelExport" style="flex: 1; padding: 18px; border: 2px solid var(--glass-border); background: transparent; color: white; border-radius: 15px; font-weight: 700; cursor: pointer; transition: var(--transition);">
+                    CANCEL
+                </button>
+                <button id="confirmExport" style="flex: 1; padding: 18px; border: none; background: var(--gradient-primary); color: white; border-radius: 15px; font-weight: 700; cursor: pointer; transition: var(--transition);">
+                    EXPORT NOW
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="11.Analysis-reports.js"></script>
+</body>
+</html>

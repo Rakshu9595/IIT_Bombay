@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Emergency Vehicle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="27.Register-Emergency-Vehicle.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Emergency Response System</h1>
+                        <p>Rapid registration for emergency service vehicles</p>
+                    </div>
+                </div>
+                <div class="emergency-alert">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>Emergency Line: 911 | Dispatch: 1-800-EMS-HELP</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h2>Register Emergency Vehicle</h2>
+                <p>Register your emergency vehicle and driver information for quick approval and dispatch authorization. All fields are required unless marked optional.</p>
+            </div>
+
+            <div class="form-container">
+                <div class="form-header">
+                    <h3><i class="fas fa-file-alt"></i> Vehicle & Driver Registration Form</h3>
+                </div>
+
+                <!-- Form Steps - Properly Aligned -->
+                <div class="form-steps-container">
+                    <div class="form-steps">
+                        <div class="step active" id="step1">
+                            <div class="step-circle">1</div>
+                            <div class="step-text">Vehicle Details</div>
+                        </div>
+                        <div class="step" id="step2">
+                            <div class="step-circle">2</div>
+                            <div class="step-text">Driver Details</div>
+                        </div>
+                        <div class="step" id="step3">
+                            <div class="step-circle">3</div>
+                            <div class="step-text">Document Upload</div>
+                        </div>
+                        <div class="step" id="step4">
+                            <div class="step-circle">4</div>
+                            <div class="step-text">Review & Submit</div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="registrationForm" class="form-content">
+                    <!-- Vehicle Information -->
+                    <div class="form-section active" id="vehicle-section">
+                        <h3><i class="fas fa-ambulance"></i> Vehicle Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vehicleType">Vehicle Type *</label>
+                                <select class="form-control" id="vehicleType" required>
+                                    <option value="">Select vehicle type</option>
+                                    <option value="ambulance">Ambulance</option>
+                                    <option value="fire_truck">Fire Truck</option>
+                                    <option value="police_car">Police Car</option>
+                                    <option value="rescue_vehicle">Rescue Vehicle</option>
+                                    <option value="command_vehicle">Command Vehicle</option>
+                                    <option value="other">Other Emergency Vehicle</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleMake">Make *</label>
+                                <input type="text" class="form-control" id="vehicleMake" placeholder="e.g., Ford, Chevrolet" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vehicleModel">Model *</label>
+                                <input type="text" class="form-control" id="vehicleModel" placeholder="e.g., F-350, Express" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vehicleYear">Year *</label>
+                                <input type="number" class="form-control" id="vehicleYear" min="2000" max="2025" placeholder="e.g., 2022" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="vehicleLicense">License Plate *</label>
+                                <input type="text" class="form-control" id="vehicleLicense" placeholder="e.g., EMS-1234" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="vin">VIN (Vehicle Identification Number) *</label>
+                                <input type="text" class="form-control" id="vin" placeholder="17-character VIN" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="agency">Agency/Organization *</label>
+                                <input type="text" class="form-control" id="agency" placeholder="e.g., City Fire Department" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="departmentId">Department ID *</label>
+                                <input type="text" class="form-control" id="departmentId" placeholder="e.g., FD-567" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Driver Information -->
+                    <div class="form-section" id="driver-section">
+                        <h3><i class="fas fa-user"></i> Driver Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="driverName">Full Name *</label>
+                                <input type="text" class="form-control" id="driverName" placeholder="e.g., John Smith" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="driverLicense">Driver's License Number *</label>
+                                <input type="text" class="form-control" id="driverLicense" placeholder="State license number" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="driverEmail">Email Address *</label>
+                                <input type="email" class="form-control" id="driverEmail" placeholder="e.g., john.smith@agency.gov" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="driverPhone">Phone Number *</label>
+                                <input type="tel" class="form-control" id="driverPhone" placeholder="e.g., (555) 123-4567" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="certification">Emergency Vehicle Operator Certification (EVOC) *</label>
+                                <select class="form-control" id="certification" required>
+                                    <option value="">Select certification level</option>
+                                    <option value="basic">Basic EVOC</option>
+                                    <option value="advanced">Advanced EVOC</option>
+                                    <option value="instructor">EVOC Instructor</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="certificationExpiry">Certification Expiry Date *</label>
+                                <input type="date" class="form-control" id="certificationExpiry" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Upload -->
+                    <div class="form-section" id="document-section">
+                        <h3><i class="fas fa-file-upload"></i> Document Upload</h3>
+                        <p>Please upload the required documents for approval. All documents must be in PDF, JPG, or PNG format.</p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Vehicle Registration *</label>
+                                <div class="file-upload" id="registrationUpload">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <p>Click to upload vehicle registration document</p>
+                                    <p><small>Max file size: 5MB. Accepted formats: PDF, JPG, PNG</small></p>
+                                    <input type="file" id="registrationFile" accept=".pdf,.jpg,.jpeg,.png">
+                                </div>
+                                <div class="file-list" id="registrationList"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Insurance Certificate *</label>
+                                <div class="file-upload" id="insuranceUpload">
+                                    <i class="fas fa-file-contract"></i>
+                                    <p>Click to upload insurance certificate</p>
+                                    <p><small>Max file size: 5MB. Accepted formats: PDF, JPG, PNG</small></p>
+                                    <input type="file" id="insuranceFile" accept=".pdf,.jpg,.jpeg,.png">
+                                </div>
+                                <div class="file-list" id="insuranceList"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Driver's License (Front & Back) *</label>
+                                <div class="file-upload" id="licenseUpload">
+                                    <i class="fas fa-id-card"></i>
+                                    <p>Click to upload driver's license</p>
+                                    <p><small>Max file size: 5MB. Accepted formats: PDF, JPG, PNG</small></p>
+                                    <input type="file" id="licenseFile" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                </div>
+                                <div class="file-list" id="licenseList"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>EVOC Certificate *</label>
+                                <div class="file-upload" id="evocUpload">
+                                    <i class="fas fa-certificate"></i>
+                                    <p>Click to upload EVOC certificate</p>
+                                    <p><small>Max file size: 5MB. Accepted formats: PDF, JPG, PNG</small></p>
+                                    <input type="file" id="evocFile" accept=".pdf,.jpg,.jpeg,.png">
+                                </div>
+                                <div class="file-list" id="evocList"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Additional Documents (Optional)</label>
+                                <div class="file-upload" id="additionalUpload">
+                                    <i class="fas fa-folder-plus"></i>
+                                    <p>Click to upload additional documents</p>
+                                    <p><small>Max file size: 5MB each. Accepted formats: PDF, JPG, PNG</small></p>
+                                    <input type="file" id="additionalFile" accept=".pdf,.jpg,.jpeg,.png" multiple>
+                                </div>
+                                <div class="file-list" id="additionalList"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Review Section -->
+                    <div class="form-section" id="review-section">
+                        <h3><i class="fas fa-check-circle"></i> Review & Submit</h3>
+                        <p>Please review all information before submitting. Once submitted, your registration will be processed within 24-48 hours.</p>
+                        
+                        <div class="review-summary" id="reviewSummary">
+                            <!-- Dynamically populated with form data -->
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="terms">
+                                    <input type="checkbox" id="terms" required>
+                                    I certify that all information provided is accurate and complete. I understand that falsification may result in revocation of emergency vehicle privileges.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="navigation-buttons">
+                        <button type="button" class="btn-submit" id="prevBtn" style="background: var(--gray); display: none;">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        <button type="button" class="btn-submit" id="nextBtn">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button type="submit" class="btn-submit" id="submitBtn" style="display: none;">
+                            <i class="fas fa-paper-plane"></i> Submit Registration
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Confirmation Message -->
+            <div class="confirmation" id="confirmation">
+                <i class="fas fa-check-circle"></i>
+                <h3>Registration Submitted Successfully!</h3>
+                <p>Your emergency vehicle registration has been received. You will receive a confirmation email with your registration ID within 24 hours. Our team will review your documents and notify you once approved.</p>
+                <p>For urgent inquiries, please contact dispatch at 1-800-EMS-HELP.</p>
+            </div>
+        </main>
+    </div>
+
+  
+        <script src="27.Register-Emergency-Vehicle.js">
+    </script>
+</body>
+</html>

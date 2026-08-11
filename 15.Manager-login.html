@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access Portal | Zonal Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="15.Manager-login.css">
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Main portal container -->
+    <div class="portal-container">
+        <!-- Visual panel with security theme -->
+        <div class="visual-panel">
+            <div class="visual-header">
+                <h1>Secure Access Portal</h1>
+                <p>Exclusive gateway for authorized personnel to access confidential zonal data and analytics.</p>
+            </div>
+            
+            <!-- Animated security shield -->
+            <div class="security-shield">
+                <div class="shield-circle">
+                    <i class="fas fa-shield-alt shield-icon"></i>
+                </div>
+            </div>
+            
+            <!-- Feature badges -->
+            <div class="feature-badges">
+                <div class="badge">
+                    <i class="fas fa-lock"></i> End-to-End Encryption
+                </div>
+                <div class="badge">
+                    <i class="fas fa-chart-line"></i> Real-Time Analytics
+                </div>
+                <div class="badge">
+                    <i class="fas fa-user-shield"></i> Multi-Factor Auth
+                </div>
+            </div>
+            
+            <!-- Floating decorative elements -->
+            <div class="floating-elements">
+                <div class="floating-element" style="top: 10%; left: 5%; animation-delay: 0s;">
+                    <i class="fas fa-database"></i>
+                </div>
+                <div class="floating-element" style="top: 20%; right: 10%; animation-delay: 5s;">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <div class="floating-element" style="bottom: 30%; left: 15%; animation-delay: 10s;">
+                    <i class="fas fa-chart-bar"></i>
+                </div>
+                <div class="floating-element" style="bottom: 10%; right: 15%; animation-delay: 15s;">
+                    <i class="fas fa-key"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Login panel -->
+        <div class="login-panel">
+            <div class="login-header">
+                <h2>Zonal Manager Login</h2>
+                <p>Enter your credentials to access the secure dashboard</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <!-- Username field -->
+                <div class="input-group">
+                    <div class="input-label">
+                        <i class="fas fa-user-circle"></i> Manager ID / Username
+                    </div>
+                    <div class="input-container">
+                        <input type="text" class="input-field" id="username" placeholder="Enter your unique ID" required>
+                        <div class="input-icon">
+                            <i class="fas fa-id-badge"></i>
+                        </div>
+                    </div>
+                    <div class="error-message" id="username-error">Please enter a valid username (minimum 4 characters)</div>
+                </div>
+                
+                <!-- Password field -->
+                <div class="input-group">
+                    <div class="input-label">
+                        <i class="fas fa-key"></i> Secure Password
+                    </div>
+                    <div class="input-container">
+                        <input type="password" class="input-field" id="password" placeholder="Enter your secure password" required>
+                        <div class="input-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <button type="button" class="password-toggle" id="togglePassword">
+                            <i class="far fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="password-error">Password must be at least 8 characters with uppercase, lowercase and number</div>
+                </div>
+                
+                <!-- Remember me & Forgot password -->
+                <div class="remember-forgot">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-label">Remember this device</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                
+                <!-- Login button -->
+                <button type="submit" class="login-btn" id="loginButton">
+                    <span id="btnText" onclick="window.location.href='16.Manager-dashboard.html'">Access Secure Dashboard</span>
+                </button>
+                
+                <!-- Success message -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> Authentication successful! Redirecting to secure dashboard...
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="15.Manager-login.js"></script>
+</body>
+</html>

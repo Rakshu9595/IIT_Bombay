@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Admin Portal | Transport Management System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="1.Admin-login.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="auth-background">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="grid-pattern"></div>
+    </div>
+    
+    <!-- Back to Home Button -->
+    <div class="back-home"  onclick="window.location.href='0.index.html'">
+        <button class="back-btn" id="backBtn">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+    </div>
+    
+    <!-- Main Wrapper -->
+    <div class="auth-wrapper">
+        <div class="auth-container">
+            <!-- Left Info Panel -->
+            <div class="info-panel animate-slide">
+                <div class="brand-section">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>SecurePortal</h1>
+                            <p class="tagline">Transport Management System</p>
+                        </div>
+                    </div>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Military-Grade Security</h4>
+                                <p>256-bit encryption & multi-factor authentication</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Real-time Analytics</h4>
+                                <p>Monitor transport operations with live dashboards</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Role-Based Access</h4>
+                                <p>Granular permissions for different admin levels</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Audit Logs</h4>
+                                <p>Complete activity tracking and monitoring</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Added more content to test scrolling -->
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Fast Performance</h4>
+                                <p>Optimized for quick load times and smooth operation</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="feature-content">
+                                <h4>Mobile Responsive</h4>
+                                <p>Access from any device, anywhere, anytime</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Monitoring</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">256-bit</div>
+                        <div class="stat-label">Encryption</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Auth Panel -->
+            <div class="auth-panel animate-slide delay-1">
+                <!-- Tabs -->
+                <div class="auth-tabs">
+                    <button class="tab-btn active" data-tab="login">
+                        <i class="fas fa-sign-in-alt me-2"></i> Login
+                    </button>
+                    <button class="tab-btn" data-tab="signup">
+                        <i class="fas fa-user-plus me-2"></i> Sign Up
+                    </button>
+                </div>
+                
+                <!-- Login Form -->
+                <div id="login" class="tab-content active">
+                    <div class="form-header">
+                        <h2>Welcome Back</h2>
+                        <p>Sign in to your admin dashboard</p>
+                    </div>
+                    
+                    <form id="loginForm">
+                        <div class="form-group animate-slide delay-2">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="admin@company.com" required>
+                                <span class="input-icon">
+                                    <i class="fas fa-at"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group animate-slide delay-3">
+                            <label class="form-label">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" id="toggleLoginPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options animate-slide delay-4">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember" checked>
+                                <label for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password">Forgot password?</a>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn animate-slide delay-5" onclick="window.location.href='2.Admin-dashboard.html'">
+                            <i class="fas fa-sign-in-alt"   onclick="window.location.href='2.Admin-dashboard.html'"></i> Login In
+                        </button>
+                        
+                        <div class="divider animate-slide delay-5">
+                            <span>Or continue with</span>
+                        </div>
+                        
+                        <div class="social-login animate-slide delay-5">
+                            <button type="button" class="social-btn google">
+                                <i class="fab fa-google"></i> Google
+                            </button>
+                            <button type="button" class="social-btn microsoft">
+                                <i class="fab fa-microsoft"></i> Microsoft
+                            </button>
+                           
+                        </div>
+                        
+                        <!-- Added more content to test scrolling -->
+                        <div class="additional-info animate-slide delay-5">
+                            <p class="text-center text-muted small mt-4">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Need help? Contact our support team at support@transporthq.com
+                            </p>
+                        </div>
+                        
+                        <!-- Security Badge -->
+                        <div class="security-badge">
+                            <i class="fas fa-shield-check"></i>
+                            <span>Secure Connection • SSL Encrypted</span>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Signup Form -->
+                <div id="signup" class="tab-content">
+                    <div class="form-header">
+                        <h2>Create Account</h2>
+                        <p>Request admin access to the system</p>
+                    </div>
+                    
+                    <form id="signupForm">
+                        <div class="name-fields animate-slide">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i> First Name
+                                </label>
+                                <input type="text" class="form-control" placeholder="John" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-user"></i> Last Name
+                                </label>
+                                <input type="text" class="form-control" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group animate-slide delay-1">
+                            <label class="form-label">
+                                <i class="fas fa-envelope"></i> Work Email
+                            </label>
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="john.doe@company.com" required>
+                                <span class="input-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                     
+                        
+                        
+                        <div class="form-group animate-slide delay-4">
+                            <label class="form-label">
+                                <i class="fas fa-lock"></i> Create Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="signupPassword" placeholder="Create a strong password" required>
+                                <button type="button" class="password-toggle" id="toggleSignupPassword">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="password-strength">
+                                <div class="strength-meter">
+                                    <div class="strength-fill" id="passwordStrength"></div>
+                                </div>
+                                <div class="strength-text" id="passwordStrengthText">Password strength: None</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group animate-slide delay-5">
+                            <label class="form-label">
+                                <i class="fas fa-check-circle"></i> Confirm Password
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                                <span class="input-icon" id="passwordMatchIcon">
+                                    <i class="fas fa-times"></i>
+                                </span>
+                            </div>
+                            <div class="form-text" id="passwordMatchText"></div>
+                        </div>
+                        
+                        <div class="form-group animate-slide delay-5">
+                            <label class="form-label">
+                                <i class="fas fa-phone-alt"></i> Contact Number
+                            </label>
+                            <div class="input-group">
+                                <input type="tel" class="form-control" placeholder="+91 1234567890">
+                                <span class="input-icon">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                       
+                        
+                        <div class="terms animate-slide delay-5">
+                            <div class="terms-check">
+                                <input type="checkbox" id="terms" required>
+                                <label for="terms">
+                                    I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. 
+                                    I understand that all system access is monitored and logged.
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn animate-slide delay-5" onclick="window.location.href='2.Admin-dashboard.html'">
+                            <i class="fas fa-user-plus" onclick="window.location.href='2.Admin-dashboard.html'"></i> Sign Up
+                        </button>
+                        
+                        <!-- Security Badge -->
+                        <div class="security-badge">
+                            <i class="fas fa-shield-check"></i>
+                            <span>Secure Connection • SSL Encrypted</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="1.Admin-login.js"></script>
+</body>
+</html>

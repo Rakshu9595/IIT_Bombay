@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Live Bus Tracking Map</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="5.Bus-tracking-map.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-bus"></i>
+                <h1>India Live Bus Tracking Map</h1>
+            </div>
+            <p class="subtitle">Real-time GPS tracking for Indian city buses | भारतीय शहरी बसों के लिए रीयल-टाइम ट्रैकिंग</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="main-content">
+                <div class="panel bus-list-container">
+                    <div class="panel-title">
+                        <i class="fas fa-list"></i>
+                        <h2>Active Buses</h2>
+                    </div>
+                    <div class="bus-list" id="busList">
+                        <!-- Bus list will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="panel map-container">
+                    <div class="panel-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h2>Live Bus Tracking Map</h2>
+                    </div>
+                    <div id="map"></div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4caf50;"></div>
+                            <span class="legend-text">Low Occupancy (&lt; 40%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #ff9800;"></div>
+                            <span class="legend-text">Medium Occupancy (40-70%)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #f44336;"></div>
+                            <span class="legend-text">High Occupancy (&gt; 70%)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel control-panel">
+                <div class="panel-title">
+                    <i class="fas fa-sliders-h"></i>
+                    <h2>Bus Route Playback Controls</h2>
+                </div>
+                <div class="controls">
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="fas fa-history"></i>
+                            <span>Playback Speed</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" min="1" max="10" value="5" class="slider" id="speedSlider">
+                            <span class="slider-value" id="speedValue">5x</span>
+                        </div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="control-label">
+                            <i class="far fa-clock"></i>
+                            <span>Playback Time</span>
+                        </div>
+                        <div class="time-display" id="timeDisplay">10:00 AM</div>
+                    </div>
+                    
+                    <div class="control-group">
+                        <div class="playback-controls">
+                            <button class="btn" id="playBtn">
+                                <i class="fas fa-play"></i>
+                                <span>Play Route</span>
+                            </button>
+                            <button class="btn btn-secondary" id="pauseBtn">
+                                <i class="fas fa-pause"></i>
+                                <span>Pause</span>
+                            </button>
+                            <button class="btn btn-secondary" id="resetBtn">
+                                <i class="fas fa-redo"></i>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>India Live Bus Tracking System &copy; 2025 | भारत लाइव बस ट्रैकिंग प्रणाली</p>
+        </footer>
+    </div>
+
+   <script src="5.Bus-tracking-map.js"></script>
+</body>
+</html>

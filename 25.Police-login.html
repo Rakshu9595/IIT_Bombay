@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Secure Login | Law Enforcement Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="25.Police-login.css">
+</head>
+<body>
+    <!-- Animated background elements -->
+    <div class="bg-pulse"></div>
+    <div class="bg-pulse"></div>
+    <div class="bg-pulse"></div>
+
+    <div class="container">
+        <!-- Login Form Section -->
+        <div class="login-form">
+            <div class="logo-section">
+                <i class="fas fa-shield-alt badge-icon"></i>
+                <div class="logo-text">
+                    <h1>POLICE SECURE PORTAL</h1>
+                    <p>Law Enforcement Access System</p>
+                </div>
+            </div>
+
+            <div class="form-header">
+                <h2>Secure Login</h2>
+                <p>Access the law enforcement portal with your authorized credentials. Use either badge number or official email to login.</p>
+            </div>
+
+            <!-- Alert Message -->
+            <div class="alert alert-error" id="errorAlert">
+                <i class="fas fa-exclamation-circle"></i>
+                <div>Invalid credentials. Please check your login details.</div>
+            </div>
+
+            <div class="form-content">
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <!-- Login Option Toggle -->
+                    <div class="login-options">
+                        <div class="login-toggle">
+                            <button type="button" class="login-tab active" id="badgeTab">
+                                <i class="fas fa-id-badge"></i> Badge Number
+                            </button>
+                            <button type="button" class="login-tab" id="emailTab">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Badge Number Field - Initially visible -->
+                    <div class="form-group" id="badgeGroup">
+                        <div class="label-with-info">
+                            <label for="badgeNumber"><i class="fas fa-id-card"></i> Badge Number</label>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle info-icon"></i>
+                                <span class="tooltip-text">Your unique police identification number. Format: 5-7 digits</span>
+                            </div>
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fas fa-id-badge"></i>
+                            <input type="text" id="badgeNumber" placeholder="Enter your badge number (e.g., 12345)" required>
+                        </div>
+                    </div>
+
+                    <!-- Email Field - Initially hidden -->
+                    <div class="form-group" id="emailGroup" style="display: none;">
+                        <div class="label-with-info">
+                            <label for="email"><i class="fas fa-envelope"></i> Official Email</label>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle info-icon"></i>
+                                <span class="tooltip-text">Your official department email address</span>
+                            </div>
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fas fa-at"></i>
+                            <input type="email" id="email" placeholder="Enter your official email (e.g., officer@pd.gov)">
+                        </div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <div class="label-with-info">
+                            <label for="password"><i class="fas fa-key"></i> Password</label>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle info-icon"></i>
+                                <span class="tooltip-text">Your secure password. Minimum 8 characters with letters and numbers</span>
+                            </div>
+                        </div>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Role Selection -->
+                    <div class="form-group">
+                        <div class="label-with-info">
+                            <label><i class="fas fa-user-tag"></i> Select Your Role</label>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle info-icon"></i>
+                                <span class="tooltip-text">Your role determines access level to system features</span>
+                            </div>
+                        </div>
+                        <div class="role-selection">
+                            <div class="role-option" data-role="officer">
+                                <i class="fas fa-user"></i>
+                                <span>Police Officer</span>
+                            </div>
+                            <div class="role-option" data-role="detective">
+                                <i class="fas fa-search"></i>
+                                <span>CBI</span>
+                            </div>
+                            <div class="role-option" data-role="supervisor">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Supervisor</span>
+                            </div>
+                            <div class="role-option" data-role="admin">
+                                <i class="fas fa-cogs"></i>
+                                <span>Administrator</span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="selectedRole" required>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginButton" onclick="window.location.href='26.Police-Dashboard.html'">
+                        <i class="fas fa-sign-in-alt"></i> ACCESS SECURE PORTAL
+                    </button>
+
+                    <!-- Loading Spinner -->
+                    <div class="loading" id="loadingSpinner">
+                        <div class="spinner"></div>
+                        <p>Verifying credentials...</p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="form-footer">
+                <p><i class="fas fa-exclamation-triangle"></i> For security reasons, please log out after each session.</p>
+                <p>
+                    <a href="#" id="forgotPasswordLink"><i class="fas fa-key"></i> Forgot Password?</a>
+                    <a href="#"><i class="fas fa-phone-alt"></i> Contact IT Support</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Info Panel -->
+        <div class="info-panel">
+            <div class="info-header">
+                <h3>Secure Law Enforcement Portal</h3>
+                <p>Role-based access to police systems and databases with dual authentication options.</p>
+            </div>
+
+            <ul class="features">
+                <li>
+                    <i class="fas fa-id-card"></i>
+                    <div class="feature-text">
+                        <h4>Dual Login Options</h4>
+                        <p>Access using your badge number or official email for flexible and secure authentication.</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-shield-alt"></i>
+                    <div class="feature-text">
+                        <h4>Multi-Factor Authentication</h4>
+                        <p>Enhanced security with optional biometric and SMS verification for sensitive operations.</p>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-user-lock"></i>
+                    <div class="feature-text">
+                        <h4>Role-Based Permissions</h4>
+                        <p>Access levels tailored to your role within the department hierarchy.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="security-notice">
+                <h4><i class="fas fa-user-secret"></i> Security Protocol</h4>
+                <p>This system is restricted to authorized law enforcement personnel only. All activities are logged and monitored. Unauthorized access is prohibited and punishable by law.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="25.Police-login.js"></script>
+</body>
+</html>

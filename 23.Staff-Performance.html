@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Performance Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="23.Staff-Performance.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1><i class="fas fa-chart-line"></i> Staff Performance Dashboard</h1>
+                    <p>Monitor driver delays, behavior scores, and plan optimal driver assignments for efficient operations.</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Controls -->
+        <div class="dashboard-controls">
+            <button class="control-btn active"><i class="fas fa-users"></i> All Drivers</button>
+            <button class="control-btn"><i class="fas fa-check-circle"></i> Available</button>
+            <button class="control-btn"><i class="fas fa-road"></i> On Route</button>
+            <button class="control-btn"><i class="fas fa-clock"></i> High Delays</button>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search drivers by name or ID...">
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+        <div class="stats-overview">
+            <div class="stat-card">
+                <h3><i class="fas fa-user-friends"></i> Total Drivers</h3>
+                <div class="stat-value">24</div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> <span>Added 3 this month</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-clock"></i> Avg. Delay Time</h3>
+                <div class="stat-value">12.4<span style="font-size: 1.5rem;"> min</span></div>
+                <div class="stat-trend trend-down">
+                    <i class="fas fa-arrow-down"></i> <span>Improved by 18%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-star"></i> Avg. Behavior Score</h3>
+                <div class="stat-value">8.7<span style="font-size: 1.5rem;">/10</span></div>
+                <div class="stat-trend trend-up">
+                    <i class="fas fa-arrow-up"></i> <span>Improved by 5%</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-check-circle"></i> Available Drivers</h3>
+                <div class="stat-value">18</div>
+                <div class="stat-trend">
+                    <span>75% of total staff</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drivers Table -->
+        <div class="drivers-table-container">
+            <div class="section-header">
+                <h2><i class="fas fa-id-card"></i> Driver Performance Details</h2>
+                <button class="control-btn"><i class="fas fa-download"></i> Export Report</button>
+            </div>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Driver</th>
+                            <th>Behavior Score</th>
+                            <th>Avg. Delay</th>
+                            <th>Current Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <div class="driver-info">
+                                    <div class="driver-avatar">MJ</div>
+                                    <div>
+                                        <div class="driver-name">Michael Johnson</div>
+                                        <div class="driver-id">ID: DRV-1001</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="score-badge score-excellent">9.2/10</span></td>
+                            <td>
+                                <div class="delay-indicator">
+                                    <div class="delay-bar">
+                                        <div class="delay-fill low-delay"></div>
+                                    </div>
+                                    <span>8 min</span>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-available">Available</span></td>
+                            <td><button class="action-btn">Assign</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="driver-info">
+                                    <div class="driver-avatar">SR</div>
+                                    <div>
+                                        <div class="driver-name">Sarah Rodriguez</div>
+                                        <div class="driver-id">ID: DRV-1002</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="score-badge score-good">8.5/10</span></td>
+                            <td>
+                                <div class="delay-indicator">
+                                    <div class="delay-bar">
+                                        <div class="delay-fill medium-delay"></div>
+                                    </div>
+                                    <span>14 min</span>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-assigned">On Route</span></td>
+                            <td><button class="action-btn" disabled>Assigned</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="driver-info">
+                                    <div class="driver-avatar">DW</div>
+                                    <div>
+                                        <div class="driver-name">David Wilson</div>
+                                        <div class="driver-id">ID: DRV-1003</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="score-badge score-poor">6.1/10</span></td>
+                            <td>
+                                <div class="delay-indicator">
+                                    <div class="delay-bar">
+                                        <div class="delay-fill high-delay"></div>
+                                    </div>
+                                    <span>22 min</span>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-available">Available</span></td>
+                            <td><button class="action-btn">Assign</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="driver-info">
+                                    <div class="driver-avatar">EC</div>
+                                    <div>
+                                        <div class="driver-name">Emma Chen</div>
+                                        <div class="driver-id">ID: DRV-1004</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="score-badge score-excellent">9.7/10</span></td>
+                            <td>
+                                <div class="delay-indicator">
+                                    <div class="delay-bar">
+                                        <div class="delay-fill low-delay"></div>
+                                    </div>
+                                    <span>6 min</span>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-off">Off Duty</span></td>
+                            <td><button class="action-btn" disabled>Not Available</button></td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <div class="driver-info">
+                                    <div class="driver-avatar">RK</div>
+                                    <div>
+                                        <div class="driver-name">Robert Kim</div>
+                                        <div class="driver-id">ID: DRV-1005</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="score-badge score-average">7.8/10</span></td>
+                            <td>
+                                <div class="delay-indicator">
+                                    <div class="delay-bar">
+                                        <div class="delay-fill medium-delay"></div>
+                                    </div>
+                                    <span>16 min</span>
+                                </div>
+                            </td>
+                            <td><span class="status-badge status-available">Available</span></td>
+                            <td><button class="action-btn">Assign</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Assignment Panel -->
+        <div class="assignment-panel">
+            <h2><i class="fas fa-tasks"></i> Plan Driver Assignments</h2>
+            <div class="assignment-form">
+                <div class="form-group">
+                    <label for="driver-select">Select Driver</label>
+                    <select id="driver-select">
+                        <option value="">Choose a driver...</option>
+                        <option value="DRV-1001">Michael Johnson (Score: 9.2, Delay: 8min)</option>
+                        <option value="DRV-1003">David Wilson (Score: 6.1, Delay: 22min)</option>
+                        <option value="DRV-1005">Robert Kim (Score: 7.8, Delay: 16min)</option>
+                        <option value="DRV-1007">Lisa Patel (Score: 8.9, Delay: 9min)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="route-select">Select Route</label>
+                    <select id="route-select">
+                        <option value="">Choose a route...</option>
+                        <option value="RT-101">Downtown Express (Priority)</option>
+                        <option value="RT-102">Airport Shuttle</option>
+                        <option value="RT-103">Suburban Loop</option>
+                        <option value="RT-104">City Tour</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="start-time">Start Time</label>
+                    <input type="datetime-local" id="start-time">
+                </div>
+                <button class="assign-btn"><i class="fas fa-user-check"></i> Assign Driver</button>
+            </div>
+            <p style="color: var(--gray); font-size: 0.9rem; margin-top: 10px;">
+                <i class="fas fa-info-circle"></i> Tip: Consider behavior scores and delay history when assigning critical routes.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Staff Performance Dashboard &copy; 2025 | Real-time monitoring for optimal driver assignment planning</p>
+        </footer>
+    </div>
+
+    <script src="23.Staff-Performance.js"></script>
+</body>
+</html>

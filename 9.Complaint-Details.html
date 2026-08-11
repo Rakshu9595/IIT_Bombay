@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="9.Complaint-Details.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <h1><i class="fas fa-headset"></i> Complaint Management System</h1>
+            </div>
+            <div class="header-right">
+                <div class="complaint-id">
+                    <i class="fas fa-hashtag"></i>
+                    <span>ID: #CMT-2023-0876</span>
+                </div>
+                <div class="status-badge">
+                    <i class="fas fa-clock"></i>
+                    <span>PENDING REVIEW</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Complaint Details -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-file-alt"></i>
+                    <h2>Complaint Details</h2>
+                </div>
+                
+                <div class="complaint-content">
+                    <p>I am writing to complain about my recent flight experience. The flight was delayed for over 3 hours with no proper explanation or updates from the crew. When we finally boarded, the assigned seat was already occupied by another passenger, and the flight attendant was rude when I asked for assistance.</p>
+                    <p>Additionally, the in-flight entertainment system was not working, and the cabin temperature was extremely cold throughout the journey. The overall experience was highly unsatisfactory, especially considering the premium price paid for the ticket.</p>
+                </div>
+
+                <div class="meta-info">
+                    <div class="meta-item">
+                        <div class="meta-label">Date Submitted</div>
+                        <div class="meta-value">November 15, 2023</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Category</div>
+                        <div class="meta-value">Service Quality</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Priority</div>
+                        <div class="meta-value" style="color: var(--danger);">High</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Sentiment</div>
+                        <div class="meta-value" style="color: var(--danger);">
+                            <i class="fas fa-frown"></i> Negative
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passenger Information -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Passenger Information</h2>
+                </div>
+
+                <div class="user-info-grid">
+                    <div class="info-box">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value">Michael Rodriguez</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Email Address</div>
+                        <div class="info-value">m.rodriguez@email.com</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Phone Number</div>
+                        <div class="info-value">+1 (555) 123-4567</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Booking Reference</div>
+                        <div class="info-value">BK-789012</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Previous Complaints</div>
+                        <div class="info-value">2 (Last 12 months)</div>
+                    </div>
+                    <div class="info-box">
+                        <div class="info-label">Preferred Contact</div>
+                        <div class="info-value">
+                            <i class="fas fa-sms"></i> SMS & Email
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evidence Section -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-images"></i>
+                    <h2>Evidence Attached</h2>
+                </div>
+
+                <div class="evidence-gallery">
+                    <div class="evidence-item">
+                        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Boarding Pass" class="evidence-img">
+                        <div class="evidence-type">Boarding Pass</div>
+                    </div>
+                    <div class="evidence-item">
+                        <img src="https://images.unsplash.com/photo-1576675466969-38eeae4b41f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Delay Notice" class="evidence-img">
+                        <div class="evidence-type">Delay Notice</div>
+                    </div>
+                    <div class="evidence-item">
+                        <div style="background: linear-gradient(135deg, #4361ee, #3a0ca3); height: 100%; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-microphone-alt" style="font-size: 40px; color: white;"></i>
+                        </div>
+                        <div class="evidence-type">Voice Recording (2:34)</div>
+                    </div>
+                    <div class="evidence-item">
+                        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cabin" class="evidence-img">
+                        <div class="evidence-type">Cabin Photo</div>
+                    </div>
+                </div>
+
+                <p style="margin-top: 20px; font-size: 14px; color: var(--gray);">
+                    <i class="fas fa-info-circle"></i> Click on any evidence to view in full size
+                </p>
+            </div>
+
+            <!-- Action Panel -->
+            <div class="card action-panel">
+                <div class="card-header">
+                    <i class="fas fa-tasks"></i>
+                    <h2>Admin Actions</h2>
+                </div>
+
+                <div class="current-status">
+                    <i class="fas fa-clock"></i>
+                    <span>CURRENT STATUS: PENDING REVIEW</span>
+                </div>
+
+                <p style="margin-bottom: 25px; color: var(--gray);">
+                    Select an action to update the complaint status. The passenger will be notified via SMS and email immediately.
+                </p>
+
+                <div class="action-buttons">
+                    <div class="action-button forward" id="forwardBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-share-alt"></i>
+                        </div>
+                        <div class="action-title">Forward Complaint</div>
+                        <div class="action-desc">Send to another department for further investigation</div>
+                    </div>
+
+                    <div class="action-button resolve" id="resolveBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="action-title">Resolve Complaint</div>
+                        <div class="action-desc">Mark as resolved and notify passenger</div>
+                    </div>
+
+                    <div class="action-button reject" id="rejectBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="action-title">Reject Complaint</div>
+                        <div class="action-desc">Reject with reason and notify passenger</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Modal -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal" id="modal">
+                <div class="modal-header">
+                    <i class="fas fa-share-alt" id="modalIcon"></i>
+                    <h3 id="modalTitle">Forward Complaint</h3>
+                </div>
+
+                <div class="modal-body">
+                    <div class="modal-message" id="modalMessage">
+                        This complaint will be forwarded to another department for further investigation. Please select the department below.
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Select Department</label>
+                        <select id="department">
+                            <option value="">Select a department</option>
+                            <option value="customer_service">Customer Service Department</option>
+                            <option value="quality_assurance">Quality Assurance</option>
+                            <option value="senior_management">Senior Management</option>
+                            <option value="operations">Operations Team</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes (Optional)</label>
+                        <textarea id="notes" placeholder="Add any internal notes for the department..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" id="notifyPassenger" checked>
+                            <span>Notify passenger about this action</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button class="btn btn-confirm" id="confirmBtn">
+                        <i class="fas fa-check"></i>
+                        Confirm Action
+                    </button>
+                    <button class="btn btn-cancel" id="cancelBtn">
+                        <i class="fas fa-times"></i>
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification History -->
+        <div class="notification-area">
+            <div class="notification-title">
+                <i class="fas fa-bell"></i>
+                Notification History
+            </div>
+            <div class="notification-list" id="notificationList">
+                <div class="notification-item">
+                    <div class="notification-time">Nov 15, 2023 - 10:30 AM</div>
+                    <div class="notification-text">Complaint received and logged into the system</div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-time">Nov 15, 2023 - 11:15 AM</div>
+                    <div class="notification-text">Complaint assigned to admin for review</div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <script src="9.Complaint-Details.js"></script>
+</body>
+</html>

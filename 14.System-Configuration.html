@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Configuration Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="14.System-Configuration.css">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-cogs"></i>
+                <h1>System Configuration</h1>
+            </div>
+            <div class="admin-badge">
+                <i class="fas fa-user-shield"></i>
+                <span>Administrator Access</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-title">
+            <h2>Global System Preferences</h2>
+            <p>Admin-level tuning of API keys, IoT settings, and AI thresholds without coding</p>
+        </div>
+
+        <div class="config-sections">
+            <!-- API Keys Configuration -->
+            <div class="config-card" id="api-keys-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>API Keys</h3>
+                        <p>Manage authentication keys for external services</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="openai-key"><i class="fas fa-robot"></i> OpenAI API Key</label>
+                    <div class="api-key-display">
+                        <div class="api-key" id="openai-key-display">sk-...q5rT9vX8yZ2w3x4z5a6b7c8d</div>
+                        <button class="copy-btn" onclick="copyApiKey('openai')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="weather-key"><i class="fas fa-cloud-sun"></i> Weather API Key</label>
+                    <div class="api-key-display">
+                        <div class="api-key" id="weather-key-display">wx-...p9oL8k7j6h5g4f3d2s1a0q</div>
+                        <button class="copy-btn" onclick="copyApiKey('weather')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-key"><i class="fas fa-credit-card"></i> Payment Gateway Key</label>
+                    <div class="api-key-display">
+                        <div class="api-key" id="payment-key-display">pay-...z9y8x7w6v5u4t3s2r1q0p</div>
+                        <button class="copy-btn" onclick="copyApiKey('payment')">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="api-autorenew"><i class="fas fa-sync-alt"></i> Auto-renew API Keys</label>
+                    <div class="toggle-switch">
+                        <span>Enable automatic key rotation</span>
+                        <label class="switch">
+                            <input type="checkbox" id="api-autorenew" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- IoT Settings Configuration -->
+            <div class="config-card" id="iot-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>IoT Settings</h3>
+                        <p>Configure connected devices and sensors</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="iot-status"><i class="fas fa-wifi"></i> IoT Network Status</label>
+                    <div class="toggle-switch">
+                        <span>Enable IoT connectivity</span>
+                        <label class="switch">
+                            <input type="checkbox" id="iot-status" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="device-limit"><i class="fas fa-microchip"></i> Max Connected Devices</label>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="100" value="25" class="range-slider" id="device-limit" oninput="updateSliderValue('device-limit', this.value)">
+                        <div class="range-value" id="device-limit-value">25</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="data-interval"><i class="fas fa-clock"></i> Data Collection Interval</label>
+                    <select class="form-control" id="data-interval">
+                        <option value="5">5 seconds (Real-time)</option>
+                        <option value="30" selected>30 seconds (Standard)</option>
+                        <option value="60">1 minute (Balanced)</option>
+                        <option value="300">5 minutes (Energy saving)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="iot-security"><i class="fas fa-shield-alt"></i> Security Protocol</label>
+                    <select class="form-control" id="iot-security">
+                        <option value="tls">TLS 1.3 (Highest Security)</option>
+                        <option value="tls12" selected>TLS 1.2 (Recommended)</option>
+                        <option value="ssl">SSL (Legacy)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- AI Thresholds Configuration -->
+            <div class="config-card" id="ai-thresholds-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="card-title">
+                        <h3>AI Thresholds</h3>
+                        <p>Adjust AI sensitivity and decision boundaries</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confidence-threshold"><i class="fas fa-chart-line"></i> Confidence Threshold</label>
+                    <div class="slider-container">
+                        <input type="range" min="50" max="99" value="85" class="range-slider" id="confidence-threshold" oninput="updateSliderValue('confidence-threshold', this.value)">
+                        <div class="range-value" id="confidence-threshold-value">85%</div>
+                    </div>
+                    <p style="font-size: 0.9rem; color: #6b7280; margin-top: 5px;">Minimum confidence level for AI predictions</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="anomaly-detection"><i class="fas fa-exclamation-triangle"></i> Anomaly Detection Sensitivity</label>
+                    <div class="slider-container">
+                        <input type="range" min="1" max="10" value="7" class="range-slider" id="anomaly-detection" oninput="updateSliderValue('anomaly-detection', this.value)">
+                        <div class="range-value" id="anomaly-detection-value">7/10</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="auto-learning"><i class="fas fa-graduation-cap"></i> Auto-learning Rate</label>
+                    <div class="toggle-switch">
+                        <span>Enable adaptive learning</span>
+                        <label class="switch">
+                            <input type="checkbox" id="auto-learning" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="decision-logging"><i class="fas fa-clipboard-list"></i> Decision Logging Level</label>
+                    <select class="form-control" id="decision-logging">
+                        <option value="minimal">Minimal (Errors only)</option>
+                        <option value="standard" selected>Standard (Important decisions)</option>
+                        <option value="detailed">Detailed (All decisions)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-group">
+            <button class="btn btn-secondary" id="reset-btn">
+                <i class="fas fa-undo"></i> Reset to Defaults
+            </button>
+            <button class="btn btn-primary" id="save-btn">
+                <i class="fas fa-save"></i> Save All Configurations
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>System Configuration Dashboard v2.1 • Admin-level access required for changes</p>
+        <p>Changes take effect immediately after saving</p>
+    </footer>
+
+   <script src="14.System-Configuration.js"></script>
+</body>
+</html>
+

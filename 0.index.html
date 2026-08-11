@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Transport System | Real-Time Traffic & Bus Management</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="0.index.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-traffic-light"></i>SmartMobility AI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"  onclick="window.location.href='58.Driver-Login-Page.html'">Driver</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hardware">Hardware</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#architecture">Architecture</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#impact">Impact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#login">Access</a>
+                    </li>
+                </ul>
+                <!-- Login Button in Navbar -->
+                <button class="navbar-login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-bg-elements">
+            <div class="hero-element element-1"><i class="fas fa-bus"></i></div>
+            <div class="hero-element element-2"><i class="fas fa-traffic-light"></i></div>
+            <div class="hero-element element-3"><i class="fas fa-brain"></i></div>
+            <div class="hero-element element-4"><i class="fas fa-shield-alt"></i></div>
+            <div class="hero-element element-5"><i class="fas fa-satellite"></i></div>
+            <div class="hero-element element-6"><i class="fas fa-bolt"></i></div>
+        </div>
+        
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right" data-aos-duration="1200">
+                    <h1 class="hero-title">
+                        AI-Powered Smart Transport & Traffic Management System
+                    </h1>
+                    <p class="hero-subtitle">
+                        A revolutionary <span class="highlight">integrated AI-powered, IoT-enabled transport ecosystem</span> that intelligently reduces urban congestion, prevents bus overcrowding, ensures passenger safety, and creates emergency green corridors through real-time automation and predictive analytics.
+                    </p>
+                    <div class="mt-4">
+                        <button class="btn btn-primary-custom me-3 pulse">Live Demo</button>
+                        <a href="#modules" class="btn btn-outline-primary btn-lg">Explore System <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                    <div class="mt-5">
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-primary">6</h3>
+                                    <p class="text-muted">Integrated Modules</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-primary">AI</h3>
+                                    <p class="text-muted">Powered</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="text-center">
+                                    <h3 class="text-primary">24/7</h3>
+                                    <p class="text-muted">Monitoring</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left" data-aos-duration="1200" data-aos-delay="400">
+                    <div class="hero-image-container">
+                        <img src="https://cdn-icons-png.flaticon.com/512/3448/3448608.png" alt="Smart Transport System" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Counter -->
+    <section class="stats-counter">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-sm-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-item">
+                        <div class="stat-number" id="trafficReduction">40%</div>
+                        <div class="stat-label">Traffic Reduction</div>
+                        <p class="mt-3 opacity-75">AI-optimized signal control reduces congestion</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-item">
+                        <div class="stat-number" id="responseTime">≤2s</div>
+                        <div class="stat-label">Emergency Response</div>
+                        <p class="mt-3 opacity-75">Instant SOS alerts with GPS location</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-item">
+                        <div class="stat-number" id="aiAccuracy">98.5%</div>
+                        <div class="stat-label">AI Detection Accuracy</div>
+                        <p class="mt-3 opacity-75">YOLOv8 powered accident detection</p>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-item">
+                        <div class="stat-number" id="safetyIncrease">65%</div>
+                        <div class="stat-label">Safety Improvement</div>
+                        <p class="mt-3 opacity-75">Reduced incidents with smart monitoring</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Overview -->
+    <section id="overview" class="overview-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Complete Project Overview</h2>
+                <p>India's rapidly growing urban centers face critical mobility challenges — escalating traffic congestion, dangerously overcrowded buses, delayed emergency responses, and persistent passenger safety concerns. Our comprehensive solution addresses these through an integrated smart transport ecosystem powered by cutting-edge AI and IoT technologies.</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon admin-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">AI Traffic Intelligence</h3>
+                                    <p class="module-subtitle">Dynamic signal optimization</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>YOLOv8 & Reinforcement Learning:</strong> Real-time vehicle detection and adaptive signal control</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Predictive Traffic Flow:</strong> Machine learning models forecast congestion 30 minutes ahead</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Smart Intersection Management:</strong> Coordinates multiple signals for optimal flow</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Weather-Adaptive Control:</strong> Adjusts signal timing based on weather conditions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon driver-icon">
+                                    <i class="fas fa-bus"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Smart Bus Ecosystem</h3>
+                                    <p class="module-subtitle">Metro-style automation</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Automated Gate Control:</strong> IoT-powered entry/exit management</li>
+                                <li><i class="fas fa-check-circle"></i><strong>QR/NFC Ticketing:</strong> Contactless payment with fraud prevention</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Capacity Management:</strong> Prevents overcrowding with smart monitoring</li>
+                                <li><i class="fas fa-check-circle"></i><strong>GPS-Based Stop Logic:</strong> Automatic door control at designated stops</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon passenger-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Safety & Reporting</h3>
+                                    <p class="module-subtitle">Citizen empowerment platform</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Real-Time Incident Reporting:</strong> Text, photo, voice with GPS tagging</li>
+                                <li><i class="fas fa-check-circle"></i><strong>SOS Emergency System:</strong> Instant alerts to authorities</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Anonymous Reporting:</strong> Encourages citizen participation</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Complaint Tracking:</strong> Transparent resolution process</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Components Section -->
+    <section id="hardware" class="hardware-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Hardware Components</h2>
+                <p>The smart bus system is powered by advanced IoT hardware components that enable real-time monitoring, automated control, and seamless passenger management</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <h4>ESP32 Controller</h4>
+                        <p class="mt-3 text-muted">Manages entry/exit gates and sensors with real-time processing capabilities</p>
+                        <div class="mt-4">
+                            <span class="badge bg-primary">IoT</span>
+                            <span class="badge bg-secondary">Wireless</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h4>QR/NFC Scanner</h4>
+                        <p class="mt-3 text-muted">Validates digital tickets and tokens with fraud prevention algorithms</p>
+                        <div class="mt-4">
+                            <span class="badge bg-primary">Secure</span>
+                            <span class="badge bg-secondary">Contactless</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <h4>GPS Module</h4>
+                        <p class="mt-3 text-muted">Provides real-time location tracking and stop detection for automatic gate control</p>
+                        <div class="mt-4">
+                            <span class="badge bg-primary">Tracking</span>
+                            <span class="badge bg-secondary">Precision</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h4>Servo Motor Locks</h4>
+                        <p class="mt-3 text-muted">Mechanically lock/unlock bus doors with automated control systems</p>
+                        <div class="mt-4">
+                            <span class="badge bg-primary">Automation</span>
+                            <span class="badge bg-secondary">Safety</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-broadcast-tower"></i>
+                        </div>
+                        <h4>LoRa/GSM Module</h4>
+                        <p class="mt-3 text-muted">Sends occupancy and incident data to central server with reliable connectivity</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h4>Emergency Switch</h4>
+                        <p class="mt-3 text-muted">Manual override system for emergency door release and immediate alerts</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="hardware-card">
+                        <div class="hardware-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h4>AI Camera System</h4>
+                        <p class="mt-3 text-muted">YOLOv8 powered surveillance for accident detection and vehicle classification</p>
+                    </div>
+                </div>
+            </div>
+            
+ 
+        </div>
+    </section>
+
+    <!-- System Architecture -->
+    <section id="architecture" class="architecture-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>System Architecture</h2>
+                <p>The integrated architecture combines AI, IoT, and real-time data processing for seamless urban mobility management</p>
+            </div>
+            
+            <div class="architecture-container" data-aos="fade-up" data-aos-delay="200">
+                <!-- Architecture nodes would be positioned here -->
+                <div class="architecture-node node-1">
+                    <h5><i class="fas fa-brain me-2"></i>AI Traffic Management</h5>
+                    <p class="text-muted mt-2">YOLOv8 & Reinforcement Learning for smart signals</p>
+                </div>
+                <div class="architecture-node node-2">
+                    <h5><i class="fas fa-bus me-2"></i>Smart Bus System</h5>
+                    <p class="text-muted mt-2">QR ticketing & automated gate control</p>
+                </div>
+                <div class="architecture-node node-3">
+                    <h5><i class="fas fa-server me-2"></i>Central Control Backend</h5>
+                    <p class="text-muted mt-2">Node.js + MongoDB + Analytics Engine</p>
+                </div>
+                <div class="architecture-node node-4">
+                    <h5><i class="fas fa-mobile-alt me-2"></i>Passenger App</h5>
+                    <p class="text-muted mt-2">Safety reporting & real-time tracking</p>
+                </div>
+                <div class="architecture-node node-5">
+                    <h5><i class="fas fa-desktop me-2"></i>Authority Dashboard</h5>
+                    <p class="text-muted mt-2">Monitoring & response management</p>
+                </div>
+            </div>
+            
+            <div class="row mt-5" data-aos="fade-up" data-aos-delay="400">
+                <div class="col-lg-10 mx-auto">
+                    <div class="card border-0 shadow">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-project-diagram me-2"></i>Data Flow Architecture</h5>
+                            <div class="row mt-4">
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded">
+                                        <i class="fas fa-arrow-down fa-2x text-primary mb-3"></i>
+                                        <h6>Data Collection</h6>
+                                        <p class="text-muted small">GPS, IoT sensors, AI cameras, passenger reports</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded">
+                                        <i class="fas fa-cogs fa-2x text-primary mb-3"></i>
+                                        <h6>Processing & Analysis</h6>
+                                        <p class="text-muted small">AI models, real-time analytics, pattern recognition</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="text-center p-3 border rounded">
+                                        <i class="fas fa-arrow-up fa-2x text-primary mb-3"></i>
+                                        <h6>Action & Response</h6>
+                                        <p class="text-muted small">Signal control, alerts, reports, emergency response</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section (Extended) -->
+    <section id="modules" class="py-5" style="background-color: white;">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Complete System Modules</h2>
+                <p>Comprehensive role-based access for all stakeholders in the smart transport ecosystem with specialized interfaces</p>
+            </div>
+            
+            <div class="row">
+                <!-- Admin Module -->
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon admin-icon">
+                                    <i class="fas fa-user-shield"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Transport HQ Administration</h3>
+                                    <p class="module-subtitle">Central command and AI control center</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>AI Traffic Signal Control:</strong> YOLOv8-based dynamic signal adjustment with reinforcement learning</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Emergency Vehicle Priority:</strong> Automatic green corridor creation for ambulances</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Accident Detection System:</strong> IoT sensors + ML models for crash event identification</li>
+                                <li><i class="fas fa-check-circle"></i><strong>City Live Map:</strong> Real-time traffic visualization with heatmaps and predictive analytics</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Central Dashboard:</strong> Complete system monitoring, control, and analytics</li>
+                                <li><i class="fas fa-check-circle"></i><strong>AI Camera Surveillance:</strong> YOLOv8-powered CCTV with vehicle classification</li>
+                            </ul>
+                        </div>
+                        <div class="module-footer">
+                            <span class="text-muted">Full System Administration & AI-Powered Control</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Zonal Manager -->
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon manager-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Zonal Management System</h3>
+                                    <p class="module-subtitle">Regional oversight and operational management</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Zone-Specific Dashboard:</strong> Real-time bus count, complaints, congestion metrics</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Zone Live Map:</strong> Focused geographical view of assigned zone only</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Bus Tracking & Monitoring:</strong> Real-time location tracking with delay alerts</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Traffic Monitoring:</strong> Act on congestion areas with AI recommendations</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Complaint Management:</strong> Handle issues assigned by central admin</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Staff Performance:</strong> Monitor driver behavior and operational metrics</li>
+                            </ul>
+                        </div>
+                        <div class="module-footer">
+                            <span class="text-muted">Regional Management & Operational Oversight</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <!-- Traffic Police -->
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon police-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Traffic Police Interface</h3>
+                                    <p class="module-subtitle">Emergency vehicle verification & law enforcement</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Emergency Vehicle Registration:</strong> Input vehicle + driver data with document upload</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Document Verification:</strong> RC, ID, hospital proof validation with OCR</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Approve/Reject Requests:</strong> Update status with SMS notifications</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Registered Vehicles Database:</strong> Quick access during field checks</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Fraud Vehicle Flagging:</strong> Mark fraudulent vehicles with admin alerts</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Emergency Priority Control:</strong> Manual override for critical situations</li>
+                            </ul>
+                        </div>
+                        <div class="module-footer">
+                            <span class="text-muted">Law Enforcement & Emergency Verification System</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ambulance Driver -->
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon ambulance-icon">
+                                    <i class="fas fa-ambulance"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Ambulance Driver Portal</h3>
+                                    <p class="module-subtitle">Emergency vehicle priority access system</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Easy Registration Process:</strong> Simple ambulance enrollment with guided steps</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Document Upload System:</strong> Secure submission of verification documents</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Green Corridor Access:</strong> Automatic priority routing with traffic coordination</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Status Tracking:</strong> Real-time monitoring of registration approval status</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Emergency Priority:</strong> Ensure genuine vehicles get immediate priority</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Route Optimization:</strong> AI-calculated fastest routes with traffic avoidance</li>
+                            </ul>
+                        </div>
+                        <div class="module-footer">
+                            <span class="text-muted">Emergency Services & Priority Routing System</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <!-- Bus Driver -->
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon driver-icon">
+                                    <i class="fas fa-bus"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Bus Driver & Conductor</h3>
+                                    <p class="module-subtitle">On-board operations and passenger management</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Smart Bus Dashboard:</strong> Real-time occupancy, next stop, alerts with GPS + IoT</li>
+                                <li><i class="fas fa-check-circle"></i><strong>QR Ticket Scanning:</strong> Validation with fraud prevention and occupancy updates</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Automated Gate Control:</strong> IoT-based entry/exit management with sensors</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Emergency Reporting:</strong> Send instant reports to admin with location tagging</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Emergency Door Release:</strong> IoT command to unlock during crisis situations</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Occupancy Indicator:</strong> Real-time crowd level monitoring and alerts</li>
+                            </ul>
+                        </div>
+                        <div class="module-footer">
+                            <span class="text-muted">Bus Operations & Passenger Management System</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Passenger -->
+                <div class="col-lg-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="module-card">
+                        <div class="module-header">
+                            <div class="module-icon-container">
+                                <div class="module-icon passenger-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <h3 class="module-title">Passenger Safety Portal</h3>
+                                    <p class="module-subtitle">User-friendly travel services and safety features</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-body">
+                            <ul class="feature-list">
+                                <li><i class="fas fa-check-circle"></i><strong>Live Bus Tracking:</strong> Real-time ETA, occupancy, next stop with auto-refresh</li>
+                                <li><i class="fas fa-check-circle"></i><strong>SOS Emergency Reporting:</strong> Instant alerts to driver, control room, and police</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Issue Reporting System:</strong> Text, photo, or voice notes with GPS location</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Digital Ticketing:</strong> QR generation with UPI payment and wallet system</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Complaint Tracking:</strong> Real-time progress monitoring with notifications</li>
+                                <li><i class="fas fa-check-circle"></i><strong>Safety Ratings:</strong> Route safety scores and passenger feedback system</li>
+                            </ul>
+                        </div>
+                        <div class="module-footer">
+                            <span class="text-muted">Passenger Safety & Travel Services Platform</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Impact Section -->
+    <section id="impact" class="parallax-section">
+        <div class="container">
+            <div data-aos="fade-up">
+                <h2>Social & Environmental Impact</h2>
+                <p>This transformative system addresses critical urban challenges while supporting India's Viksit Bharat vision for intelligent, sustainable, and inclusive public transport infrastructure.</p>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-safety-cyan fa-3x mb-3 text-warning"></i>
+                        <h4 class="text-white">Enhanced Public Safety</h4>
+                        <p class="text-white text-opacity-90">Prevents overcrowding through automated gate control and enables rapid emergency response to accidents or incidents with GPS-tagged reporting.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-user-shield fa-3x mb-3 text-primary"></i>
+                        <h4 class="text-white">Citizen Empowerment</h4>
+                        <p class="text-white text-opacity-90">Gives citizens an active voice in improving public transport through anonymous reporting and real-time feedback mechanisms.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-leaf fa-3x mb-3 text-success"></i>
+                        <h4 class="text-white">Environmental Sustainability</h4>
+                        <p class="text-white text-opacity-90">Optimized routing and reduced idle time decrease emissions by up to 30%, contributing to cleaner urban environments.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-venus fa-3x mb-3 text-danger"></i>
+                        <h4 class="text-white">Gender Inclusivity</h4>
+                        <p class="text-white text-opacity-90">Enhances women's and elderly passengers' sense of security through real-time monitoring and emergency response systems.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-chart-line fa-3x mb-3 text-info"></i>
+                        <h4 class="text-white">Data-Driven Governance</h4>
+                        <p class="text-white text-opacity-90">Enables transparent, evidence-based decision-making with comprehensive analytics and performance metrics.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-clock fa-3x mb-3 text-accent"></i>
+                        <h4 class="text-white">Time & Cost Efficiency</h4>
+                        <p class="text-white text-opacity-90">Reduces average commute time by 25% and operational costs through optimized routing and automated processes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-center p-4 bg-white bg-opacity-10 rounded-3 h-100">
+                        <i class="fas fa-heartbeat fa-3x mb-3 text-danger"></i>
+                        <h4 class="text-white">Emergency Response</h4>
+                        <p class="text-white text-opacity-90">Improves emergency vehicle response times by 40-60% through AI-powered green corridors and traffic coordination.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Access Section -->
+    <section id="login" class="login-section">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Access the Integrated Smart Mobility System</h2>
+                <p>Role-based login access for different stakeholders in the comprehensive transport ecosystem</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-12">
+                    <div class="login-card" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="mb-4">Select Your Role to Access the System</h3>
+                        <p class="text-muted mb-4">Each role has specialized access and functionality tailored to specific responsibilities within the integrated smart transport system architecture.</p>
+                        
+                        <div class="login-buttons">
+                            <button class="login-btn btn-admin"  onclick="window.location.href='1.Admin-login.html'">
+                                <i class="fas fa-user-shield"></i> Admin HQ Dashboard
+                            </button>
+                            <button class="login-btn btn-manager"  onclick="window.location.href='15.Manager-login.html'">
+                                <i class="fas fa-user-tie"></i> Zonal Manager Portal
+                            </button>
+                            <button class="login-btn btn-police"  onclick="window.location.href='25.Police-login.html'">
+                                <i class="fas fa-shield-alt"></i> Traffic Police Interface
+                            </button>
+                            <button class="login-btn btn-ambulance"   onclick="window.location.href='33.Ambulance-driver-login-up.html'">
+                                <i class="fas fa-ambulance"></i> Ambulance Driver Portal
+                            </button>
+                            <button class="login-btn btn-driver"  onclick="window.location.href='37.Bus-Driver-Login.html'">
+                                <i class="fas fa-bus"></i> Bus Driver System
+                            </button>
+                            <button class="login-btn btn-passenger"  onclick="window.location.href='46.Passenger-Login-(OTP).html'">
+                                <i class="fas fa-users"></i> Passenger Safety App
+                            </button>
+                        </div>
+                        
+                        <div class="row mt-5">
+                            <div class="col-md-6" data-aos="fade-right" data-aos-delay="300">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-key me-2"></i>Secure Authentication</h5>
+                                        <p class="card-text text-muted">JWT-based authentication with role-specific access control and multi-factor verification for sensitive operations.</p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check text-success me-2"></i>Role-based permissions</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Secure session management</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Activity logging & audit trails</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6" data-aos="fade-left" data-aos-delay="400">
+                                <div class="card border-0 shadow-sm h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-mobile-alt me-2"></i>Mobile & Web Access</h5>
+                                        <p class="card-text text-muted">Fully responsive interfaces accessible from any device with offline capabilities for critical functions.</p>
+                                        <ul class="list-unstyled">
+                                            <li><i class="fas fa-check text-success me-2"></i>Progressive Web App</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Cross-platform compatibility</li>
+                                            <li><i class="fas fa-check text-success me-2"></i>Real-time notifications</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-aos="fade-up">
+                    <h3 class="footer-title">AI-Powered Smart Transport System</h3>
+                    <p>An integrated AI-powered, IoT-enabled transport ecosystem revolutionizing urban mobility through intelligent coordination of all transport stakeholders and real-time data-driven decision making.</p>
+                    <div class="mt-4">
+                        <button class="navbar-login-btn">
+                            <i class="fas fa-download me-2"></i> Download Brochure
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="footer-title">System Modules</h5>
+                    <ul class="footer-links">
+                        <li><a href="#modules">Admin Transport HQ</a></li>
+                        <li><a href="#modules">Zonal Manager</a></li>
+                        <li><a href="#modules">Traffic Police</a></li>
+                        <li><a href="#modules">Ambulance Driver</a></li>
+                        <li><a href="#modules">Bus Driver & Conductor</a></li>
+                        <li><a href="#modules">Passenger Portal</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="footer-title">Key Features</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">AI Traffic Signal Control</a></li>
+                        <li><a href="#features">Emergency Vehicle Priority</a></li>
+                        <li><a href="#features">Smart Metro Bus System</a></li>
+                        <li><a href="#features">Accident Detection & Prediction</a></li>
+                        <li><a href="#features">Passenger Safety App</a></li>
+                        <li><a href="#features">AI Governance Insights</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="footer-title">Contact Information</h5>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-building"></i> Smart City Transport Authority</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Urban Mobility Complex, Smart City Zone</li>
+                        <li><i class="fas fa-phone"></i> Emergency: 112 | Admin: 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@smartmobility.gov.in</li>
+                        <li><i class="fas fa-globe"></i> www.smartmobility.gov.in</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright" data-aos="fade-up">
+                &copy; 2025 AI-Powered Traffic Management & Smart Metro Bus System. All rights reserved. | Developed for Viksit Bharat Smart Mobility Initiative | Aligned with PBL Theme A: Intelligent Transport & Safety
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="0.index.js"></script>
+</body>
+</html>

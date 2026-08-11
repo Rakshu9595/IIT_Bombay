@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Department | Vehicle Status Approval System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="29.Approve-or-Reject.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>VEHICLE STATUS CONTROL</h1>
+                    <p>Approval & Rejection System with SMS Notifications</p>
+                </div>
+            </div>
+            <div class="user-section">
+                <!-- Notification Dropdown -->
+                <div class="notification-wrapper">
+                    <div class="notification-badge" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">5</span>
+                    </div>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3><i class="fas fa-bell"></i> Notifications</h3>
+                            <button class="mark-all-read" id="markAllRead">
+                                <i class="fas fa-check-double"></i> Mark All Read
+                            </button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <!-- Notifications will be loaded here by JavaScript -->
+                        </div>
+                        <div class="notification-footer">
+                            <a href="#" class="view-all-notifications">
+                                View All Notifications <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile Dropdown -->
+                <div class="user-profile-wrapper">
+                    <div class="user-profile" id="profileBtn">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="user-info">
+                            <h4>Insp. Rajesh Kumar</h4>
+                            <p><i class="fas fa-id-badge"></i> ID: POL-84521</p>
+                        </div>
+                    </div>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <div class="profile-header">
+                            <div class="profile-header-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="profile-header-info">
+                                <h4>Insp. Rajesh Kumar</h4>
+                                <p><i class="fas fa-id-badge"></i> POL-84521</p>
+                                <div class="profile-status">
+                                    <i class="fas fa-circle" style="color: var(--accent-green); font-size: 0.7rem;"></i>
+                                    Active • Delhi Police
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-menu">
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-user"></i>
+                                <span>My Profile</span>
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-history"></i>
+                                <span>Activity Log</span>
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Security</span>
+                            </a>
+                            <a href="#" class="profile-menu-item">
+                                <i class="fas fa-question-circle"></i>
+                                <span>Help & Support</span>
+                            </a>
+                        </div>
+                        <div class="profile-footer">
+                            <a href="#" class="profile-settings">
+                                <i class="fas fa-sliders-h"></i> Advanced Settings
+                            </a>
+                            <button id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-car"></i> Vehicle Status Management</h2>
+                <p>Review vehicle details, approve or reject applications, and send SMS notifications to driver and administrator. All changes are logged in the system.</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-badge">
+                    <span class="number">42</span>
+                    <span class="label">Pending</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="number">128</span>
+                    <span class="label">Approved</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="number">15</span>
+                    <span class="label">Rejected</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="number">7</span>
+                    <span class="label">Suspended</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="dashboard">
+            <!-- Main Vehicle Card -->
+            <div class="vehicle-card">
+                <div class="card-header">
+                    <div class="vehicle-title">
+                        <div class="vehicle-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="vehicle-info">
+                            <h3>DL-01-AB-7890</h3>
+                            <p>Ashok Leyland Dost • Commercial Goods Vehicle</p>
+                        </div>
+                    </div>
+                    <div class="status-badge status-pending">
+                        <i class="fas fa-clock"></i> PENDING APPROVAL
+                    </div>
+                </div>
+
+                <div class="vehicle-details">
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-user"></i> Owner Name
+                            </div>
+                            <div class="detail-value">Mr. Anil Sharma</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-phone"></i> Contact Number
+                            </div>
+                            <div class="detail-value">+91 98765 43210</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-calendar"></i> Registration Date
+                            </div>
+                            <div class="detail-value">15 March 2022</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-gas-pump"></i> Fuel Type
+                            </div>
+                            <div class="detail-value">Diesel</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-weight"></i> Vehicle Class
+                            </div>
+                            <div class="detail-value">LMV - Commercial</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-id-card"></i> RC Number
+                            </div>
+                            <div class="detail-value">RC/DL/2022/789045</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-map-marker"></i> Registered Address
+                            </div>
+                            <div class="detail-value">B-12, Mayur Vihar, Delhi</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-file-invoice"></i> Insurance Validity
+                            </div>
+                            <div class="detail-value">Until 14 March 2024</div>
+                        </div>
+                    </div>
+
+                    <!-- Inspection Notes -->
+                    <div class="inspection-notes">
+                        <div class="inspection-header">
+                            <i class="fas fa-clipboard-check"></i>
+                            <h4>Inspection Notes</h4>
+                        </div>
+                        <div class="inspection-content">
+                            Vehicle inspected on 15 Nov 2023. All documents verified. Fitness certificate valid until Dec 2024. 
+                            Pollution check completed (PUC Valid). No pending fines. Insurance active. Recommended for approval.
+                        </div>
+                        <div class="inspection-footer">
+                            <i class="fas fa-user-check"></i> Inspected by: Const. Rohit Mehta | 15 Nov 2023, 14:30
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn btn-approve" onclick="showConfirmationModal('approve')">
+                        <i class="fas fa-check-circle"></i> Approve Vehicle
+                    </button>
+                    <button class="action-btn btn-reject" onclick="showConfirmationModal('reject')">
+                        <i class="fas fa-times-circle"></i> Reject Application
+                    </button>
+                    <button class="action-btn btn-suspend" onclick="showConfirmationModal('suspend')">
+                        <i class="fas fa-pause-circle"></i> Suspend Temporarily
+                    </button>
+                </div>
+            </div>
+
+            <!-- SMS Notification Panel - FIXED ALIGNMENT -->
+            <div class="sms-panel">
+                <div class="sms-header">
+                    <h3><i class="fas fa-sms"></i> SMS Notifications</h3>
+                    <div class="sms-controls">
+                        <div class="toggle-wrapper">
+                            <div class="toggle-container">
+                                <span class="toggle-label">
+                                    <i class="fas fa-bell"></i> Auto Send SMS
+                                </span>
+                                <div class="toggle-switch active" id="smsToggle" onclick="toggleSMS()"></div>
+                            </div>
+                            <div class="toggle-description">
+                                When enabled, SMS will be sent automatically on status change
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recipients-list">
+                    <h4><i class="fas fa-users"></i> Recipients</h4>
+                    <div class="recipient-item">
+                        <div class="recipient-info">
+                            <div class="recipient-icon driver-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="recipient-details">
+                                <h4>Vehicle Owner/Driver</h4>
+                                <p>Mr. Anil Sharma • +91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="sms-status status-pending">
+                            <i class="fas fa-clock"></i> Awaiting Update
+                        </div>
+                    </div>
+
+                    <div class="recipient-item">
+                        <div class="recipient-info">
+                            <div class="recipient-icon admin-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="recipient-details">
+                                <h4>Transport Administrator</h4>
+                                <p>Regional RTO Office • +91 11 2345 6789</p>
+                            </div>
+                        </div>
+                        <div class="sms-status status-pending">
+                            <i class="fas fa-clock"></i> Awaiting Update
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sms-preview">
+                    <h4><i class="fas fa-eye"></i> SMS Preview</h4>
+                    <div class="sms-content">
+                        <strong>Police Dept:</strong> Your vehicle DL-01-AB-7890 status has been updated to 
+                        <span id="smsStatusPreview" style="font-weight: 600; color: var(--accent-orange);">PENDING APPROVAL</span>. 
+                        Please check the RTO portal for details. Contact helpline: 011-23456789 for queries.
+                        <div style="margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-light);">
+                            <i class="fas fa-info-circle"></i> This is an automated message. Do not reply.
+                        </div>
+                    </div>
+                    <div class="sms-footer">
+                        <div class="sms-info">
+                            <i class="fas fa-info-circle"></i> SMS will be sent immediately after status change
+                        </div>
+                        <button class="test-sms-btn" id="testSmsBtn" onclick="sendTestSMS()">
+                            <i class="fas fa-paper-plane"></i> Send Test SMS
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History & Activity Log -->
+        <div class="history-section">
+            <div class="section-header">
+                <h3><i class="fas fa-history"></i> Status History & Activity Log</h3>
+                <a href="#" class="view-all">
+                    View Full History <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="history-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-file-upload" style="color: var(--secondary-blue);"></i>
+                            Application Submitted
+                        </div>
+                        <div class="timeline-time">14 Nov 2023, 10:15 AM</div>
+                    </div>
+                    <div class="timeline-content">
+                        Vehicle registration application submitted online. All required documents uploaded by owner.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-clipboard-check" style="color: var(--accent-green);"></i>
+                            Document Verification
+                        </div>
+                        <div class="timeline-time">14 Nov 2023, 2:30 PM</div>
+                    </div>
+                    <div class="timeline-content">
+                        All documents verified by Const. Rohit Mehta. RC, Insurance, PUC found valid. No discrepancies.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-car" style="color: var(--accent-orange);"></i>
+                            Physical Inspection
+                        </div>
+                        <div class="timeline-time">15 Nov 2023, 11:00 AM</div>
+                    </div>
+                    <div class="timeline-content">
+                        Vehicle inspected at RTO testing center. Passed all safety checks. Fitness certificate issued.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-title">
+                            <i class="fas fa-user-clock" style="color: var(--accent-purple);"></i>
+                            Sent for Final Approval
+                        </div>
+                        <div class="timeline-time">15 Nov 2023, 3:45 PM</div>
+                    </div>
+                    <div class="timeline-content">
+                        Case forwarded to Inspector for final approval. Currently pending decision.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmationModal">
+        <div class="modal-container" id="modalContent">
+            <!-- Modal content will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Vehicle Control System</h4>
+                <p>A secure platform for vehicle status management, approval workflows, and automated notifications for law enforcement.</p>
+                <p style="margin-top: 1rem;"><i class="fas fa-shield-alt"></i> Secure & Encrypted Communications</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Actions</h4>
+                <ul>
+                    <li><i class="fas fa-chevron-right"></i> Pending Approvals</li>
+                    <li><i class="fas fa-chevron-right"></i> Rejected Applications</li>
+                    <li><i class="fas fa-chevron-right"></i> SMS Logs</li>
+                    <li><i class="fas fa-chevron-right"></i> Generate Reports</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support & Contact</h4>
+                <p><i class="fas fa-phone-alt"></i> RTO Helpline: 011-23456789</p>
+                <p><i class="fas fa-envelope"></i> Email: vehiclestatus@police.gov.in</p>
+                <p><i class="fas fa-clock"></i> Support Hours: 9 AM - 6 PM (Mon-Sat)</p>
+                <p><i class="fas fa-headset"></i> Emergency: 100 / 112</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Police Department - Vehicle Status Management System. All rights reserved.</p>
+            <p style="margin-top: 0.5rem;">Unauthorized access or modification of vehicle status is a criminal offense.</p>
+        </div>
+    </footer>
+
+    <script src="29.Approve-or-Reject.js"></script>
+</body>
+</html>

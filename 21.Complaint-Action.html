@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Action Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="21.Complaint-Action.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Complaint Action Management</h1>
+            <p>Update complaint status, add remarks, and upload proof of resolution</p>
+        </header>
+
+        <div class="card complaint-details">
+            <div class="card-header">
+                <i class="fas fa-exclamation-circle"></i>
+                <h2>Complaint Details</h2>
+            </div>
+            
+            <div class="complaint-info">
+                <div class="info-item">
+                    <label>Complaint ID</label>
+                    <span>#COMP-2023-0876</span>
+                </div>
+                <div class="info-item">
+                    <label>Customer Name</label>
+                    <span>Alex Johnson</span>
+                </div>
+                <div class="info-item">
+                    <label>Complaint Date</label>
+                    <span>October 12, 2023</span>
+                </div>
+                <div class="info-item">
+                    <label>Category</label>
+                    <span>Service Quality</span>
+                </div>
+                <div class="info-item">
+                    <label>Current Status</label>
+                    <span class="status-badge status-in-progress">In Progress</span>
+                </div>
+                <div class="info-item">
+                    <label>Assigned To</label>
+                    <span>Michael Rodriguez (Manager)</span>
+                </div>
+            </div>
+            
+            <div class="info-item full-width">
+                <label>Complaint Description</label>
+                <span>The service technician arrived 2 hours late for the scheduled appointment and did not have the proper equipment to complete the repair. I had to reschedule for another day, causing significant inconvenience.</span>
+            </div>
+        </div>
+
+        <div class="card status-update">
+            <div class="card-header">
+                <i class="fas fa-sync-alt"></i>
+                <h2>Update Complaint Status</h2>
+            </div>
+            
+            <div class="form-group">
+                <label>Select New Status</label>
+                <div class="status-options">
+                    <div class="status-option">
+                        <input type="radio" id="status-pending" name="status" value="pending">
+                        <label for="status-pending" class="status-badge status-pending">Pending</label>
+                    </div>
+                    <div class="status-option">
+                        <input type="radio" id="status-in-progress" name="status" value="in-progress" checked>
+                        <label for="status-in-progress" class="status-badge status-in-progress">In Progress</label>
+                    </div>
+                    <div class="status-option">
+                        <input type="radio" id="status-resolved" name="status" value="resolved">
+                        <label for="status-resolved" class="status-badge status-resolved">Resolved</label>
+                    </div>
+                    <div class="status-option">
+                        <input type="radio" id="status-closed" name="status" value="closed">
+                        <label for="status-closed" class="status-badge status-closed">Closed</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card remarks">
+            <div class="card-header">
+                <i class="fas fa-comment-dots"></i>
+                <h2>Add Remarks</h2>
+            </div>
+            
+            <div class="form-group">
+                <label for="remarks">Manager Remarks</label>
+                <textarea id="remarks" class="form-control" placeholder="Enter detailed remarks about the complaint resolution process..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="resolution-date">Resolution Date</label>
+                <input type="date" id="resolution-date" class="form-control">
+            </div>
+        </div>
+
+        <div class="card upload-proof">
+            <div class="card-header">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <h2>Upload Proof of Resolution</h2>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <i class="fas fa-file-upload"></i>
+                <h3>Drag & Drop Files Here</h3>
+                <p>or click to browse files (max 10MB each)</p>
+                <button class="btn-upload" id="browseBtn">Browse Files</button>
+                <input type="file" id="fileInput" multiple style="display: none;">
+            </div>
+            
+            <div class="file-list" id="fileList">
+                <!-- File items will be added here dynamically -->
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            <button class="btn btn-primary" id="submitBtn">Update Complaint</button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span>Complaint updated successfully!</span>
+    </div>
+  <script src="21.Complaint-Action.js"></script>
+</body>
+</html>

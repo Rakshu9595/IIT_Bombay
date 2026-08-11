@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ambulance Document Portal | Secure Upload</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="34.Document-upload.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Ambulance Document Portal</h1>
+                    <p>Secure • Fast • Reliable</p>
+                </div>
+            </div>
+            <div class="user-menu">
+                <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    <div class="user-name">John Driver</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Upload Required Documents</h1>
+                <p class="page-subtitle">
+                    Complete your ambulance registration by uploading the required documents below.
+                    <strong>All fields marked with * are mandatory</strong> and must be completed for approval.
+                </p>
+            </div>
+
+            <!-- Progress Wizard -->
+            <div class="progress-wizard">
+                <div class="wizard-steps">
+                    <div class="wizard-step completed">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Account Setup</div>
+                    </div>
+                    <div class="wizard-step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Document Upload</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Review & Submit</div>
+                    </div>
+                    <div class="wizard-step">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Approval</div>
+                    </div>
+                </div>
+                <div class="wizard-progress-bar">
+                    <div class="wizard-progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Upload Dashboard -->
+            <div class="upload-dashboard">
+                <!-- Upload Cards Section -->
+                <div class="upload-cards">
+                    <!-- Ambulance RC Card -->
+                    <div class="upload-card required">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Ambulance Registration Certificate</h3>
+                                <p class="card-description">
+                                    Upload a clear copy of your ambulance's RC document. Make sure all details are visible.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-area" id="rcUploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">Click or drag RC document here</div>
+                            <div class="upload-subtext">Supports: PDF, JPG, PNG (Max: 10MB)</div>
+                            <input type="file" class="file-input" id="rcFile" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        
+                        <div class="file-preview" id="rcPreview">
+                            <div class="file-info">
+                                <div class="file-details">
+                                    <div class="file-icon">
+                                        <i class="fas fa-file-pdf"></i>
+                                    </div>
+                                    <div class="file-text">
+                                        <h4 id="rcFileName">No file selected</h4>
+                                        <p id="rcFileSize">Upload RC document</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="file-action-btn preview-btn" id="previewRc">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="file-action-btn remove remove-btn" id="removeRc">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Driver's License Card -->
+                    <div class="upload-card required">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Driver's License</h3>
+                                <p class="card-description">
+                                    Upload front and back of your valid driver's license. Both sides must be clearly visible.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-area" id="licenseUploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <div class="upload-text">Click or drag license here</div>
+                            <div class="upload-subtext">Supports: PDF, JPG, PNG (Max: 10MB)</div>
+                            <input type="file" class="file-input" id="licenseFile" accept=".pdf,.jpg,.jpeg,.png">
+                        </div>
+                        
+                        <div class="file-preview" id="licensePreview">
+                            <div class="file-info">
+                                <div class="file-details">
+                                    <div class="file-icon">
+                                        <i class="fas fa-id-card"></i>
+                                    </div>
+                                    <div class="file-text">
+                                        <h4 id="licenseFileName">No file selected</h4>
+                                        <p id="licenseFileSize">Upload driver's license</p>
+                                    </div>
+                                </div>
+                                <div class="file-actions">
+                                    <button class="file-action-btn preview-btn" id="previewLicense">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="file-action-btn remove remove-btn" id="removeLicense">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 24px;">
+                            <label class="form-label" for="licenseExpiry">
+                                <i class="fas fa-calendar-alt"></i> License Expiry Date *
+                            </label>
+                            <input type="date" id="licenseExpiry" class="form-input">
+                        </div>
+                    </div>
+
+                    <!-- Hospital Information Card -->
+                    <div class="upload-card">
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="fas fa-hospital"></i>
+                            </div>
+                            <div class="card-title">
+                                <h3>Hospital Information</h3>
+                                <p class="card-description">
+                                    Provide details about the hospital where the ambulance is registered and operates.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="hospital-info">
+                            <div class="form-group">
+                                <label class="form-label" for="hospitalName">
+                                    <i class="fas fa-hospital-alt"></i> Hospital Name *
+                                </label>
+                                <input type="text" id="hospitalName" class="form-input" placeholder="Enter hospital name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hospitalAddress">
+                                    <i class="fas fa-map-marker-alt"></i> Hospital Address *
+                                </label>
+                                <textarea id="hospitalAddress" class="form-textarea" rows="3" placeholder="Enter complete hospital address"></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="hospitalContact">
+                                    <i class="fas fa-phone-alt"></i> Emergency Contact Number *
+                                </label>
+                                <input type="tel" id="hospitalContact" class="form-input" placeholder="Enter 24/7 contact number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="ambulanceType">
+                                    <i class="fas fa-ambulance"></i> Ambulance Type *
+                                </label>
+                                <select id="ambulanceType" class="form-select">
+                                    <option value="">Select ambulance type</option>
+                                    <option value="basic">Basic Life Support (BLS)</option>
+                                    <option value="advanced">Advanced Life Support (ALS)</option>
+                                    <option value="patient">Patient Transport</option>
+                                    <option value="critical">Critical Care Unit</option>
+                                    <option value="neonatal">Neonatal Ambulance</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="additionalDocs">
+                                    <i class="fas fa-folder-plus"></i> Additional Documents (Optional)
+                                </label>
+                                <input type="file" id="additionalDocs" class="form-input" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                <p style="font-size: 13px; color: var(--gray-500); margin-top: 8px;">
+                                    You can upload insurance documents, maintenance records, or any other supporting files.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <div class="sidebar-header">
+                        <h3 class="sidebar-title"><i class="fas fa-tasks"></i> Upload Progress</h3>
+                    </div>
+
+                    <!-- Checklist -->
+                    <ul class="checklist">
+                        <li class="checklist-item" id="checklistRc">
+                            <div class="checklist-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="checklist-text">Ambulance RC Document</div>
+                        </li>
+                        <li class="checklist-item" id="checklistLicense">
+                            <div class="checklist-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="checklist-text">Driver's License</div>
+                        </li>
+                        <li class="checklist-item" id="checklistHospital">
+                            <div class="checklist-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="checklist-text">Hospital Information</div>
+                        </li>
+                        <li class="checklist-item" id="checklistExpiry">
+                            <div class="checklist-status">
+                                <i class="fas fa-circle"></i>
+                            </div>
+                            <div class="checklist-text">License Expiry Date</div>
+                        </li>
+                    </ul>
+
+                    <!-- Stats -->
+                    <div class="stats-card">
+                        <div class="stats-value" id="uploadStats">0%</div>
+                        <div class="stats-label">Documents Uploaded</div>
+                    </div>
+
+                    <!-- Tips -->
+                    <div class="tips-card">
+                        <h4 class="tips-title"><i class="fas fa-lightbulb"></i> Upload Tips</h4>
+                        <ul class="tips-list">
+                            <li>Use good lighting when taking photos</li>
+                            <li>Ensure all text is clear and readable</li>
+                            <li>Check expiry dates before uploading</li>
+                            <li>Save documents as PDF for best quality</li>
+                            <li>Maximum file size is 10MB per document</li>
+                        </ul>
+                    </div>
+
+                    <!-- Security Info -->
+                    <div style="margin-top: 24px; padding: 16px; background: rgba(16, 185, 129, 0.05); border-radius: var(--radius-md);">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                            <i class="fas fa-shield-alt" style="color: var(--success);"></i>
+                            <span style="font-size: 14px; font-weight: 600; color: var(--darker);">Secure & Encrypted</span>
+                        </div>
+                        <p style="font-size: 13px; color: var(--gray-600);">
+                            All documents are encrypted during transfer and stored securely.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Section -->
+            <div class="submit-section">
+                <div class="submit-content">
+                    <h2 class="submit-title">Ready to Submit?</h2>
+                    <p class="submit-description">
+                        Review all uploaded documents and information before submitting. 
+                        Once submitted, you'll receive a confirmation email with your reference number.
+                    </p>
+                    
+                    <div class="progress-container" id="progressContainer">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">Uploading documents...</div>
+                    </div>
+                    
+                    <button class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        Submit All Documents
+                    </button>
+                    
+                    <p style="font-size: 14px; color: var(--gray-500); margin-top: 24px;">
+                        <i class="fas fa-clock"></i> Processing usually takes 1-2 business days
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ambulance Portal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#"><i class="fas fa-upload"></i> Upload Documents</a></li>
+                        <li><a href="#"><i class="fas fa-history"></i> Upload History</a></li>
+                        <li><a href="#"><i class="fas fa-user"></i> My Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Help Center</a></li>
+                        <li><a href="#"><i class="fas fa-phone-alt"></i> Contact Support</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Documentation</a></li>
+                        <li><a href="#"><i class="fas fa-video"></i> Video Tutorials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-cookie"></i> Cookie Policy</a></li>
+                        <li><a href="#"><i class="fas fa-balance-scale"></i> Compliance</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-envelope"></i> support@ambulanceportal.com</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +1 (555) 123-4567</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 Health St, Medical City</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> 24/7 Emergency Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Ambulance Document Portal. All rights reserved. | Secure EMS Document Management System</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2 class="modal-title">Submission Successful!</h2>
+            <p class="modal-message">
+                Your documents have been submitted successfully. 
+                Your reference number is <strong>AMB-2024-789456</strong>.
+                You will receive a confirmation email within 24 hours.
+            </p>
+            <div class="modal-actions">
+                <button class="modal-btn primary" id="modalPrint">
+                    <i class="fas fa-print"></i> Print Receipt
+                </button>
+                <button class="modal-btn secondary" id="modalDashboard">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-info-circle"></i>
+        </div>
+        <div class="toast-content">
+            <div class="toast-title" id="toastTitle">Information</div>
+            <div class="toast-message" id="toastMessage">This is a toast message</div>
+        </div>
+        <button class="toast-close" id="toastClose">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="34.Document-upload.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Dashboard - Emergency Vehicle Documents</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="26.Police-Dashboard.css">
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h1>Police <span>Dashboard</span></h1>
+                        <p>Emergency Vehicle Management System</p>
+                    </div>
+                </div>
+                
+                <div class="nav-container">
+                    <!-- Feature Navigation Buttons -->
+                    <div class="nav-features-container">
+                        <div class="nav-features" id="navFeatures">
+                            <button class="feature-btn active" data-feature="verifyDocuments"onclick="window.location.href='28.Verify-Documents.html'">
+                                <i class="fas fa-file-alt"></i> Verify Documents
+                            </button>
+                            <button class="feature-btn" data-feature="registerVehicle" onclick="window.location.href='27.Register-Emergency-Vehicle.html'">
+                                <i class="fas fa-plus-circle"></i> Register Emergency Vehicle
+                            </button>
+                            <button class="feature-btn" data-feature="approveReject" onclick="window.location.href='29.Approve-or-Reject.html'">
+                                <i class="fas fa-check-circle"></i> Approve/Reject
+                            </button>
+                            <button class="feature-btn" data-feature="registeredVehicles" onclick="window.location.href='30.Registered-Vehicles.html'">
+                                <i class="fas fa-car"></i> Registered Vehicles
+                            </button>
+                            <button class="feature-btn" data-feature="flagFakeVehicle" onclick="window.location.href='31.Flag-Fake-Vehicle.html'">
+                                <i class="fas fa-flag"></i> Flag Fake Vehicle
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Dropdown -->
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <button class="profile-btn" id="profileBtn">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <span>Officer Wilson</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="profile-menu">
+                            <div class="profile-menu-item">
+                                <i class="fas fa-user-circle"></i>
+                                <span>My Profile</span>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-cog"></i>
+                                <span>Settings</span>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-bell"></i>
+                                <span>Notifications</span>
+                                <span class="notification-badge">3</span>
+                            </div>
+                            <div class="profile-divider"></div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-history"></i>
+                                <span>Activity Log</span>
+                            </div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Security</span>
+                            </div>
+                            <div class="profile-divider"></div>
+                            <div class="profile-menu-item">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Feature Content Area -->
+        <div class="feature-content active" id="verifyDocumentsContent">
+            <h3><i class="fas fa-file-alt"></i> Verify Documents</h3>
+            <p>Review and verify pending emergency vehicle documents. Check for completeness, validity, and compliance with regulations.</p>
+            
+            <!-- Dashboard Overview -->
+            <div class="dashboard-overview">
+                <div class="dashboard-title">
+                    <h2>Pending Emergency Vehicle Documents</h2>
+                    <div class="last-updated">
+                        <p><i class="fas fa-sync-alt"></i> Last updated: Today, 10:42 AM</p>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-cards">
+                    <div class="stat-card pending">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>24</h3>
+                        <p>Pending Verification</p>
+                    </div>
+                    <div class="stat-card in-review">
+                        <div class="stat-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>12</h3>
+                        <p>In Review</p>
+                    </div>
+                    <div class="stat-card approved">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>48</h3>
+                        <p>Approved</p>
+                    </div>
+                    <div class="stat-card rejected">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <h3>5</h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+                
+                <!-- Filters Section -->
+                <div class="filters-section">
+                    <h3 class="filters-title"><i class="fas fa-filter"></i> Filter Documents</h3>
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="vehicle-type">Vehicle Type</label>
+                            <select id="vehicle-type" class="filter-select">
+                                <option value="all">All Types</option>
+                                <option value="ambulance">Ambulance</option>
+                                <option value="fire-truck">Fire Truck</option>
+                                <option value="police-car">Police Car</option>
+                                <option value="rescue">Rescue Vehicle</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="status">Status</label>
+                            <select id="status" class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="in-review">In Review</option>
+                                <option value="approved">Approved</option>
+                                <option value="rejected">Rejected</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="date-range">Date Range</label>
+                            <input type="text" id="date-range" class="filter-input" placeholder="Select date range">
+                        </div>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-search"></i> Apply Filters
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> Reset Filters
+                        </button>
+                        <button class="btn btn-accent">
+                            <i class="fas fa-download"></i> Export Report
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Documents Table -->
+                <div class="documents-section">
+                    <div class="section-header">
+                        <h3>Pending Documents for Verification</h3>
+                        <div class="table-info">
+                            <p>Showing <strong>10</strong> of <strong>24</strong> pending documents</p>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="documents-table">
+                            <thead>
+                                <tr>
+                                    <th>Vehicle Details</th>
+                                    <th>Department</th>
+                                    <th>Submitted Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="vehicle-info">
+                                            <div class="vehicle-icon">
+                                                <i class="fas fa-ambulance"></i>
+                                            </div>
+                                            <div class="vehicle-details">
+                                                <h4>Ambulance #MED-1023</h4>
+                                                <p>License: ABC-7894 • Ford Transit</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>City Medical Services</td>
+                                    <td>Oct 12, 2023</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-view" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-icon btn-approve" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn-icon btn-reject" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="vehicle-info">
+                                            <div class="vehicle-icon">
+                                                <i class="fas fa-fire-extinguisher"></i>
+                                            </div>
+                                            <div class="vehicle-details">
+                                                <h4>Fire Truck #FT-456</h4>
+                                                <p>License: XYZ-1234 • Pierce Pumper</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Fire Department Station 5</td>
+                                    <td>Oct 11, 2023</td>
+                                    <td><span class="status-badge status-in-review">In Review</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-view" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-icon btn-approve" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn-icon btn-reject" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="vehicle-info">
+                                            <div class="vehicle-icon">
+                                                <i class="fas fa-car"></i>
+                                            </div>
+                                            <div class="vehicle-details">
+                                                <h4>Police Patrol #PP-789</h4>
+                                                <p>License: PD-5678 • Ford Explorer</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Police Department HQ</td>
+                                    <td>Oct 10, 2023</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="btn-icon btn-view" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="btn-icon btn-approve" title="Approve">
+                                                <i class="fas fa-check"></i>
+                                            </button>
+                                            <button class="btn-icon btn-reject" title="Reject">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Other Feature Content (initially hidden) -->
+        <div class="feature-content" id="registerVehicleContent">
+            <h3><i class="fas fa-plus-circle"></i> Register Emergency Vehicle</h3>
+            <p>Register a new emergency vehicle in the system. Enter vehicle details, department information, and upload required documents.</p>
+            <div class="register-form-placeholder">
+                <p>Registration form will appear here with fields for vehicle details, department info, and document upload.</p>
+            </div>
+        </div>
+        
+        <div class="feature-content" id="approveRejectContent">
+            <h3><i class="fas fa-check-circle"></i> Approve/Reject Applications</h3>
+            <p>Review pending applications and make approval or rejection decisions with comments and reasons.</p>
+            <div class="approval-list-placeholder">
+                <p>List of pending applications for approval/rejection will appear here.</p>
+            </div>
+        </div>
+        
+        <div class="feature-content" id="registeredVehiclesContent">
+            <h3><i class="fas fa-car"></i> Registered Vehicles</h3>
+            <p>View all registered emergency vehicles in the system. Search, filter, and manage vehicle records.</p>
+            <div class="vehicles-list-placeholder">
+                <p>Complete list of all registered emergency vehicles will appear here.</p>
+            </div>
+        </div>
+        
+        <div class="feature-content" id="flagFakeVehicleContent">
+            <h3><i class="fas fa-flag"></i> Flag Fake Vehicle</h3>
+            <p>Report and flag suspected fake or unauthorized emergency vehicles. Provide evidence and details for investigation.</p>
+            <div class="flag-form-placeholder">
+                <p>Form to report suspected fake emergency vehicles will appear here.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Police</span> Dashboard
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Support</a>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2025 Police Department. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="26.Police-Dashboard.js"></script>
+</body>
+</html>

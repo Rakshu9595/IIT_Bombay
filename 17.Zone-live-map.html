@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone Live Map - Real-Time Traffic Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="17.Zone-live-map.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-map-marked-alt"></i>
+                <h1>Zone Live Map</h1>
+            </div>
+            
+            <div class="zone-selector">
+                <label for="zone-select"><i class="fas fa-layer-group"></i> Current Zone:</label>
+                <select id="zone-select">
+                    <option value="zone-1" selected>Downtown Zone</option>
+                    <option value="zone-2">Northside Zone</option>
+                    <option value="zone-3">Eastside Zone</option>
+                    <option value="zone-4">Westside Zone</option>
+                    <option value="zone-5">Southside Zone</option>
+                </select>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-overlay">
+                    <h3><i class="fas fa-info-circle"></i> Zone Focus</h3>
+                    <p>This map displays only buses and traffic within your assigned zone for improved focus and faster response times.</p>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h2><i class="fas fa-chart-bar"></i> Zone Statistics</h2>
+                
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-bus"></i>
+                        <h3 id="bus-count">24</h3>
+                        <p>Active Buses</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-traffic-light"></i>
+                        <h3 id="traffic-level">Medium</h3>
+                        <p>Traffic Level</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3 id="avg-speed">38</h3>
+                        <p>Avg Speed (km/h)</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3 id="incidents">2</h3>
+                        <p>Active Incidents</p>
+                    </div>
+                </div>
+                
+                <div class="bus-list">
+                    <h3><i class="fas fa-list"></i> Recent Bus Activity</h3>
+                    
+                    <div class="bus-item">
+                        <div class="bus-info">
+                            <h4>Bus #101</h4>
+                            <p>Route 12 - Downtown Loop</p>
+                        </div>
+                        <div class="bus-status status-on-time">
+                            On Time
+                        </div>
+                    </div>
+                    
+                    <div class="bus-item">
+                        <div class="bus-info">
+                            <h4>Bus #205</h4>
+                            <p>Route 8 - North Express</p>
+                        </div>
+                        <div class="bus-status status-delayed">
+                            Delayed 5min
+                        </div>
+                    </div>
+                    
+                    <div class="bus-item">
+                        <div class="bus-info">
+                            <h4>Bus #312</h4>
+                            <p>Route 15 - East Corridor</p>
+                        </div>
+                        <div class="bus-status status-congested">
+                            In Congestion
+                        </div>
+                    </div>
+                    
+                    <div class="bus-item">
+                        <div class="bus-info">
+                            <h4>Bus #178</h4>
+                            <p>Route 22 - West Connector</p>
+                        </div>
+                        <div class="bus-status status-on-time">
+                            On Time
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="control-btn pulse" id="refresh-btn">
+                <i class="fas fa-sync-alt"></i> Refresh Live Data
+            </button>
+            <button class="control-btn secondary" id="alert-btn">
+                <i class="fas fa-bell"></i> Send Zone Alert
+            </button>
+            <button class="control-btn secondary" id="focus-btn">
+                <i class="fas fa-crosshairs"></i> Focus Zone View
+            </button>
+        </div>
+        
+        <footer>
+            <p>Zone Live Map &copy; 2025 | Real-time monitoring for assigned zones only | Improved focus and speed of action</p>
+        </footer>
+    </div>
+
+    <script src="17.Zone-live-map.js"></script>
+</body>
+</html>

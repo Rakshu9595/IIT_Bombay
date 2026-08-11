@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaints & SOS Center - Advanced Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="8.Complaints-&-SOS-Center.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-headset"></i>
+                <h1>Complaints & SOS Center</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <div class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="nav-item" data-section="complaints">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>All Complaints</span>
+                </div>
+                <div class="nav-item" data-section="sos">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>SOS Alerts</span>
+                </div>
+                <div class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </div>
+                <div class="nav-item" data-section="managers">
+                    <i class="fas fa-user-tie"></i>
+                    <span>Zonal Managers</span>
+                </div>
+                <div class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </div>
+            </nav>
+            
+            <div class="stats-sidebar">
+                <div class="stat-item">
+                    <span>Response Time</span>
+                    <span>4.2 min</span>
+                </div>
+                <div class="stat-item">
+                    <span>SLA Compliance</span>
+                    <span>94%</span>
+                </div>
+                <div class="stat-item">
+                    <span>Avg. Resolution</span>
+                    <span>2.1 days</span>
+                </div>
+                <div class="stat-item">
+                    <span>Customer Sat.</span>
+                    <span>4.6/5</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="pageTitle">Dashboard Overview</h2>
+                </div>
+                
+                <div class="header-right">
+                    <div class="notification" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <div class="notification-badge">3</div>
+                    </div>
+                    
+                    <div class="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <div>
+                            <h4>Admin User</h4>
+                            <p>Super Administrator</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SOS Alert Banner -->
+            <div class="sos-alert-banner" id="sosAlert">
+                <div class="sos-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="sos-info">
+                    <h3>SOS ALERT - HIGH PRIORITY</h3>
+                    <p>Emergency complaint requires immediate attention - Road accident with injuries on Highway 12</p>
+                </div>
+                <div class="sos-id">ID: SOS-2023-0012</div>
+                <button class="action-btn-small assign" onclick="openModal('SOS-2023-0012')">Assign Now</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards" id="dashboardCards">
+                    <div class="card complaints">
+                        <div class="card-header">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span class="trend up">+12%</span>
+                        </div>
+                        <h3>Total Complaints</h3>
+                        <div class="count" id="totalComplaints">142</div>
+                        <p class="subtext">24 new today</p>
+                    </div>
+                    
+                    <div class="card sos">
+                        <div class="card-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span class="trend up">+3%</span>
+                        </div>
+                        <h3>SOS Alerts</h3>
+                        <div class="count" id="sosCount">12</div>
+                        <p class="subtext">3 active now</p>
+                    </div>
+                    
+                    <div class="card pending">
+                        <div class="card-header">
+                            <i class="fas fa-clock"></i>
+                            <span class="trend down">-5%</span>
+                        </div>
+                        <h3>Pending</h3>
+                        <div class="count" id="pendingCount">38</div>
+                        <p class="subtext">12 awaiting assignment</p>
+                    </div>
+                    
+                    <div class="card resolved">
+                        <div class="card-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span class="trend up">+8%</span>
+                        </div>
+                        <h3>Resolved</h3>
+                        <div class="count" id="resolvedCount">89</div>
+                        <p class="subtext">15 resolved today</p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="action-btn new-complaint" id="newComplaintBtn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>New Complaint</span>
+                    </button>
+                    <button class="action-btn bulk-assign" onclick="openBulkAssignModal()">
+                        <i class="fas fa-users"></i>
+                        <span>Bulk Assign</span>
+                    </button>
+                    <button class="action-btn report">
+                        <i class="fas fa-file-export"></i>
+                        <span>Generate Report</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </button>
+                </div>
+
+                <!-- New Complaint Form (Hidden by Default) -->
+                <div class="new-complaint-form" id="newComplaintForm">
+                    <div class="section-header">
+                        <h2><i class="fas fa-file-medical"></i> New Complaint Registration</h2>
+                        <button class="close-modal" onclick="closeNewComplaintForm()">&times;</button>
+                    </div>
+                    
+                    <form id="complaintForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="complaintType">Complaint Type</label>
+                                <select id="complaintType" required>
+                                    <option value="">Select type</option>
+                                    <option value="service">Service Issue</option>
+                                    <option value="infrastructure">Infrastructure</option>
+                                    <option value="sanitation">Sanitation</option>
+                                    <option value="security">Security</option>
+                                    <option value="emergency">Emergency</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="complaintSeverity">Severity Level</label>
+                                <select id="complaintSeverity" required>
+                                    <option value="">Select severity</option>
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical (SOS)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="complaintZone">Zone/Location</label>
+                                <select id="complaintZone" required>
+                                    <option value="">Select zone</option>
+                                    <option value="zone-a">Zone A - Downtown</option>
+                                    <option value="zone-b">Zone B - Residential</option>
+                                    <option value="zone-c">Zone C - Industrial</option>
+                                    <option value="zone-d">Zone D - Suburbs</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="complainantName">Complainant Name</label>
+                                <input type="text" id="complainantName" placeholder="Enter name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="complainantPhone">Phone Number</label>
+                                <input type="tel" id="complainantPhone" placeholder="Enter phone number" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="complainantEmail">Email Address</label>
+                                <input type="email" id="complainantEmail" placeholder="Enter email">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="complaintDescription">Complaint Description</label>
+                            <textarea id="complaintDescription" placeholder="Provide detailed description of the issue..." required></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="action-btn" onclick="closeNewComplaintForm()">Cancel</button>
+                            <button type="submit" class="action-btn new-complaint">Submit Complaint</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Severity Filter -->
+                <div class="severity-filter">
+                    <div class="section-header">
+                        <h2><i class="fas fa-filter"></i> Filter Complaints</h2>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchComplaints" placeholder="Search complaints...">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-options">
+                        <button class="filter-btn all active" data-severity="all">
+                            <i class="fas fa-list"></i> All Complaints
+                        </button>
+                        <button class="filter-btn low" data-severity="low">
+                            <i class="fas fa-info-circle"></i> Low Priority
+                        </button>
+                        <button class="filter-btn medium" data-severity="medium">
+                            <i class="fas fa-exclamation-circle"></i> Medium Priority
+                        </button>
+                        <button class="filter-btn high" data-severity="high">
+                            <i class="fas fa-skull-crossbones"></i> High Priority
+                        </button>
+                        <button class="filter-btn critical" data-severity="critical">
+                            <i class="fas fa-fire"></i> Critical (SOS)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Complaint Table -->
+                <div class="complaint-table-container">
+                    <div class="section-header">
+                        <h2><i class="fas fa-table"></i> Recent Complaints</h2>
+                        <div class="table-controls">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="tableSearch" placeholder="Search in table...">
+                            </div>
+                            <div>
+                                <span>Showing 1-10 of 142 complaints</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <table class="complaint-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Severity</th>
+                                <th>Status</th>
+                                <th>Assigned To</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaintTableBody">
+                            <!-- Table rows will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Analytics Section -->
+                <div class="analytics-section" id="analyticsSection" style="display: none;">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Complaints by Severity</h3>
+                            <select>
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last quarter</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div>
+                                <i class="fas fa-chart-pie" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                                <p>Severity Distribution Chart</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Resolution Time Trend</h3>
+                            <select>
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last quarter</option>
+                            </select>
+                        </div>
+                        <div class="chart-placeholder">
+                            <div>
+                                <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                                <p>Resolution Time Chart</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Complaint Details Modal -->
+    <div class="modal" id="complaintModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Complaint Details</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Zonal Managers Modal -->
+    <div class="modal" id="managerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Assign to Zonal Manager</h3>
+                <button class="close-modal" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Select a zonal manager to assign the complaint:</p>
+                <div class="manager-list">
+                    <div class="manager-option" onclick="assignToManager('John Smith', 'ZONE-A')">
+                        <div class="manager-avatar avatar-1">JS</div>
+                        <div class="manager-info">
+                            <h4>John Smith</h4>
+                            <p>Zone A • 5 complaints assigned • Response Rate: 92%</p>
+                        </div>
+                    </div>
+                    <div class="manager-option" onclick="assignToManager('Maria Garcia', 'ZONE-B')">
+                        <div class="manager-avatar avatar-2">MG</div>
+                        <div class="manager-info">
+                            <h4>Maria Garcia</h4>
+                            <p>Zone B • 3 complaints assigned • Response Rate: 96%</p>
+                        </div>
+                    </div>
+                    <div class="manager-option" onclick="assignToManager('David Lee', 'ZONE-C')">
+                        <div class="manager-avatar avatar-3">DL</div>
+                        <div class="manager-info">
+                            <h4>David Lee</h4>
+                            <p>Zone C • 7 complaints assigned • Response Rate: 89%</p>
+                        </div>
+                    </div>
+                    <div class="manager-option" onclick="assignToManager('Sarah Johnson', 'ZONE-D')">
+                        <div class="manager-avatar avatar-4">SJ</div>
+                        <div class="manager-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Zone D • 2 complaints assigned • Response Rate: 98%</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="action-btn" style="width: 100%; margin-top: 20px;" onclick="closeModal()">
+                    Cancel Assignment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for SOS Alert -->
+    <audio id="sosSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-alarm-digital-clock-beep-989.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="8.Complaints-&-SOS-Center.js"></script>
+</body>
+</html>

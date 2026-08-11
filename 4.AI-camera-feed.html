@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Pro | Real-Time Traffic Intelligence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto+Mono:wght@300;400;500&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for India Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.css" />
+     <link rel="stylesheet" href="4.AI-camera-feed.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">INITIALIZING AI VISION SYSTEM</div>
+        <div style="margin-top: 20px; font-size: 14px; color: var(--text-secondary);">
+            Loading YOLOv8 Model • Connecting CCTV Feeds • Initializing Analytics
+        </div>
+    </div>
+
+    <!-- Matrix Rain Effect with Hindi and Kannada characters -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>AI VISION PRO</h1>
+                    <p>Real-Time Traffic Intelligence & Analytics Platform</p>
+                </div>
+            </div>
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <div class="live-pulse"></div>
+                    <span>Neural Network Active</span>
+                    <span id="fpsCounter">FPS: 45</span>
+                </div>
+                <div class="control-buttons">
+                    <button class="control-btn" id="recordBtn" title="Record Session">
+                        <i class="fas fa-video"></i>
+                    </button>
+                    <button class="control-btn" id="captureBtn" title="Capture Frame">
+                        <i class="fas fa-camera"></i>
+                    </button>
+                    <button class="control-btn" id="analyzeBtn" title="Deep Analysis">
+                        <i class="fas fa-brain"></i>
+                    </button>
+                    <button class="control-btn" id="fullscreenBtn" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="camera-section">
+                <div class="camera-feed">
+                    <div class="camera-header">
+                        <h2><i class="fas fa-map-marked-alt"></i> Live India Traffic Map</h2>
+                        <div class="camera-selector">
+                            <button class="camera-btn active" data-camera="delhi">
+                                <i class="fas fa-landmark"></i> Delhi
+                            </button>
+                            <button class="camera-btn" data-camera="mumbai">
+                                <i class="fas fa-gopuram"></i> Mumbai
+                            </button>
+                            <button class="camera-btn" data-camera="bangalore">
+                                <i class="fas fa-laptop-code"></i> Bangalore
+                            </button>
+                            <button class="camera-btn" data-camera="chennai">
+                                <i class="fas fa-shore"></i> Chennai
+                            </button>
+                        </div>
+                    </div>
+                    <div class="camera-container">
+                        <!-- India Map Container -->
+                        <div id="indiaMap"></div>
+                        
+                        <div class="map-overlay-badge">
+                            <div class="map-badge-item">
+                                <i class="fas fa-map"></i> Live Traffic Map
+                            </div>
+                            <div class="map-badge-item">
+                                <i class="fas fa-car"></i> <span id="activeVehicles">1,245</span> Vehicles
+                            </div>
+                            <div class="map-badge-item">
+                                <i class="fas fa-exclamation-triangle"></i> <span id="activeAlerts">3</span> Alerts
+                            </div>
+                        </div>
+                        
+                        <!-- Map Legend -->
+                        <div class="map-legend">
+                            <div class="legend-title">
+                                <i class="fas fa-key"></i> Traffic Legend
+                            </div>
+                            <div class="legend-items">
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--success);"></div>
+                                    <span class="legend-text">Free Flow</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--warning);"></div>
+                                    <span class="legend-text">Moderate</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: var(--danger);"></div>
+                                    <span class="legend-text">Heavy Traffic</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color" style="background: #9b59b6;"></div>
+                                    <span class="legend-text">Accidents</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Original overlays from your code -->
+                        <div class="camera-overlay">
+                            <div class="camera-badge">
+                                <i class="fas fa-microchip"></i> YOLOv8 Nano
+                            </div>
+                            <div class="camera-badge">
+                                <i class="fas fa-object-group"></i> <span id="detectionCount">42</span> Active Detections
+                            </div>
+                            <div class="camera-badge">
+                                <i class="fas fa-bolt"></i> <span id="inferenceSpeed">45ms</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Traffic Flow Visualization -->
+                        <div class="traffic-flow">
+                            <h4><i class="fas fa-wave-square"></i> Traffic Flow</h4>
+                            <div class="flow-line" style="animation-delay: 0s;"></div>
+                            <div class="flow-line" style="animation-delay: 0.2s;"></div>
+                            <div class="flow-line" style="animation-delay: 0.4s;"></div>
+                            <div class="flow-line" style="animation-delay: 0.6s;"></div>
+                        </div>
+                        
+                        <!-- AI Confidence Meter -->
+                        <div class="confidence-meter">
+                            <div class="meter-header">
+                                <span><i class="fas fa-chart-line"></i> AI Confidence</span>
+                                <span id="confidenceValue">85%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Time-lapse Control -->
+                        <div class="timelapse-control">
+                            <div class="timelapse-label">
+                                <i class="fas fa-clock"></i> Playback Speed
+                            </div>
+                            <input type="range" min="1" max="10" value="5" class="timelapse-slider" id="playbackSpeed">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="inference-stats">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> 12%
+                            </div>
+                        </div>
+                        <div class="stat-value" id="totalVehicles">1,245</div>
+                        <div class="stat-label">Total Vehicles Detected</div>
+                        
+                        <!-- Performance Graph -->
+                        <div class="performance-graph">
+                            <svg width="100%" height="100%" id="vehicleGraph"></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="stat-trend down">
+                                <i class="fas fa-arrow-down"></i> 5%
+                            </div>
+                        </div>
+                        <div class="stat-value" id="avgSpeed">45</div>
+                        <div class="stat-label">Average Speed (km/h)</div>
+                        
+                        <!-- Performance Graph -->
+                        <div class="performance-graph">
+                            <svg width="100%" height="100%" id="speedGraph"></svg>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="stat-trend up">
+                                <i class="fas fa-arrow-up"></i> 8%
+                            </div>
+                        </div>
+                        <div class="stat-value" id="processingTime">45</div>
+                        <div class="stat-label">Inference Time (ms)</div>
+                        
+                        <!-- Performance Graph -->
+                        <div class="performance-graph">
+                            <svg width="100%" height="100%" id="performanceGraph"></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <div class="alert-panel">
+                    <h2><i class="fas fa-exclamation-triangle"></i> AI Alert Dashboard</h2>
+                    <div class="alert-container" id="alertContainer">
+                        <!-- Alerts will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <div class="vehicle-panel">
+                    <h2><i class="fas fa-chart-pie"></i> Vehicle Intelligence</h2>
+                    <div class="vehicle-grid">
+                        <div class="vehicle-card">
+                            <div class="vehicle-icon car-icon">
+                                <i class="fas fa-car"></i>
+                            </div>
+                            <div class="vehicle-info">
+                                <h3>Cars</h3>
+                                <div class="vehicle-count" id="carCount">856</div>
+                                <div class="vehicle-trend">
+                                    <i class="fas fa-arrow-up"></i> 15% increase
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="vehicle-card">
+                            <div class="vehicle-icon bus-icon">
+                                <i class="fas fa-bus"></i>
+                            </div>
+                            <div class="vehicle-info">
+                                <h3>Buses</h3>
+                                <div class="vehicle-count" id="busCount">124</div>
+                                <div class="vehicle-trend">
+                                    <i class="fas fa-arrow-right"></i> Stable
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="vehicle-card">
+                            <div class="vehicle-icon bike-icon">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <div class="vehicle-info">
+                                <h3>Bikes</h3>
+                                <div class="vehicle-count" id="bikeCount">187</div>
+                                <div class="vehicle-trend">
+                                    <i class="fas fa-arrow-up"></i> 22% increase
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="vehicle-card">
+                            <div class="vehicle-icon truck-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="vehicle-info">
+                                <h3>Trucks</h3>
+                                <div class="vehicle-count" id="truckCount">78</div>
+                                <div class="vehicle-trend">
+                                    <i class="fas fa-arrow-down"></i> 8% decrease
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tech-panel">
+                    <h2><i class="fas fa-cogs"></i> System Analytics</h2>
+                    <div class="tech-item">
+                        <span class="tech-label">
+                            <i class="fas fa-brain"></i> AI Model
+                        </span>
+                        <span class="tech-value">YOLOv8 Nano</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-label">
+                            <i class="fas fa-bullseye"></i> Confidence Threshold
+                        </span>
+                        <span class="tech-value">0.65</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-label">
+                            <i class="fas fa-expand"></i> Inference Resolution
+                        </span>
+                        <span class="tech-value">640×640</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-label">
+                            <i class="fas fa-clock"></i> Stream Latency
+                        </span>
+                        <span class="tech-value" id="streamLatency">120ms</span>
+                    </div>
+                    <div class="tech-item">
+                        <span class="tech-label">
+                            <i class="fas fa-database"></i> Data Source
+                        </span>
+                        <span class="tech-value">CCTV Network (12 cameras)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS Libraries -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+    <script src="4.AI-camera-feed.js"></script>
+</body>
+</html>

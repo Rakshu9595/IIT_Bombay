@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Accident Alerts | Real-Time Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="10.Accident-Alerts.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="alert-bg" id="alertBg"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-car-crash"></i>
+            <h1>AI Accident Detection System</h1>
+        </div>
+        <div class="header-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="liveAlerts">12</div>
+                <div class="stat-label">Live Alerts</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="todayAlerts">47</div>
+                <div class="stat-label">Today</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="responseTime">4.2<span style="font-size: 18px;">min</span></div>
+                <div class="stat-label">Avg Response</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="accuracy">98.7<span style="font-size: 18px;">%</span></div>
+                <div class="stat-label">AI Accuracy</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Live Alerts -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-bell"></i>
+                        <span>Live Accident Alerts</span>
+                    </div>
+                    <div class="alert-badge">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>ACTIVE</span>
+                    </div>
+                </div>
+                <div class="alerts-container" id="alertsContainer">
+                    <!-- Alerts will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="card map-container">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <span>Accident Location Map</span>
+                    </div>
+                    <div class="alert-time" id="mapUpdateTime">
+                        Updated: Just now
+                    </div>
+                </div>
+                <div class="map-overlay">
+                    <h3><i class="fas fa-info-circle"></i> Incident Overview</h3>
+                    <p id="incidentDetails">Click on an alert to view details</p>
+                    <div id="incidentStats" style="margin-top: 10px; font-size: 14px;">
+                        <div>Severity: <span id="selectedSeverity">-</span></div>
+                        <div>Vehicles: <span id="selectedVehicles">-</span></div>
+                        <div>Injuries: <span id="selectedInjuries">-</span></div>
+                    </div>
+                </div>
+                <div id="accidentMap"></div>
+            </div>
+
+            <!-- Snapshot Section -->
+            <div class="card snapshot-container">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-camera"></i>
+                        <span>AI Detection Snapshots</span>
+                    </div>
+                    <div class="alert-time">
+                        Real-time CCTV Analysis
+                    </div>
+                </div>
+                <div class="snapshot-grid" id="snapshotGrid">
+                    <!-- Snapshots will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Action Panel -->
+            <div class="card action-panel">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <span>Alert Dispatch & Analytics</span>
+                    </div>
+                    <div class="alert-badge">
+                        <i class="fas fa-rocket"></i>
+                        <span>AUTOMATED</span>
+                    </div>
+                </div>
+                <div class="action-grid">
+                    <div class="action-card alert-transport" id="transportAlert">
+                        <div class="action-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div class="action-title">Transport Department</div>
+                        <div class="action-desc">Send immediate alerts to traffic control and emergency services with location details</div>
+                        <button class="alert-btn" style="margin-top: 15px; padding: 10px 20px; background: var(--secondary); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                            Send Alert
+                        </button>
+                    </div>
+                    <div class="action-card alert-police" id="policeAlert">
+                        <div class="action-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="action-title">Police Department</div>
+                        <div class="action-desc">Dispatch police units to accident location with severity assessment</div>
+                        <button class="alert-btn" style="margin-top: 15px; padding: 10px 20px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                            Dispatch Police
+                        </button>
+                    </div>
+                    <div class="action-card log-analytics" id="analyticsLog">
+                        <div class="action-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="action-title">Analytics Logging</div>
+                        <div class="action-desc">Log incident data for traffic analysis and prevention strategies</div>
+                        <button class="alert-btn" style="margin-top: 15px; padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: 10px; font-weight: 600; cursor: pointer;">
+                            View Analytics
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Detection Info -->
+            <div class="ai-info">
+                <div class="ai-header">
+                    <i class="fas fa-brain"></i>
+                    <h2>AI Accident Detection Model</h2>
+                </div>
+                <p>Real-time computer vision system analyzing CCTV feeds to detect accidents within 0.8 seconds. Automatically generates alerts with location mapping and severity assessment.</p>
+                <div class="ai-stats">
+                    <div class="ai-stat">
+                        <div class="ai-stat-value">99.2%</div>
+                        <div class="ai-stat-label">Detection Accuracy</div>
+                    </div>
+                    <div class="ai-stat">
+                        <div class="ai-stat-value">0.8s</div>
+                        <div class="ai-stat-label">Response Time</div>
+                    </div>
+                    <div class="ai-stat">
+                        <div class="ai-stat-value">24/7</div>
+                        <div class="ai-stat-label">Monitoring</div>
+                    </div>
+                    <div class="ai-stat">
+                        <div class="ai-stat-value">85%</div>
+                        <div class="ai-stat-label">Prevention Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ <script src="10.Accident-Alerts.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zone Traffic Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="19.Zone-traffic-monitoring.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Zone Traffic Monitoring</h1>
+                        <p>Helping managers act on congestion areas</p>
+                    </div>
+                </div>
+                <div class="header-controls">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-cog"></i> Settings
+                    </button>
+                    <button class="btn btn-primary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header animate__animated animate__fadeIn">
+                <h2>Traffic Congestion Dashboard</h2>
+                <p>Monitor real-time traffic conditions across zones. Identify congestion areas and take immediate action to improve traffic flow.</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card congestion animate-card" style="animation-delay: 0.1s">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">High Congestion Zones</div>
+                        <div class="stat-card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="highCongestion">4</div>
+                    <div class="stat-card-trend trend-up">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>12% increase</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card moderate animate-card" style="animation-delay: 0.2s">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Moderate Traffic Zones</div>
+                        <div class="stat-card-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="moderateCongestion">7</div>
+                    <div class="stat-card-trend trend-down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>5% decrease</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card clear animate-card" style="animation-delay: 0.3s">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Clear Zones</div>
+                        <div class="stat-card-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="clearZones">9</div>
+                    <div class="stat-card-trend trend-down">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>3% decrease</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card zones animate-card" style="animation-delay: 0.4s">
+                    <div class="stat-card-header">
+                        <div class="stat-card-title">Total Monitored Zones</div>
+                        <div class="stat-card-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                    </div>
+                    <div class="stat-card-value" id="totalZones">20</div>
+                    <div class="stat-card-trend">
+                        <i class="fas fa-minus"></i>
+                        <span>No change</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <section class="map-section">
+                <div class="section-header">
+                    <h3 class="section-title">Traffic Zones Map</h3>
+                    <div class="map-legend">
+                        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div style="width: 15px; height: 15px; background-color: var(--danger); border-radius: 3px;"></div>
+                                <span>High Congestion</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div style="width: 15px; height: 15px; background-color: var(--warning); border-radius: 3px;"></div>
+                                <span>Moderate</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px;">
+                                <div style="width: 15px; height: 15px; background-color: var(--secondary); border-radius: 3px;"></div>
+                                <span>Clear</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div class="map-visual" id="trafficMap">
+                        <!-- Zones will be added here with JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert Section -->
+            <section class="alert-section">
+                <div class="section-header">
+                    <h3 class="section-title">Recent Traffic Alerts</h3>
+                    <button class="btn btn-outline" style="color: var(--dark); border-color: var(--gray-light);">
+                        <i class="fas fa-filter"></i> Filter Alerts
+                    </button>
+                </div>
+                <div class="alerts-container">
+                    <div class="alert-item alert-high">
+                        <div class="alert-icon">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Major congestion detected in Zone 5</h4>
+                            <p>Vehicle count exceeds threshold by 45%. Consider rerouting traffic.</p>
+                            <div class="alert-time">10 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="alert-item alert-medium">
+                        <div class="alert-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Moderate congestion building in Zone 12</h4>
+                            <p>Traffic speed reduced by 30%. Monitor for further deterioration.</p>
+                            <div class="alert-time">25 minutes ago</div>
+                        </div>
+                    </div>
+                    <div class="alert-item alert-high">
+                        <div class="alert-icon">
+                            <i class="fas fa-traffic-light"></i>
+                        </div>
+                        <div class="alert-content">
+                            <h4>Accident reported in Zone 8</h4>
+                            <p>Emergency services en route. Significant delays expected.</p>
+                            <div class="alert-time">45 minutes ago</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Panel -->
+            <section class="action-panel">
+                <h3 class="action-title">Quick Actions</h3>
+                <div class="action-buttons">
+                    <button class="action-btn" id="rerouteBtn">
+                        <div class="action-btn-icon">
+                            <i class="fas fa-route"></i>
+                        </div>
+                        <div>
+                            <h4>Reroute Traffic</h4>
+                            <p>Change traffic flow patterns</p>
+                        </div>
+                    </button>
+                    <button class="action-btn" id="adjustBtn">
+                        <div class="action-btn-icon">
+                            <i class="fas fa-traffic-light"></i>
+                        </div>
+                        <div>
+                            <h4>Adjust Signals</h4>
+                            <p>Modify traffic light timing</p>
+                        </div>
+                    </button>
+                    <button class="action-btn" id="reportBtn">
+                        <div class="action-btn-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div>
+                            <h4>Generate Report</h4>
+                            <p>Create congestion analysis</p>
+                        </div>
+                    </button>
+                    <button class="action-btn" id="notifyBtn">
+                        <div class="action-btn-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div>
+                            <h4>Notify Public</h4>
+                            <p>Send traffic alerts to commuters</p>
+                        </div>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                    <a href="#" class="footer-link">Terms of Service</a>
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">Contact Support</a>
+                </div>
+                <div class="copyright">
+                    &copy; 2025 Zone Traffic Monitoring System. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="19.Zone-traffic-monitoring.js"></script>
+</body>
+</html>

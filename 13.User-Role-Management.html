@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Role Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <link rel="stylesheet" href="13.User-Role-Management.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Fixed Navbar -->
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <i class="fas fa-user-cog"></i>
+                <div>
+                    <h1>User Role Management</h1>
+                    <div class="navbar-tagline">Create and manage system accounts with specific permissions</div>
+                </div>
+            </div>
+            
+            <div class="navbar-actions">
+                <div class="nav-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search users, roles, permissions...">
+                </div>
+                
+                <button class="nav-icon-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                
+                <button class="nav-icon-btn" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <div class="user-name">Admin User</div>
+                        <div class="user-role">System Administrator</div>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size: 0.9rem;"></i>
+                </div>
+                
+                <!-- User Dropdown Menu -->
+                <div class="dropdown-menu" id="userDropdown">
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-user"></i> My Profile
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-shield-alt"></i> Security
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="stats">
+            <div class="stat-card">
+                <i class="fas fa-users"></i>
+                <div class="stat-info">
+                    <h3>Total Staff</h3>
+                    <p>42</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+5% this month</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-shield"></i>
+                <div class="stat-info">
+                    <h3>Active Roles</h3>
+                    <p>4</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-history"></i>
+                <div class="stat-info">
+                    <h3>Updates Today</h3>
+                    <p>18</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12% from yesterday</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-user-check"></i>
+                <div class="stat-info">
+                    <h3>Active Users</h3>
+                    <p>37</p>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>88% active rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="main-content">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-user-plus"></i> Add Staff</h2>
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter staff member's full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="email" placeholder="Enter staff member's email">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="form-group">
+                            <label for="username"><i class="fas fa-id-card"></i> Username</label>
+                            <input type="text" id="username" placeholder="Choose a username">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="department"><i class="fas fa-building"></i> Department</label>
+                            <select id="department">
+                                <option value="">Select Department</option>
+                                <option value="it">IT Department</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="sales">Sales</option>
+                                <option value="marketing">Marketing</option>
+                                <option value="finance">Finance</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notes"><i class="fas fa-sticky-note"></i> Additional Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Any additional information about this user..."></textarea>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-user-tag"></i> Role Selector & Permissions</h2>
+                    <div class="role-options">
+                        <div class="role-option">
+                            <input type="radio" id="admin" name="role" value="admin" checked>
+                            <label for="admin">
+                                <i class="fas fa-crown"></i>
+                                <span>Administrator</span>
+                                <small>Full system access</small>
+                                <span class="permission-level level-high">High</span>
+                            </label>
+                        </div>
+                        
+                        <div class="role-option">
+                            <input type="radio" id="manager" name="role" value="manager">
+                            <label for="manager">
+                                <i class="fas fa-user-tie"></i>
+                                <span>Manager</span>
+                                <small>Department oversight</small>
+                                <span class="permission-level level-medium">Medium</span>
+                            </label>
+                        </div>
+                        
+                        <div class="role-option">
+                            <input type="radio" id="staff" name="role" value="staff">
+                            <label for="staff">
+                                <i class="fas fa-user"></i>
+                                <span>Staff</span>
+                                <small>Limited access</small>
+                                <span class="permission-level level-low">Low</span>
+                            </label>
+                        </div>
+                        
+                        <div class="role-option">
+                            <input type="radio" id="viewer" name="role" value="viewer">
+                            <label for="viewer">
+                                <i class="fas fa-eye"></i>
+                                <span>Viewer</span>
+                                <small>Read-only access</small>
+                                <span class="permission-level level-low">Low</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="permissions-grid">
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm1" checked>
+                            <label for="perm1">User Management</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm2" checked>
+                            <label for="perm2">Content Editing</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm3">
+                            <label for="perm3">System Settings</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm4" checked>
+                            <label for="perm4">Data Export</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm5">
+                            <label for="perm5">API Access</label>
+                        </div>
+                        <div class="permission-item">
+                            <input type="checkbox" id="perm6" checked>
+                            <label for="perm6">Report Generation</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-users"></i> Active Users</h2>
+                    <table class="users-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Role</th>
+                                <th>Department</th>
+                                <th>Status</th>
+                                <th>Last Active</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!-- Users will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-toggle-on"></i> Status Toggle</h2>
+                    <div class="toggle-container">
+                        <div class="toggle-text">
+                            <i class="fas fa-power-off"></i> 
+                            <div>
+                                <div>Account Status</div>
+                                <small style="color: var(--gray); font-size: 0.9rem;">Activate or deactivate this user account</small>
+                            </div>
+                        </div>
+                        <div class="toggle">
+                            <input type="checkbox" id="statusToggle" checked>
+                            <label for="statusToggle" class="slider"></label>
+                        </div>
+                    </div>
+                    
+                    <div id="statusMessage" style="margin-top: 15px; padding: 15px; border-radius: 10px; background: rgba(76, 201, 240, 0.1); color: #4cc9f0; font-weight: 500; transition: var(--transition);">
+                        <i class="fas fa-check-circle"></i> Account will be created as Active
+                    </div>
+                </div>
+
+                <div class="card pulse" style="text-align: center;">
+                    <button class="btn btn-primary" id="createAccountBtn" style="width: auto; padding: 15px 50px;">
+                        <i class="fas fa-user-plus"></i> Create User Account
+                    </button>
+                    <p style="margin-top: 15px; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> This action will create a new account and send login credentials via email
+                    </p>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-history"></i> Activity Logs</h2>
+                    <div class="logs-container">
+                        <!-- Logs will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-pie"></i> Role Distribution</h2>
+                    <div id="roleChart" style="height: 200px; display: flex; align-items: center; justify-content: center; color: var(--gray);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; margin-bottom: 10px;">📊</div>
+                            <p>Role distribution visualization</p>
+                            <small>Administrators: 15% | Managers: 25% | Staff: 50% | Viewers: 10%</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button class="btn btn-secondary" id="bulkImportBtn">
+                            <i class="fas fa-file-import"></i> Bulk Import Users
+                        </button>
+                        <button class="btn btn-secondary" id="exportDataBtn">
+                            <i class="fas fa-file-export"></i> Export User Data
+                        </button>
+                        <button class="btn btn-secondary" id="auditLogBtn">
+                            <i class="fas fa-clipboard-list"></i> View Audit Log
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="floating-btns">
+            <button class="floating-btn" id="helpBtn">
+                <i class="fas fa-question"></i>
+            </button>
+            <button class="floating-btn" id="quickAddBtn">
+                <i class="fas fa-plus"></i>
+            </button>
+            <button class="floating-btn" id="refreshBtn">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+        </div>
+
+        <!-- Bulk Import Modal -->
+        <div class="modal" id="importModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-file-import"></i> Bulk Import Users</h3>
+                    <button class="close-modal" id="closeImportModal">&times;</button>
+                </div>
+                <div class="form-group">
+                    <label>Upload CSV File</label>
+                    <input type="file" accept=".csv">
+                    <p style="margin-top: 10px; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-info-circle"></i> CSV should contain: Name, Email, Role, Department
+                    </p>
+                </div>
+                <div class="form-group">
+                    <label>Default Role for Imported Users</label>
+                    <select>
+                        <option value="staff">Staff</option>
+                        <option value="viewer">Viewer</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-upload"></i> Upload & Process
+                </button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>User Role Management System &copy; 2023 | All user activities are logged for security and auditing purposes.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">
+                <span id="connectionStatus" style="color: #4caf50;"><i class="fas fa-circle"></i> Connected</span> |
+                <span>Last updated: <span id="lastUpdateTime">Just now</span></span>
+            </p>
+        </div>
+    </div>
+
+   <script src="13.User-Role-Management.js"></script>
+</body>
+</html>

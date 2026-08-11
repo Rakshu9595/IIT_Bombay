@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Safety Reports - Analytics Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="22.Route-safety-reports.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo" id="logoBtn">
+                    <div class="logo-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h1>Route<span>Safe</span> Analytics</h1>
+                </div>
+                <div class="user-profile">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User Profile">
+                    <span>Alex Johnson</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Navigation -->
+    <div class="container">
+        <div class="page-navigation" id="pageNav">
+            <a href="#" class="back-to-dashboard" id="backToDashboard">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Dashboard (Default View) -->
+    <main class="dashboard" id="dashboardView">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h2>Route Safety Reports</h2>
+                    <p>Analyze passenger ratings and get improvement suggestions</p>
+                </div>
+                <div class="route-selector">
+                    <select id="routeSelect">
+                        <option value="route1" selected>Route 42: Downtown to Northgate</option>
+                        <option value="route2">Route 18: Eastside to Westwood</option>
+                        <option value="route3">Route 55: Central Station to Airport</option>
+                        <option value="route4">Route 27: South Park to Uptown</option>
+                    </select>
+                    <button id="refreshBtn" class="action-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cards Grid -->
+            <div class="cards-grid">
+                <!-- Passenger Rating Card -->
+                <div class="card" style="animation-delay: 0.1s;">
+                    <div class="card-header">
+                        <div class="card-title">Passenger Rating</div>
+                        <div class="card-icon rating-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="rating-value">4.2<span style="font-size: 1.5rem; color: var(--gray);">/5</span></div>
+                    <div class="rating-stars">
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star star"></i>
+                        <i class="fas fa-star-half-alt star"></i>
+                    </div>
+                    <p>Based on 1,247 passenger ratings from the last 30 days</p>
+                </div>
+
+                <!-- Safety Score Card -->
+                <div class="card" style="animation-delay: 0.2s;">
+                    <div class="card-header">
+                        <div class="card-title">Safety Score</div>
+                        <div class="card-icon safety-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="rating-value">8.5<span style="font-size: 1.5rem; color: var(--gray);">/10</span></div>
+                    <p>Overall safety rating based on multiple factors</p>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Safety Level</span>
+                            <span>High</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill safety-high"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Driver Performance</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill safety-high"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Suggestions Card -->
+                <div class="card" style="animation-delay: 0.3s;">
+                    <div class="card-header">
+                        <div class="card-title">Top Suggestions</div>
+                        <div class="card-icon suggestions-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                    </div>
+                    <ul class="suggestions-list">
+                        <li><i class="fas fa-check-circle"></i> Improve lighting at bus stops</li>
+                        <li><i class="fas fa-check-circle"></i> Increase frequency during peak hours</li>
+                        <li><i class="fas fa-check-circle"></i> Add security cameras on vehicles</li>
+                        <li><i class="fas fa-check-circle"></i> Implement real-time tracking updates</li>
+                        <li><i class="fas fa-check-circle"></i> Provide clearer route information</li>
+                    </ul>
+                </div>
+
+                <!-- Improvement Actions Card -->
+                <div class="card" style="animation-delay: 0.4s;">
+                    <div class="card-header">
+                        <div class="card-title">Improvement Actions</div>
+                        <div class="card-icon improvement-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                    </div>
+                    <div class="improvement-actions">
+                        <a href="#" class="action-btn" id="viewReportBtn">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <div class="action-title">View Detailed Report</div>
+                                <div class="action-desc">See comprehensive analysis</div>
+                            </div>
+                        </a>
+                        <a href="#" class="action-btn" id="flagIssuesBtn">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <div class="action-title">Flag Safety Issues</div>
+                                <div class="action-desc">Report immediate concerns</div>
+                            </div>
+                        </a>
+                        <a href="#" class="action-btn" id="generatePlanBtn">
+                            <i class="fas fa-cogs"></i>
+                            <div>
+                                <div class="action-title">Generate Action Plan</div>
+                                <div class="action-desc">Create improvement roadmap</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Route Map Section -->
+            <div class="route-map-section">
+                <h3 class="section-title">Route Map & Safety Hotspots</h3>
+                <div class="map-container">
+                    <div class="map-route"></div>
+                    <div class="route-point point-a">A</div>
+                    <div class="route-point point-issue">
+                        <i class="fas fa-exclamation"></i>
+                    </div>
+                    <div class="route-point point-b">B</div>
+                </div>
+                <div style="margin-top: 1.5rem; display: flex; gap: 20px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 15px; height: 15px; background: var(--primary); border-radius: 50%;"></div>
+                        <span>Route Path</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 15px; height: 15px; background: var(--safe); border-radius: 50%; border: 2px solid var(--safe);"></div>
+                        <span>Safe Stops</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div style="width: 15px; height: 15px; background: var(--danger); border-radius: 50%; border: 2px solid var(--danger);"></div>
+                        <span>Safety Hotspots</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Privacy Policy Page (Hidden by default) -->
+    <main class="dashboard" id="privacyView" style="display: none;">
+        <div class="container">
+            <div class="content-page">
+                <h1>Privacy Policy</h1>
+                <p>Last updated: December 5, 2023</p>
+                
+                <p>At RouteSafe Analytics, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our route safety reporting platform.</p>
+                
+                <h2>Information We Collect</h2>
+                <h3>Personal Data</h3>
+                <p>We may collect personally identifiable information that you voluntarily provide to us when you register on the platform, express an interest in obtaining information about us or our products and services, or otherwise contact us. This may include:</p>
+                <ul>
+                    <li>Name and contact information (email address, phone number)</li>
+                    <li>Account credentials</li>
+                    <li>Work-related information (organization, department, role)</li>
+                    <li>Communication preferences</li>
+                </ul>
+                
+                <h3>Route and Safety Data</h3>
+                <p>To provide our core services, we collect and analyze:</p>
+                <ul>
+                    <li>Passenger ratings and feedback</li>
+                    <li>Route performance metrics</li>
+                    <li>Safety incident reports</li>
+                    <li>Geolocation data (for route mapping and analysis)</li>
+                    <li>Vehicle performance information</li>
+                </ul>
+                
+                <h3>Automatically Collected Information</h3>
+                <p>When you visit our platform, we automatically collect certain information about your device and usage patterns, including:</p>
+                <ul>
+                    <li>IP address and browser type</li>
+                    <li>Device characteristics</li>
+                    <li>Usage data (pages visited, features used, time spent)</li>
+                    <li>Technical error and performance data</li>
+                </ul>
+                
+                <h2>How We Use Your Information</h2>
+                <p>We use the information we collect to:</p>
+                <ul>
+                    <li>Provide, operate, and maintain our platform</li>
+                    <li>Analyze route safety and generate improvement suggestions</li>
+                    <li>Process and respond to your requests and inquiries</li>
+                    <li>Send administrative information and updates</li>
+                    <li>Improve our platform and develop new features</li>
+                    <li>Ensure security and prevent fraudulent activity</li>
+                    <li>Comply with legal obligations</li>
+                </ul>
+                
+                <h2>Data Security</h2>
+                <p>We implement appropriate technical and organizational security measures designed to protect the security of your personal information. These include encryption, access controls, and regular security assessments. However, no electronic transmission over the Internet or information storage technology can be guaranteed to be 100% secure.</p>
+                
+                <h2>Your Privacy Rights</h2>
+                <p>Depending on your location, you may have the right to:</p>
+                <ul>
+                    <li>Access the personal information we hold about you</li>
+                    <li>Request correction of inaccurate or incomplete information</li>
+                    <li>Request deletion of your personal information</li>
+                    <li>Object to processing of your personal information</li>
+                    <li>Request restriction of processing your personal information</li>
+                    <li>Request transfer of your personal information</li>
+                    <li>Withdraw consent at any time where we rely on consent</li>
+                </ul>
+                
+                <h2>Contact Us</h2>
+                <p>If you have questions or concerns about this Privacy Policy or our data practices, please contact us at:</p>
+                <p><strong>Email:</strong> privacy@routesafe-analytics.com</p>
+                <p><strong>Address:</strong> 123 Safety Way, Security District, Data City 10001</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Terms of Service Page (Hidden by default) -->
+    <main class="dashboard" id="termsView" style="display: none;">
+        <div class="container">
+            <div class="content-page">
+                <h1>Terms of Service</h1>
+                <p>Last updated: December 5, 2023</p>
+                
+                <p>Welcome to RouteSafe Analytics. By accessing or using our route safety reporting platform, you agree to be bound by these Terms of Service. Please read them carefully.</p>
+                
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing and using the RouteSafe Analytics platform, you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to abide by these terms, please do not use this platform.</p>
+                
+                <h2>2. Description of Service</h2>
+                <p>RouteSafe Analytics provides a platform for analyzing route safety based on passenger ratings and generating improvement suggestions. The service includes data analysis, reporting tools, and safety recommendations for transportation routes.</p>
+                
+                <h2>3. User Accounts</h2>
+                <p>To access certain features, you must register for an account. You agree to:</p>
+                <ul>
+                    <li>Provide accurate, current, and complete information</li>
+                    <li>Maintain the security of your password</li>
+                    <li>Accept responsibility for all activities that occur under your account</li>
+                    <li>Notify us immediately of any unauthorized use of your account</li>
+                </ul>
+                
+                <h2>4. Acceptable Use</h2>
+                <p>You agree not to use the platform to:</p>
+                <ul>
+                    <li>Violate any applicable laws or regulations</li>
+                    <li>Infringe upon the intellectual property rights of others</li>
+                    <li>Harass, abuse, or harm another person</li>
+                    <li>Upload or transmit viruses or malicious code</li>
+                    <li>Attempt to gain unauthorized access to our systems</li>
+                    <li>Interfere with or disrupt the integrity or performance of the platform</li>
+                    <li>Collect or track personal information of others</li>
+                </ul>
+                
+                <h2>5. Data and Content</h2>
+                <h3>Your Content</h3>
+                <p>You retain ownership of any data you submit to the platform. By submitting data, you grant us a worldwide, non-exclusive, royalty-free license to use, reproduce, and analyze that data to provide the services.</p>
+                
+                <h3>Our Content</h3>
+                <p>All content and materials available on the platform, including but not limited to text, graphics, logos, icons, images, audio clips, and software, are the property of RouteSafe Analytics or our licensors and are protected by copyright laws.</p>
+                
+                <h2>6. Service Modifications</h2>
+                <p>We reserve the right to modify or discontinue, temporarily or permanently, the platform (or any part thereof) with or without notice. We shall not be liable to you or any third party for any modification, suspension, or discontinuance of the platform.</p>
+                
+                <h2>7. Disclaimer of Warranties</h2>
+                <p>The platform is provided on an "as is" and "as available" basis. We make no warranties, expressed or implied, regarding the platform's reliability, availability, or ability to meet your needs. Safety recommendations are advisory and should not replace professional judgment.</p>
+                
+                <h2>8. Limitation of Liability</h2>
+                <p>To the maximum extent permitted by law, RouteSafe Analytics shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use or inability to use the platform.</p>
+                
+                <h2>9. Governing Law</h2>
+                <p>These Terms shall be governed by the laws of the State of California, without regard to its conflict of law provisions. Any disputes shall be resolved in the state or federal courts located in San Francisco, California.</p>
+                
+                <h2>10. Changes to Terms</h2>
+                <p>We reserve the right to modify these terms at any time. We will provide notice of significant changes. Your continued use of the platform after changes constitutes acceptance of the new terms.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Contact Us Page (Hidden by default) -->
+    <main class="dashboard" id="contactView" style="display: none;">
+        <div class="container">
+            <div class="content-page">
+                <h1>Contact Us</h1>
+                <p>We're here to help! Get in touch with our team for any questions, support needs, or partnership inquiries.</p>
+                
+                <div class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" placeholder="Enter your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" placeholder="Enter your last name" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="Enter your email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="organization">Organization</label>
+                        <input type="text" id="organization" placeholder="Enter your organization name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <select id="department">
+                            <option value="">Select your department</option>
+                            <option value="safety">Safety & Compliance</option>
+                            <option value="operations">Operations</option>
+                            <option value="it">IT/Technology</option>
+                            <option value="management">Management</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="inquiryType">Type of Inquiry *</label>
+                        <select id="inquiryType" required>
+                            <option value="">Select inquiry type</option>
+                            <option value="support">Technical Support</option>
+                            <option value="sales">Sales Inquiry</option>
+                            <option value="partnership">Partnership Opportunity</option>
+                            <option value="feedback">Product Feedback</option>
+                            <option value="privacy">Privacy Concern</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" rows="6" placeholder="Please describe your inquiry in detail..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <input type="checkbox" id="newsletter" style="width: auto;">
+                            <label for="newsletter" style="font-weight: normal;">Subscribe to our newsletter for updates and safety tips</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="checkbox" id="termsAgree" style="width: auto;" required>
+                            <label for="termsAgree" style="font-weight: normal;">I agree to the <a href="#" id="termsLink" style="color: var(--primary);">Terms of Service</a> and <a href="#" id="privacyLink" style="color: var(--primary);">Privacy Policy</a></label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitContact">Send Message</button>
+                </div>
+                
+                <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--light-gray);">
+                    <h2>Other Ways to Reach Us</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                        <div style="display: flex; align-items: flex-start; gap: 15px;">
+                            <i class="fas fa-envelope" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <div>
+                                <h3 style="margin: 0 0 5px 0;">Email</h3>
+                                <p style="margin: 0;">support@routesafe-analytics.com</p>
+                                <p style="margin: 5px 0 0 0; color: var(--gray); font-size: 0.9rem;">Response within 24 hours</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 15px;">
+                            <i class="fas fa-phone" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <div>
+                                <h3 style="margin: 0 0 5px 0;">Phone</h3>
+                                <p style="margin: 0;">+91 8088879417</p>
+                                <p style="margin: 5px 0 0 0; color: var(--gray); font-size: 0.9rem;">Mon-Fri, 9am-5pm PST</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 15px;">
+                            <i class="fas fa-map-marker-alt" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <div>
+                                <h3 style="margin: 0 0 5px 0;">Office</h3>
+                                <p style="margin: 0;">123 Safety Way</p>
+                                <p style="margin: 0;">Security District</p>
+                                <p style="margin: 5px 0 0 0; color: var(--gray); font-size: 0.9rem;">Data City, CA 10001</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Help Center Page (Hidden by default) -->
+    <main class="dashboard" id="helpView" style="display: none;">
+        <div class="container">
+            <div class="content-page">
+                <h1>Help Center</h1>
+                <p>Find answers to common questions, learn how to use our platform, and get the support you need.</p>
+                
+                <div class="help-categories">
+                    <div class="help-category">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Getting Started</h3>
+                        <p>Learn the basics of using RouteSafe Analytics, from account setup to your first safety report.</p>
+                        <a href="#" class="back-to-dashboard" style="margin-top: 10px; display: inline-block;">View Guides</a>
+                    </div>
+                    <div class="help-category">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Safety Reports</h3>
+                        <p>Understand how safety scores are calculated and how to interpret improvement suggestions.</p>
+                        <a href="#" class="back-to-dashboard" style="margin-top: 10px; display: inline-block;">Learn More</a>
+                    </div>
+                    <div class="help-category">
+                        <i class="fas fa-tools"></i>
+                        <h3>Technical Support</h3>
+                        <p>Resolve technical issues, troubleshoot problems, and get help with platform features.</p>
+                        <a href="#" class="back-to-dashboard" style="margin-top: 10px; display: inline-block;">Get Support</a>
+                    </div>
+                    <div class="help-category">
+                        <i class="fas fa-book"></i>
+                        <h3>Documentation</h3>
+                        <p>Access comprehensive documentation, API guides, and integration resources.</p>
+                        <a href="#" class="back-to-dashboard" style="margin-top: 10px; display: inline-block;">Browse Docs</a>
+                    </div>
+                </div>
+                
+                <div class="faq-section">
+                    <h2>Frequently Asked Questions</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How is the safety score calculated?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Our safety score is calculated using a proprietary algorithm that analyzes multiple factors including passenger ratings, incident reports, route conditions, vehicle maintenance records, and driver performance metrics. The score ranges from 1-10, with 10 being the safest.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How often is route data updated?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Route data is updated in real-time as new passenger ratings and reports are submitted. Safety scores are recalculated daily, and comprehensive reports are generated weekly. You can manually refresh data at any time using the refresh button on the dashboard.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Can I export safety reports?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, you can export safety reports in multiple formats including PDF, CSV, and Excel. Navigate to the detailed report section and click the export button. Exported reports include all safety metrics, improvement suggestions, and route analysis data.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How do I flag a safety issue?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>To flag a safety issue, click on the "Flag Safety Issues" button on your dashboard or use the reporting feature within the route map. You'll be prompted to provide details about the issue, location, and severity. Flagged issues are immediately reviewed by our safety team.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Is my data secure?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we take data security seriously. All data is encrypted both in transit and at rest. We comply with industry-standard security protocols and regularly undergo security audits. For more details, please review our <a href="#" id="privacyLink2" style="color: var(--primary);">Privacy Policy</a>.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; padding: 2rem; background: #f0f9ff; border-radius: 10px; border-left: 4px solid var(--primary);">
+                    <h3 style="margin-top: 0;">Still Need Help?</h3>
+                    <p>Can't find what you're looking for? Our support team is ready to assist you.</p>
+                    <div style="display: flex; gap: 15px; margin-top: 1rem; flex-wrap: wrap;">
+                        <button class="submit-btn" id="contactFromHelp" style="padding: 10px 20px;">Contact Support</button>
+                        <button class="submit-btn" style="padding: 10px 20px; background: var(--secondary);">Schedule a Demo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h2>Message Sent Successfully!</h2>
+            <p>Thank you for contacting us. We've received your message and will respond within 24 hours.</p>
+            <button class="submit-btn" id="closeModal" style="margin-top: 1rem;">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo" id="footerLogoBtn">
+                    <i class="fas fa-route"></i>
+                    <span>RouteSafe Analytics</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#" id="privacyLinkFooter">Privacy Policy</a>
+                    <a href="#" id="termsLinkFooter">Terms of Service</a>
+                    <a href="#" id="contactLinkFooter">Contact Us</a>
+                    <a href="#" id="helpLinkFooter">Help Center</a>
+                </div>
+                <div>
+                    <p>&copy; 2025 RouteSafe Analytics. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="22.Route-safety-reports.js"></script>
+</body>
+</html>
